@@ -889,6 +889,29 @@ header.hdr .avatar{font-weight:600}
 .sp-post{display:block;width:100%;box-sizing:border-box;text-align:left;border:1px solid rgba(128,128,128,.3);border-radius:12px;padding:10px;margin-bottom:10px;background:none;color:var(--ink);font:inherit;cursor:pointer;overflow-wrap:anywhere}
 .sp-post img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:8px;background:#000}
 .note:empty{display:none}
+/* Login: curved blobs + pill (kulay ng app) */
+.login{flex-direction:column;align-items:stretch;justify-content:center;overflow-x:hidden;overflow-y:auto;background:var(--bg,var(--surface))}
+.login-card{margin:0 auto;padding:0;background:transparent;position:relative;z-index:1}
+.lg-blob{position:absolute;pointer-events:none;z-index:0;height:auto;width:min(100%,520px)}
+.lg-tl{top:0;left:0}
+.lg-br{bottom:0;right:0}
+.login .brand{display:flex;justify-content:center;align-items:center;margin:0 0 4px}
+.login h1{text-align:center;margin:18px 0 26px;font-size:30px;line-height:1.2}
+.lg-row{display:flex;align-items:center;width:100%;box-sizing:border-box;padding:0 20px 0 0;margin:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.lg-row:disabled{opacity:.6;cursor:default}
+.lg-row:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:44px}
+.lg-pill{flex:1;display:flex;align-items:center;gap:14px;height:78px;margin:0 -35px 0 -40px;padding:0 54px 0 62px;background:var(--surface);color:var(--ink);border-radius:44px;box-shadow:0 10px 30px rgba(0,0,0,.12);font-size:17px;font-weight:500;min-width:0}
+.lg-pill svg{flex:none}
+.lg-go{position:relative;flex:none;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,rgba(var(--primary-rgb),.78),var(--primary));box-shadow:0 10px 22px rgba(var(--primary-rgb),.42)}
+.lg-brand{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lg-mark{width:104px;height:104px;overflow:visible}
+.lg-mark .d{fill:var(--primary)}
+.lg-mark .a,.lg-mark .b{fill:none;stroke:var(--primary);stroke-width:2.4;stroke-linecap:round}
+.lg-mark .b{opacity:.55}
+.lg-word{color:var(--primary);font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.lg-word i{font-style:normal;font-weight:400}
+.login .lg-help{margin:22px 24px 0;color:var(--ink2,#666);font-size:14px}
+.login .note{margin-left:24px;margin-right:24px}
 </style>
 </head>
 <body>
@@ -932,14 +955,18 @@ header.hdr .avatar{font-weight:600}
 
 </div>
 
-<div class="login" id="loginScreen"><div class="login-card">
-  <div class="brand"><svg class="nmark" viewBox="0 0 32 32" aria-hidden="true"><circle class="nd" cx="16" cy="16" r="3.4"/><path class="na" d="M21.14 9.87A8 8 0 0 1 21.14 22.13"/><path class="na" d="M10.86 22.13A8 8 0 0 1 10.86 9.87"/><path class="nb" d="M24.36 6.04A13 13 0 0 1 24.36 25.96"/><path class="nb" d="M7.64 25.96A13 13 0 0 1 7.64 6.04"/></svg><span class="nw"><span class="n-a">Near</span><span class="n-b">ly</span></span></div>
-  <h1 id="lcTitle">Sign in</h1>
-  <p>Mag-sign in para makapag-rent at mag-post.</p>
+<div class="login" id="loginScreen">
+  <svg class="lg-blob lg-tl" viewBox="0 0 360 250" aria-hidden="true"><defs><linearGradient id="lgG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:rgba(var(--primary-rgb),.62)"/><stop offset="1" style="stop-color:var(--primary)"/></linearGradient></defs><path d="M0 0H360V44C305 64 200 70 148 132C114 174 112 222 0 240Z" style="fill:rgba(var(--primary-rgb),.2)"/><path d="M0 0H360V28C300 48 190 54 135 120C100 162 100 205 0 222Z" fill="url(#lgG1)"/></svg>
+  <svg class="lg-blob lg-br" viewBox="0 0 360 250" aria-hidden="true"><defs><linearGradient id="lgG2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:rgba(var(--primary-rgb),.5)"/><stop offset="1" style="stop-color:rgba(var(--primary-rgb),.95)"/></linearGradient></defs><path d="M0 250C70 214 180 222 250 162C300 118 318 60 360 34V250Z" style="fill:rgba(var(--primary-rgb),.2)"/><path d="M0 250C80 236 190 238 262 176C312 130 326 76 360 58V250Z" fill="url(#lgG2)"/></svg>
+  <div class="login-card">
+  <div class="lg-brand"><svg class="lg-mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="d" cx="16" cy="16" r="3.4"/><path class="a" d="M21.14 9.87A8 8 0 0 1 21.14 22.13"/><path class="a" d="M10.86 22.13A8 8 0 0 1 10.86 9.87"/><path class="b" d="M24.36 6.04A13 13 0 0 1 24.36 25.96"/><path class="b" d="M7.64 25.96A13 13 0 0 1 7.64 6.04"/></svg><div class="lg-word">Near<i>ly</i></div></div>
   
-  <button class="btn primary block gh" type="button" id="ghBtn" onclick="ghStart()"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Continue with GitHub</button>
+  <h1 id="lcTitle">Login</h1>
+  <button type="button" class="lg-row" id="ghBtn" onclick="ghStart()" aria-label="Continue with GitHub"><span class="lg-pill"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Continue with GitHub</span></span><span class="lg-go"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  <p class="lg-help">Mag-sign in para makapag-rent at mag-post.</p>
   <div class="note" id="ghNote" role="status" style="margin-top:12px;color:var(--error)"></div>
-</div></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <div class="sheet-bg" id="listingModal"><div class="sheet"><div class="grab"></div><div class="sheet-head"><h2>List an item</h2><button class="close" onclick="closeModal('listingModal')" data-ic="close" aria-label="Close"></button></div>
