@@ -966,7 +966,7 @@ header.hdr .avatar{font-weight:600}
 <div class="sheet-bg" id="profileModal"><div class="sheet"><div class="grab"></div><div class="sheet-head"><h2>My Profile</h2><button class="close" onclick="closeModal('profileModal')" data-ic="close" aria-label="Close"></button></div>
   <div id="pfView">
     <div class="sp-cover" id="spCover"><button type="button" class="sp-cam" onclick="document.getElementById('spCoverFile').click()" aria-label="Palitan ang cover photo"></button><input id="spCoverFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div>
-    <div class="sp-avrow"><div class="sp-col"><div class="sp-avwrap"><div class="sp-av" id="spAv"></div><button type="button" class="sp-cam" onclick="pfMode(true);document.getElementById('pfFile').click()" aria-label="Palitan ang brand picture"></button></div><div class="sp-cap">Brand</div></div><div class="sp-col"><div class="sp-pwrap"><div class="sp-av" id="spPp"></div><button type="button" class="sp-cam" onclick="document.getElementById('ppFile').click()" aria-label="Palitan ang profile picture"></button><input id="ppFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div><div class="sp-cap">Profile</div></div></div>
+    <div class="sp-avrow"><div class="sp-col"><div class="sp-avwrap"><div class="sp-av" id="spAv"></div><button type="button" class="sp-cam" onclick="document.getElementById('pfFile').click()" aria-label="Palitan ang brand picture"></button></div><div class="sp-cap">Brand</div></div><div class="sp-col"><div class="sp-pwrap"><div class="sp-av" id="spPp"></div><button type="button" class="sp-cam" onclick="document.getElementById('ppFile').click()" aria-label="Palitan ang profile picture"></button><input id="ppFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div><div class="sp-cap">Profile</div></div></div>
     <div class="sp-name" id="spName"></div><div class="sp-sub" id="spSub"></div>
     <div class="sp-stats" id="spStats"></div>
     <div class="sp-btns"><button type="button" class="btn primary" onclick="closeModal('profileModal');openListing()">+ Add listing</button><button type="button" class="btn" onclick="pfMode(true)">✎ Edit profile</button></div>
@@ -1137,10 +1137,10 @@ let pfDraft={photo:'',thumb:''};
 function squareImg(file,size,q){return new Promise((res,rej)=>{if(!file||!(file.type.startsWith('image/')||/\.(jpe?g|png|gif|webp|heic|heif|bmp)$/i.test(file.name||'')))return rej(new Error('Please choose a valid image file.'));const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,size,size);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,size,size);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>rej(new Error('Could not read the image.'));img.src=r.result};r.onerror=()=>rej(new Error('Could not read the file.'));r.readAsDataURL(file)})}
 function pfRender(){const el=document.getElementById('pfPic'),rm=document.getElementById('pfRemove');if(!el)return;if(pfDraft.photo){el.innerHTML='<img alt="" src="'+esc(pfDraft.photo)+'">'}else{el.textContent=(v('profileName')||userProfile.name||'?').trim().charAt(0)||'?'}if(rm)rm.style.display=pfDraft.photo?'':'none'}
 function pfClear(){pfDraft={photo:'',thumb:''};const f=document.getElementById('pfFile');if(f)f.value='';pfRender()}
-document.getElementById('pfFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const big=await squareImg(f,320,.75),sm=await squareImg(f,72,.7);pfDraft={photo:big,thumb:sm};pfRender()}catch(err){alert(err.message)}});
+document.getElementById('pfFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const big=await squareImg(f,320,.75),sm=await squareImg(f,72,.7);pfDraft={photo:big,thumb:sm};pfRender();if(!document.getElementById('pfView').hidden)pfCommitPhoto()}catch(err){alert(err.message)}});
 function picOf(p){if(p.ownerEmail&&p.ownerEmail===myEmail())return userProfile.thumb||userProfile.photo||'';return p.ownerPic||''}
 function avHTML(pic,name){return pic?`<img alt="" src="${esc(pic)}">`:esc(String(name||'?').trim().charAt(0))}
-function saveProfile(){setTimeout(()=>profUpsert(true),50);userProfile={name:v('profileName'),ownerName:v('profileOwner'),phone:v('profilePhone'),location:v('profileLocation'),photo:pfDraft.photo,thumb:pfDraft.thumb};let saved=1,small=0;const K=USER_STORE+':'+myEmail();try{localStorage.setItem(K,JSON.stringify(userProfile))}catch(e1){try{localStorage.setItem(K,JSON.stringify({name:userProfile.name,ownerName:userProfile.ownerName,phone:userProfile.phone,location:userProfile.location,photo:'',thumb:userProfile.thumb||''}));small=1}catch(e2){try{localStorage.setItem(K,JSON.stringify({name:userProfile.name,ownerName:userProfile.ownerName,phone:userProfile.phone,location:userProfile.location,photo:'',thumb:''}));small=1}catch(e3){saved=0}}}db.products.forEach(x=>{if(x.ownerEmail!==myEmail())return;let ch=0;if(userProfile.phone&&cleanPhone(userProfile.phone)!==x.ownerPhone){x.ownerPhone=cleanPhone(userProfile.phone);ch=1}if((x.ownerPic||'')!==(userProfile.thumb||'')){x.ownerPic=userProfile.thumb||'';ch=1}if(ch)lstQueue(x.id,'upsert')});try{save()}catch(e){}applyProfile();updateGreeting();pfMode(false);spRender();toast(!saved?'Hindi na-save sa device: puno ang storage. Gumagana pa habang bukas ang app.':small?'Profile saved (walang photo, puno ang storage)':'Profile saved')}
+function saveProfile(){const _oldPh=userProfile.photo||'';setTimeout(()=>profUpsert(true),50);setTimeout(()=>pfSyncPhoto(_oldPh),80);userProfile={name:v('profileName'),ownerName:v('profileOwner'),phone:v('profilePhone'),location:v('profileLocation'),photo:pfDraft.photo,thumb:pfDraft.thumb};let saved=1,small=0;const K=USER_STORE+':'+myEmail();try{localStorage.setItem(K,JSON.stringify(userProfile))}catch(e1){try{localStorage.setItem(K,JSON.stringify({name:userProfile.name,ownerName:userProfile.ownerName,phone:userProfile.phone,location:userProfile.location,photo:'',thumb:userProfile.thumb||''}));small=1}catch(e2){try{localStorage.setItem(K,JSON.stringify({name:userProfile.name,ownerName:userProfile.ownerName,phone:userProfile.phone,location:userProfile.location,photo:'',thumb:''}));small=1}catch(e3){saved=0}}}db.products.forEach(x=>{if(x.ownerEmail!==myEmail())return;let ch=0;if(userProfile.phone&&cleanPhone(userProfile.phone)!==x.ownerPhone){x.ownerPhone=cleanPhone(userProfile.phone);ch=1}if((x.ownerPic||'')!==(userProfile.thumb||'')){x.ownerPic=userProfile.thumb||'';ch=1}if(ch)lstQueue(x.id,'upsert')});try{save()}catch(e){}applyProfile();updateGreeting();pfMode(false);spRender();toast(!saved?'Hindi na-save sa device: puno ang storage. Gumagana pa habang bukas ang app.':small?'Profile saved (walang photo, puno ang storage)':'Profile saved')}
 function applyProfile(){const set=(id,val)=>{const el=document.getElementById(id);if(el&&(!el.value||el.dataset.pf===el.value)){el.value=val||'';el.dataset.pf=val||''}};set('pOwnerName',userProfile.ownerName);set('pOwner',userProfile.name);set('pPhone',userProfile.phone);set('pLocation',userProfile.location);set('bName',userProfile.ownerName);set('bPhone',userProfile.phone)}
 function syncThemeSw(){const d=document.documentElement.getAttribute('data-theme')==='dark',b=document.getElementById('themeSw'),t=document.getElementById('themeBtn');if(b)b.setAttribute('aria-checked',d?'true':'false');if(t){t.innerHTML=ic(d?'sun':'moon');t.setAttribute('aria-label',d?'Light background':'Dark background')}}
 syncThemeSw();
@@ -1160,7 +1160,7 @@ function spRender(){
   document.getElementById('spName').textContent=name;
   document.getElementById('spSub').textContent=userProfile.ownerName||'';
   let cover='';try{cover=localStorage.getItem(spCoverKey())||''}catch(e){}
-  document.getElementById('spCover').style.backgroundImage=cover.startsWith('data:image/')?'url("'+cover+'")':'';
+  document.getElementById('spCover').style.backgroundImage=(cover.startsWith('data:image/')||cover.startsWith(LST_IMG))?'url("'+cover+'")':'';
   document.querySelectorAll('#pfView .sp-cam').forEach(b=>b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>');
   document.getElementById('spInfo').innerHTML=[['📍',userProfile.location],['📞',userProfile.phone],['✉️',myEmail()]].filter(x=>x[1]).map(x=>'<div>'+x[0]+' '+esc(x[1])+'</div>').join('');
   spDraw();
@@ -1176,12 +1176,12 @@ function spSet(t){spTab=t;spDraw()}
 function spOpen(id){closeModal('profileModal');showDetail(id)}
 document.getElementById('ppFile').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f||!f.type.startsWith('image/'))return;
-  try{const big=await squareImg(f,320,.75);try{localStorage.setItem(ppKey(),big)}catch(x){return alert('Hindi ma-save: puno ang storage.')}spRender()}catch(err){alert(err.message||'Hindi mabasa ang litrato.')}
+  try{const big=await squareImg(f,320,.75);try{localStorage.setItem(ppKey(),big)}catch(x){return alert('Hindi ma-save: puno ang storage.')}spRender();pmPush('pic',big,ppKey())}catch(err){alert(err.message||'Hindi mabasa ang litrato.')}
 });
 document.getElementById('spCoverFile').addEventListener('change',e=>{
   const f=e.target.files[0];e.target.value='';if(!f||!f.type.startsWith('image/'))return;
   const u=URL.createObjectURL(f),img=new Image();
-  img.onload=()=>{URL.revokeObjectURL(u);const c=document.createElement('canvas');c.width=900;c.height=190;const k=Math.max(900/img.width,190/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(900-w)/2,(190-h)/2,w,h);try{localStorage.setItem(spCoverKey(),c.toDataURL('image/jpeg',.72))}catch(x){return alert('Hindi ma-save: puno ang storage.')}spRender()};
+  img.onload=()=>{URL.revokeObjectURL(u);const c=document.createElement('canvas');c.width=900;c.height=190;const k=Math.max(900/img.width,190/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(900-w)/2,(190-h)/2,w,h);const cv=c.toDataURL('image/jpeg',.72);try{localStorage.setItem(spCoverKey(),cv)}catch(x){return alert('Hindi ma-save: puno ang storage.')}spRender();pmPush('cover',cv,spCoverKey())};
   img.onerror=()=>{URL.revokeObjectURL(u);alert('Hindi mabasa ang litrato.')};img.src=u;
 });
 function openProfile(){spTab='all';pfMode(!userProfile.name);syncThemeSw();document.getElementById('profileEmail').textContent=myEmail();document.getElementById('profileName').value=userProfile.name;document.getElementById('profileOwner').value=userProfile.ownerName||'';document.getElementById('profilePhone').value=userProfile.phone;document.getElementById('profileLocation').value=userProfile.location;pfDraft={photo:userProfile.photo||'',thumb:userProfile.thumb||''};pfRender();openModal('profileModal');spRender()}
@@ -1976,7 +1976,7 @@ async function lstPull(){
     lstSync();
   }catch(e){}finally{lstPulling=false}
 }
-setTimeout(lstPull,800);
+setTimeout(lstPull,800);setTimeout(profHydrate,1500);
 setInterval(()=>{if(!document.hidden)lstPull()},60000);
 window.addEventListener('online',lstPull);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)lstPull()});
@@ -2289,8 +2289,48 @@ async function profUpsert(full){
     chProfC.t=0;
   }catch(e){}
 }
+/* ===== Profile photos -> Supabase (storage + profiles table) ===== */
+const PM_COLS={photo:'photo_url',pic:'pic_url',cover:'cover_url'};
+function persistProfile(){try{localStorage.setItem(USER_STORE+':'+myEmail(),JSON.stringify(userProfile))}catch(e){}}
+async function profMedia(kind,du){
+  const me=String(myEmail()||'').toLowerCase();if(!session||!navigator.onLine||!chEmailOk(me))return null;
+  try{
+    const url=du?await lstUpImg(du):'';
+    await profUpsert(false);
+    await lstReq('/rest/v1/profiles?email=eq.'+encodeURIComponent(me),{method:'PATCH',headers:{Prefer:'return=minimal'},body:{[PM_COLS[kind]]:url}});
+    return url;
+  }catch(e){toast('Hindi na-save online ang photo. Subukan ulit mamaya.');return null}
+}
+function pmPush(kind,du,key){profMedia(kind,du).then(u=>{if(u){try{localStorage.setItem(key,u)}catch(e){}spRender()}})}
+function pfSyncPhoto(old){const cur=userProfile.photo||'';if(cur===old)return;profMedia('photo',cur).then(u=>{if(u&&cur.startsWith('data:')){userProfile.photo=u;persistProfile();spRender()}})}
+function pfCommitPhoto(){const old=userProfile.photo||'';userProfile.photo=pfDraft.photo;userProfile.thumb=pfDraft.thumb;persistProfile();db.products.forEach(x=>{if(x.ownerEmail===myEmail()&&(x.ownerPic||'')!==(userProfile.thumb||'')){x.ownerPic=userProfile.thumb||'';lstQueue(x.id,'upsert')}});try{save()}catch(e){}spRender();profUpsert(true);pfSyncPhoto(old)}
+let pmDone=false;
+async function profHydrate(){
+  const me=String(myEmail()||'').toLowerCase();if(pmDone||!session||!navigator.onLine||!chEmailOk(me))return;
+  try{
+    const rows=await lstReq('/rest/v1/profiles?email=eq.'+encodeURIComponent(me)+'&select=name,owner_name,phone,location,photo,photo_url,pic_url,cover_url&limit=1');
+    pmDone=true;const r=rows&&rows[0];if(!r)return;
+    let ch=0;
+    if(!userProfile.ownerName&&r.owner_name){userProfile.ownerName=r.owner_name;ch=1}
+    if(!userProfile.phone&&r.phone){userProfile.phone=r.phone;ch=1}
+    if(!userProfile.location&&r.location){userProfile.location=r.location;ch=1}
+    if((!userProfile.name||userProfile.name===session.name)&&r.name&&r.name!==userProfile.name){userProfile.name=r.name;ch=1}
+    if(!userProfile.thumb&&r.photo){userProfile.thumb=r.photo;ch=1}
+    const lp=userProfile.photo||'';
+    if(lp.startsWith('data:')){if(!r.photo_url)pfSyncPhoto('')}
+    else if(r.photo_url&&lp!==r.photo_url){userProfile.photo=r.photo_url;ch=1}
+    if(ch)persistProfile();
+    const lc=(k)=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
+    [['pic',ppKey(),r.pic_url],['cover',spCoverKey(),r.cover_url]].forEach(([kind,key,url])=>{
+      const l=lc(key);
+      if(l.startsWith('data:')){if(!url)pmPush(kind,l,key)}
+      else if(url&&l!==url){try{localStorage.setItem(key,url);ch=1}catch(e){}}
+    });
+    if(ch){applyProfile();updateGreeting();spRender()}
+  }catch(e){}
+}
 function startSession(s){
-  session=s;localStorage.setItem(SESSION,JSON.stringify(s));userProfile=loadProfile();profUpsert(false);
+  session=s;localStorage.setItem(SESSION,JSON.stringify(s));userProfile=loadProfile();pmDone=false;profUpsert(false).finally(profHydrate);
   document.getElementById('loginScreen').classList.remove('show');chLoad();render();chPull();
   toast('Welcome, '+(userProfile.name||s.email).split(' ')[0]);
 }
