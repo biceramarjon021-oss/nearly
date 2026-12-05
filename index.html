@@ -965,8 +965,8 @@ header.hdr .avatar{font-weight:600}
 
 <div class="sheet-bg" id="profileModal"><div class="sheet"><div class="grab"></div><div class="sheet-head"><h2>My Profile</h2><button class="close" onclick="closeModal('profileModal')" data-ic="close" aria-label="Close"></button></div>
   <div id="pfView">
-    <div class="sp-cover" id="spCover"><button type="button" class="sp-cam" onclick="document.getElementById('spCoverFile').click()" aria-label="Palitan ang cover photo"></button><input id="spCoverFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div>
-    <div class="sp-avrow"><div class="sp-col"><div class="sp-avwrap"><div class="sp-av" id="spAv"></div><button type="button" class="sp-cam" onclick="document.getElementById('pfFile').click()" aria-label="Palitan ang brand picture"></button></div><div class="sp-cap">Brand</div></div><div class="sp-col"><div class="sp-pwrap"><div class="sp-av" id="spPp"></div><button type="button" class="sp-cam" onclick="document.getElementById('ppFile').click()" aria-label="Palitan ang profile picture"></button><input id="ppFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div><div class="sp-cap">Profile</div></div></div>
+    <div class="sp-cover" id="spCover"><input id="spCoverFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div>
+    <div class="sp-avrow"><div class="sp-col"><div class="sp-avwrap"><div class="sp-av" id="spAv"></div></div><div class="sp-cap">Brand</div></div><div class="sp-col"><div class="sp-pwrap"><div class="sp-av" id="spPp"></div><button type="button" class="sp-cam" onclick="document.getElementById('ppFile').click()" aria-label="Palitan ang profile picture"></button><input id="ppFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div><div class="sp-cap">Profile</div></div></div>
     <div class="sp-name" id="spName"></div><div class="sp-sub" id="spSub"></div>
     <div class="sp-stats" id="spStats"></div>
     <div class="sp-btns"><button type="button" class="btn primary" onclick="closeModal('profileModal');openListing()">+ Add listing</button><button type="button" class="btn" onclick="pfMode(true)">✎ Edit profile</button></div>
@@ -2287,7 +2287,7 @@ async function profUpsert(full){
     await lstReq('/rest/v1/profiles',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:{email:me,name:up.name||session.name||me.split('@')[0],owner_name:up.ownerName||'',phone:up.phone||'',location:up.location||'',photo:th}});
     if(full)await lstReq('/rest/v1/profiles?email=eq.'+encodeURIComponent(me),{method:'PATCH',headers:{Prefer:'return=minimal'},body:{name:up.name||session.name||me.split('@')[0],owner_name:up.ownerName||'',phone:up.phone||'',location:up.location||'',photo:th}});
     chProfC.t=0;
-  }catch(e){}
+  }catch(e){if(full)toast('Profile hindi na-save online: '+(e.message||'error'))}
 }
 /* ===== Profile photos -> Supabase (storage + profiles table) ===== */
 const PM_COLS={photo:'photo_url',pic:'pic_url',cover:'cover_url'};
@@ -2299,7 +2299,7 @@ async function profMedia(kind,du){
     await profUpsert(false);
     await lstReq('/rest/v1/profiles?email=eq.'+encodeURIComponent(me),{method:'PATCH',headers:{Prefer:'return=minimal'},body:{[PM_COLS[kind]]:url}});
     return url;
-  }catch(e){toast('Hindi na-save online ang photo. Subukan ulit mamaya.');return null}
+  }catch(e){toast('Photo hindi na-save online: '+(e.message||'error'));return null}
 }
 function pmPush(kind,du,key){profMedia(kind,du).then(u=>{if(u){try{localStorage.setItem(key,u)}catch(e){}spRender()}})}
 function pfSyncPhoto(old){const cur=userProfile.photo||'';if(cur===old)return;profMedia('photo',cur).then(u=>{if(u&&cur.startsWith('data:')){userProfile.photo=u;persistProfile();spRender()}})}
@@ -2308,7 +2308,7 @@ let pmDone=false;
 async function profHydrate(){
   const me=String(myEmail()||'').toLowerCase();if(pmDone||!session||!navigator.onLine||!chEmailOk(me))return;
   try{
-    const rows=await lstReq('/rest/v1/profiles?email=eq.'+encodeURIComponent(me)+'&select=name,owner_name,phone,location,photo,photo_url,pic_url,cover_url&limit=1');
+    const rows=await lstReq('/rest/v1/profiles?email=eq.'+encodeURIComponent(me)+'&select=*&limit=1');
     pmDone=true;const r=rows&&rows[0];if(!r)return;
     let ch=0;
     if(!userProfile.ownerName&&r.owner_name){userProfile.ownerName=r.owner_name;ch=1}
