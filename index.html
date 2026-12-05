@@ -1210,8 +1210,8 @@ function adGo(i){const a=ADS[i];if(!a)return;if(a.lid&&db.products.some(p=>p.id=
 /* Pindot sa ad = lalaki (fullscreen) at nagiging maikling video ad. May video URL (https .mp4/.webm) = iyon ang pinapatugtog; wala = animated video galing sa ad mismo. */
 
 /* ---------- Events: vertical video feed (scroll pababa, parang TikTok) ---------- */
-let evLikes={},evMuted=true,evIO=null,evCat='All',evLpFired=false;
-const EV_CATS=['All','Community','Drama'];
+let evLikes={},evMuted=true,evIO=null,evCat='Community',evLpFired=false;
+const EV_CATS=['Community'];
 function evTabs(){return '<div class="evf-tabs" role="tablist">'+EV_CATS.map(c=>'<button type="button" role="tab" class="evf-tab'+(c===evCat?' on':'')+'" data-c="'+c+'" aria-selected="'+(c===evCat)+'">'+c+'</button>').join('')+'</div>'}
 try{evLikes=JSON.parse(localStorage.getItem('nearly_ev_likes')||'{}')||{}}catch(e){evLikes={}}
 /* Mga short video na ipo-post ng users: naka-save sa device (IndexedDB) at ina-upload sa Supabase (bucket 'events' + table 'events') kapag naka-setup */
@@ -1236,7 +1236,7 @@ async function evItems(){
   const hid=evRead('nearly_ev_hidden');return out.filter(it=>!hid[it.k]);
 }
 async function openEvents(){
-  closeEvents(1);evCat='All';const o=document.createElement('div');o.className='evf';o.id='evFeed';o.setAttribute('role','dialog');o.setAttribute('aria-label','Events');
+  closeEvents(1);evCat='Community';const o=document.createElement('div');o.className='evf';o.id='evFeed';o.setAttribute('role','dialog');o.setAttribute('aria-label','Events');
   o.innerHTML='<div class="evf-top"><button type="button" class="evf-x" aria-label="Close">'+ic('close')+'</button>'+evTabs()+'<button type="button" class="evf-add" aria-label="Mag-post ng video">'+ic('plusSquare')+'</button></div><div class="evf-scroll"><section class="evi"><div class="evi-in" style="display:grid;place-items:center">Naglo-load…</div></section></div>';
   document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   o.querySelector('.evf-x').onclick=()=>closeEvents();o.querySelector('.evf-add').onclick=()=>evPostUi();
@@ -1254,7 +1254,7 @@ async function evRender(){
   const o=document.getElementById('evFeed');if(!o)return;const all=await evItems();if(!document.getElementById('evFeed'))return;o._all=all;evPaint();
 }
 function evPaint(){
-  const o=document.getElementById('evFeed');if(!o)return;const grid=evCat==='Community',items=(o._all||[]).filter(it=>grid?it.cat==='Community':(!it.isImg&&(evCat==='All'||it.cat===evCat)));o._items=items;o.classList.toggle('grid',grid);if(evIO){evIO.disconnect();evIO=null}o.querySelectorAll('.evf-hint').forEach(h=>h.remove());
+  const o=document.getElementById('evFeed');if(!o)return;const grid=evCat==='Community',items=(o._all||[]).filter(it=>grid?it.kind==='v':(!it.isImg&&(evCat==='All'||it.cat===evCat)));o._items=items;o.classList.toggle('grid',grid);if(evIO){evIO.disconnect();evIO=null}o.querySelectorAll('.evf-hint').forEach(h=>h.remove());
   o.querySelectorAll('.evf-tab').forEach(b=>{const on=b.dataset.c===evCat;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   if(grid)return evGrid(o,items);
   const sec=items.map((it,n)=>{
@@ -1401,7 +1401,7 @@ function evPostUi(){
   if(!session){closeEvents(1);return showLogin()}
   const o=document.getElementById('evFeed');if(!o||o.querySelector('.evpost'))return;
   const d=document.createElement('div');d.className='evpost';
-  d.innerHTML='<div class="evpost-in"><h3>Mag-post ng litrato o video</h3><div class="muted">Kahit anong video, hanggang 1 minuto. Awtomatikong ginagawang low quality para magkasya. Piliin kung saan i-popost. Litrato (hanggang 5) ay sa Community lang.</div><div class="field"><select id="evCat" aria-label="Saan i-post">'+['All','Community','Drama'].map(c=>'<option value="'+c+'"'+(c===evCat?' selected':'')+'>'+(c==='All'?'All (video feed)':c)+'</option>').join('')+'</select></div><div class="field"><input id="evFile" type="file" accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.heic,.heif,.bmp,.mp4,.mov,.m4v,.3gp,.webm,.mkv,.avi" multiple></div><div class="field"><input id="evCap" maxlength="120" placeholder="Caption (hal. Sound system para sa kasal)"></div><div id="evMsg" class="muted" style="min-height:18px"></div><button type="button" class="btn primary block" id="evGo">Post</button><button type="button" class="btn block" id="evNo">Cancel</button></div>';
+  d.innerHTML='<div class="evpost-in"><h3>Mag-post ng litrato o video</h3><div class="muted">Kahit anong video, hanggang 1 minuto. Awtomatikong ginagawang low quality para magkasya. Hanggang 5 litrato ang puwede.</div><div class="field"><input id="evFile" type="file" accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.heic,.heif,.bmp,.mp4,.mov,.m4v,.3gp,.webm,.mkv,.avi" multiple></div><div class="field"><input id="evCap" maxlength="120" placeholder="Caption (hal. Sound system para sa kasal)"></div><div id="evMsg" class="muted" style="min-height:18px"></div><button type="button" class="btn primary block" id="evGo">Post</button><button type="button" class="btn block" id="evNo">Cancel</button></div>';
   o.appendChild(d);d.querySelector('#evNo').onclick=()=>d.remove();d.querySelector('#evGo').onclick=()=>evPost(d);
 }
 function evCompressVideo(f,onP){return new Promise((res,rej)=>{
