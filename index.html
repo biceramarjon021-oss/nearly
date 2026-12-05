@@ -9,7 +9,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23EC407A'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23fff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M21.14 9.87A8 8 0 0 1 21.14 22.13M10.86 22.13A8 8 0 0 1 10.86 9.87'/%3E%3Cpath opacity='.55' d='M24.36 6.04A13 13 0 0 1 24.36 25.96M7.64 25.96A13 13 0 0 1 7.64 6.04'/%3E%3C/g%3E%3C/svg%3E">
 <title>Nearly</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
@@ -889,6 +888,7 @@ header.hdr .avatar{font-weight:600}
 .sp-tabs button.on{background:rgba(236,64,122,.14);color:#EC407A}
 .sp-post{display:block;width:100%;box-sizing:border-box;text-align:left;border:1px solid rgba(128,128,128,.3);border-radius:12px;padding:10px;margin-bottom:10px;background:none;color:var(--ink);font:inherit;cursor:pointer;overflow-wrap:anywhere}
 .sp-post img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:8px;background:#000}
+.note:empty{display:none}
 </style>
 </head>
 <body>
@@ -936,15 +936,9 @@ header.hdr .avatar{font-weight:600}
   <div class="brand"><svg class="nmark" viewBox="0 0 32 32" aria-hidden="true"><circle class="nd" cx="16" cy="16" r="3.4"/><path class="na" d="M21.14 9.87A8 8 0 0 1 21.14 22.13"/><path class="na" d="M10.86 22.13A8 8 0 0 1 10.86 9.87"/><path class="nb" d="M24.36 6.04A13 13 0 0 1 24.36 25.96"/><path class="nb" d="M7.64 25.96A13 13 0 0 1 7.64 6.04"/></svg><span class="nw"><span class="n-a">Near</span><span class="n-b">ly</span></span></div>
   <h1 id="lcTitle">Sign in</h1>
   <p>Mag-sign in para makapag-rent at mag-post.</p>
-  <div id="lcBox">
-        <div class="field full" style="margin-bottom:12px"><label for="lcEmail" class="muted">Email</label><input id="lcEmail" type="email" autocomplete="email" placeholder="marjonbicera07@gmail.com" onkeydown="if(event.key==='Enter')lcSubmit()"></div>
-    <div class="note" id="lcNote" role="status" style="margin-bottom:12px;color:var(--error)"></div>
-    <button class="btn primary block" type="button" id="lcBtn" onclick="lcSubmit()">Sign in</button>
-      </div>
-  <div class="login-or"><span>o</span></div>
-  <button class="btn block gh" type="button" id="ghBtn" onclick="ghStart()"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Continue with GitHub</button>
+  
+  <button class="btn primary block gh" type="button" id="ghBtn" onclick="ghStart()"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Continue with GitHub</button>
   <div class="note" id="ghNote" role="status" style="margin-top:12px;color:var(--error)"></div>
-  <div class="note" id="loginNote" style="margin-top:16px"></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -1105,13 +1099,10 @@ const TYPES={
 const UNIT_TEXT={night:'night',hour:'hour',day:'day',week:'week',month:'month',one:'item',pc:'piece',dozen:'dozen',box:'box',kg:'kg'};
 const UNIT_OPT={night:'Per night',hour:'Per hour',day:'Per day',week:'Per week',month:'Per month',one:'Per item',pc:'Per piece',dozen:'Per dozen',box:'Per box',kg:'Per kg'};
 
-/* ===== Gmail login =====
-   Ilagay dito ang Client ID mula sa Google Cloud Console (OAuth Client ID, type: Web application). */
-const GOOGLE_CLIENT_ID='YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
 const SESSION='rentease_session_v1';
 function getSession(){try{return JSON.parse(localStorage.getItem(SESSION))}catch(e){return null}}
 let session=getSession();
-if(session&&session.via==='demo'){session.via='email';try{localStorage.setItem(SESSION,JSON.stringify(session))}catch(e){}}
+if(session&&session.via!=='supa'){session=null;try{localStorage.removeItem(SESSION)}catch(e){}}
 function myEmail(){return session?session.email:''}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(USER_STORE+':'+myEmail()))||{name:session?session.name:'',ownerName:'',phone:'',location:''}}catch(e){return{name:'',ownerName:'',phone:'',location:''}}}
 let userProfile=loadProfile();
@@ -1375,7 +1366,7 @@ async function evDelete(it){
   if(!confirm('Burahin ang post na ito?'))return;evDeleting=true;
   const q='/rest/v1/events?id=eq.'+encodeURIComponent(it.id);
   try{
-    const row=isDemo()?[]:await lstReq(q+'&select=id,url');
+    const row=await lstReq(q+'&select=id,url');
     if(row&&row.length){
       const gone=await lstReq(q,{method:'DELETE',headers:{Prefer:'return=representation'}});
       if(!gone||!gone.length)throw new Error('forbidden');
@@ -1464,14 +1455,14 @@ async function evPost(d){
   const id='ev'+Date.now()+Math.random().toString(36).slice(2,6),rec={id:id,blob:ups[0],blobs:ups,caption:cap,owner:evPerson(),ownerEmail:myEmail(),created:new Date().toISOString()};
   try{await evLocalPut(rec)}catch(e){go.disabled=false;return msg.textContent='Hindi ma-save sa device (puno ang storage).'}
   let shared=false;
-  if(navigator.onLine&&!isDemo()){try{
+  if(navigator.onLine){try{
     msg.textContent='Ina-upload…';const dx=imgs?'jpg':'mp4',urls=[];
     for(let i=0;i<ups.length;i++){const b=ups[i],ext=(b.type.split('/')[1]||dx).replace(/[^a-z0-9]/gi,'').slice(0,5)||dx,path=id+(ups.length>1?'-'+i:'')+'.'+ext;
       await lstReq('/storage/v1/object/events/'+path,{method:'POST',raw:true,body:b,headers:{'Content-Type':b.type,'x-upsert':'false'}});
       urls.push(LST_BASE+'/storage/v1/object/public/events/'+path)}
     await lstReq('/rest/v1/events',{method:'POST',headers:{Prefer:'return=minimal'},body:{id:id,owner_email:rec.ownerEmail,owner:rec.owner,caption:cap,url:urls.join('|')}});shared=true;evRemoteC.t=0
   }catch(e){}}
-  d.remove();toast(shared?'Na-post!':(!isDemo()&&navigator.onLine&&ups[0]&&ups[0].size>50*1048576)?'Hindi na-upload: masyadong malaki para sa server (50 MB ang limit nito). Naka-save lang sa device mo.':isDemo()?'Na-post (demo: sa device mo lang makikita).':'Naka-save sa device mo lang muna (hindi pa naka-setup ang upload).');await evRender();
+  d.remove();toast(shared?'Na-post!':(navigator.onLine&&ups[0]&&ups[0].size>50*1048576)?'Hindi na-upload: masyadong malaki para sa server (50 MB ang limit nito). Naka-save lang sa device mo.':'Naka-save sa device mo lang muna (hindi pa naka-setup ang upload).');await evRender();
 }
 function closeEvents(quick){evUrls.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});evUrls=[];const o=document.getElementById('evFeed');if(evIO){evIO.disconnect();evIO=null}if(!o)return;o.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});if(quick)o.remove();else{o.classList.remove('on');setTimeout(()=>o.remove(),200)}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEvents()});
@@ -1700,7 +1691,6 @@ function paySdkLoad(){
 function payCard(){return{type:'CARD',parameters:{allowedAuthMethods:['PAN_ONLY','CRYPTOGRAM_3DS'],allowedCardNetworks:['VISA','MASTERCARD']}}}
 function payCancel(){if(payJob&&payJob.charging)return toast('Pinoproseso pa ang bayad…');payJob=null;document.getElementById('payButtons').innerHTML='';closeModal('payModal')}
 async function payStart(usd,desc,onPaid){
-  if(isDemo()||(session&&session.via==='email'))return alert('Wala pang payment setup. Hindi pa available ang bayad.');
   const C=PAY_CFG,live=C.environment==='PRODUCTION';
   if(live&&(!C.merchantId||!C.chargeUrl||C.gateway==='example'))return alert('Hindi pa kumpleto ang Google Pay setup (merchantId, gateway, chargeUrl).');
   if(location.protocol!=='https:')return alert('Para gumana ang Google Pay, dapat naka-host ang app sa https link.');
@@ -1932,7 +1922,7 @@ async function lstUpImg(du){
   return LST_IMG+path;
 }
 async function lstSync(){
-  if(lstBusy||!navigator.onLine||isDemo())return;if(!lstOut().length)return;lstBusy=true;
+  if(lstBusy||!navigator.onLine)return;if(!lstOut().length)return;lstBusy=true;
   const failed=new Set();let it;
   try{
     while((it=lstOut().find(x=>!failed.has(x.id+'|'+x.op)))){
@@ -2023,7 +2013,7 @@ function chTick(m){
 }
 /* Mag-send ng receipt para sa mga natanggap ko: kind 'd' = delivered, 's' = seen */
 function chAck(kind,onlyThread){
-  const me=chMe();if(!session||isDemo()||!chEmailOk(me))return;
+  const me=chMe();if(!session||!chEmailOk(me))return;
   const lat=new Map();
   chMsgs.forEach(m=>{if(m.to===me&&(!onlyThread||m.thread===onlyThread)){const e=lat.get(m.thread);if(!e||m.at>e.at)lat.set(m.thread,{at:m.at,from:m.from})}});
   lat.forEach((v,t)=>{
@@ -2079,7 +2069,7 @@ function chSend(toEmail,toName,p,body,thread){
 }
 window.chatSend=chSend;
 async function chSync(){
-  if(chBusy||!session||!navigator.onLine||isDemo())return;if(!chOut().length)return;chBusy=true;
+  if(chBusy||!session||!navigator.onLine)return;if(!chOut().length)return;chBusy=true;
   const failed=new Set();let m;
   try{
     while((m=chOut().find(x=>!failed.has(x.id)))){
@@ -2215,7 +2205,7 @@ function chBody(b){const m=chMedia(b);if(!m)return '<span style="white-space:pre
 function chPrev(b){const m=chMedia(b);return m?(m[1]==='img'?'📷 Photo':m[1]==='file'?'📎 '+(m[3]||'File'):'🎤 Voice message'):String(b||'').replace(/\s+/g,' ')}
 function chZoom(src){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:grid;place-items:center;cursor:pointer';o.innerHTML='<img alt="" style="max-width:100%;max-height:100%;object-fit:contain">';o.firstChild.src=src;o.onclick=()=>o.remove();document.body.appendChild(o)}
 async function chUpload(blob,ext){
-  if(isDemo()||!navigator.onLine)throw new Error('offline');
+  if(!navigator.onLine)throw new Error('offline');
   const path='chat-'+Date.now()+Math.random().toString(36).slice(2,6)+'.'+ext;
   await lstReq('/storage/v1/object/events/'+path,{method:'POST',raw:true,body:blob,headers:{'Content-Type':(blob.type||'application/octet-stream').split(';')[0],'x-upsert':'false'}});
   return LST_BASE+'/storage/v1/object/public/events/'+path;
@@ -2223,7 +2213,7 @@ async function chUpload(blob,ext){
 function chShrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),img=new Image();img.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.65)};img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
 async function chSendMedia(kind,blob,ext,name){
   try{const url=await chUpload(blob,ext);if(chPost('['+kind+']'+url+(name?'|'+name:'')))chDraw()}
-  catch(e){alert(isDemo()?'Hindi available ang photo/voice sa demo.':'Hindi na-send. Tingnan ang koneksyon at subukan ulit.')}
+  catch(e){alert('Hindi na-send. Tingnan ang koneksyon at subukan ulit.')}
 }
 function chPopClose(){const p=document.getElementById('chPop');if(p)p.remove()}
 function chPopOpen(o){const f=document.querySelector('#chatBody .chat-send');if(!f)return null;const had=document.getElementById('chPop'),same=had&&had.dataset.k===o.k;chPopClose();if(same)return null;const d=document.createElement('div');d.className='cs-pop';d.id='chPop';d.dataset.k=o.k;d.innerHTML=o.h;f.parentNode.insertBefore(d,f);return d}
@@ -2288,11 +2278,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chPull()})
 
 
 /* Login flow */
-function isDemo(){return !!(session&&session.via==='demo')}
 function showLogin(){document.getElementById('loginScreen').classList.add('show')}
 /* Profile sa table "profiles": insert kung wala pa (ignore-duplicates), PATCH para sa sariling detalye (hindi ginagalaw ang is_admin) */
 async function profUpsert(full){
-  const me=String(myEmail()||'').toLowerCase();if(!session||isDemo()||!navigator.onLine||!chEmailOk(me))return;
+  const me=String(myEmail()||'').toLowerCase();if(!session||!navigator.onLine||!chEmailOk(me))return;
   try{
     const up=userProfile||{},th=typeof up.thumb==='string'&&up.thumb.length<=60000?up.thumb:'';
     await lstReq('/rest/v1/profiles',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:{email:me,name:up.name||session.name||me.split('@')[0],owner_name:up.ownerName||'',phone:up.phone||'',location:up.location||'',photo:th}});
@@ -2314,52 +2303,7 @@ function endSession(){
   clearInterval(chTimer);chMsgs=[];chRc={};chView='list';chThread=null;chCompose=null;try{closeModal('chatModal')}catch(e){}
   localStorage.removeItem(SESSION);session=null;userProfile={name:'',ownerName:'',phone:'',location:'',photo:'',thumb:''};
   closeModal('profileModal');chBadge();
-  try{if(window.google&&google.accounts)google.accounts.id.disableAutoSelect()}catch(e){}
   showLogin();render();
-}
-function isGmail(e){return /^[^\s@]+@gmail\.com$/i.test(e)}
-function parseJwt(t){const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(atob(b).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}
-function onGoogle(resp){
-  try{
-    const u=parseJwt(resp.credential);
-    if(!u.email||!isGmail(u.email))return alert('Only Gmail accounts are accepted.');
-    startSession({email:u.email.toLowerCase(),name:u.name||u.email.split('@')[0],picture:u.picture||'',via:'google'});
-  }catch(e){alert('Could not sign in. Please try again.')}
-}
-function initGoogle(tries){
-  tries=tries||0;
-  const note=document.getElementById('loginNote'),hasId=!GOOGLE_CLIENT_ID.startsWith('YOUR_');
-  if(!hasId){note.textContent='';return}
-  if(window.google&&google.accounts){
-    google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogle});
-    google.accounts.id.renderButton(document.getElementById('gBtn'),{theme:'outline',size:'large',shape:'rectangular',text:'continue_with',width:330});
-    note.textContent='Only Gmail accounts are accepted. Your session is saved in this browser.';
-  }else if(tries<20){setTimeout(()=>initGoogle(tries+1),500)}
-  else note.textContent='Could not load Google Sign-In. Check your internet connection and reload the page.';
-}
-/* ===== EMAIL LOGIN =====
-   Walang password. Email lang; dapat nasa table "profiles" (SQL). Ang session ay via:'email' at gumagamit ng anon key,
-   kaya nakaka-sync sa Supabase tables (listings, messages, events, ads, profiles). */
-const ALLOWED_EMAIL='marjonbicera07@gmail.com';
-function lcMsg(t){const n=document.getElementById('lcNote');if(n)n.textContent=t||''}
-async function lcSubmit(){
-  const $=id=>document.getElementById(id),email=($('lcEmail').value||'').trim().toLowerCase();
-  if(!email)return lcMsg('Ilagay ang email.');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return lcMsg('Mali ang email.');
-  const btn=$('lcBtn');btn.disabled=true;lcMsg('Sina-sign in…');
-  try{
-    /* Pinapayagan lang ang email na nasa table "profiles" (SQL). Kapag offline o hindi abot ang server, ALLOWED_EMAIL lang. */
-    let ok=email===ALLOWED_EMAIL,name=email===ALLOWED_EMAIL?'Marjon':'',admin=email===ALLOWED_EMAIL;
-    if(navigator.onLine){
-      try{
-        const r=await lstReq('/rest/v1/profiles?select=email,name,is_admin&email=eq.'+encodeURIComponent(email)+'&limit=1');
-        if(Array.isArray(r)){if(r.length){ok=true;name=r[0].name||name;admin=!!r[0].is_admin}else ok=false}
-      }catch(e){}
-    }
-    if(!ok)return lcMsg('Hindi pinapayagan ang email na ito.');
-    lcMsg('');
-    startSession({email:email,name:name||email.split('@')[0],picture:'',via:'email',admin:admin});
-  }finally{btn.disabled=false}
 }
 /* ===== GitHub login (Supabase Auth, PKCE) ===== */
 let ghRefreshing=null;
@@ -2422,7 +2366,6 @@ async function ghCallback(){
   }catch(e){ghNote('Hindi nagtagumpay ang GitHub login. Subukan ulit.')}
   finally{if(btn)btn.disabled=false}
 }
-window.addEventListener('load',initGoogle);
 hydrateIcons();
 render();
 if(!session)showLogin();
