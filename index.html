@@ -1401,7 +1401,7 @@ function evPostUi(){
   if(!session){closeEvents(1);return showLogin()}
   const o=document.getElementById('evFeed');if(!o||o.querySelector('.evpost'))return;
   const d=document.createElement('div');d.className='evpost';
-  d.innerHTML='<div class="evpost-in"><h3>Mag-post ng litrato o video</h3><div class="muted">Hanggang '+EV_MAX_SEC+' segundo. Awtomatikong ginagawang low quality ang litrato at video para magkasya. Para sa mga event, party, o paupahan mo. Mapupunta ito sa Community. Hanggang 5 litrato ang puwede.</div><div class="field"><input id="evFile" type="file" accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.heic,.heif,.bmp,.mp4,.mov,.m4v,.3gp,.webm,.mkv,.avi" multiple></div><div class="field"><input id="evCap" maxlength="120" placeholder="Caption (hal. Sound system para sa kasal)"></div><div id="evMsg" class="muted" style="min-height:18px"></div><button type="button" class="btn primary block" id="evGo">Post</button><button type="button" class="btn block" id="evNo">Cancel</button></div>';
+  d.innerHTML='<div class="evpost-in"><h3>Mag-post ng litrato o video</h3><div class="muted">Kahit anong video, hanggang 1 minuto. Awtomatikong ginagawang low quality para magkasya. Piliin kung saan i-popost. Litrato (hanggang 5) ay sa Community lang.</div><div class="field"><select id="evCat" aria-label="Saan i-post">'+['All','Community','Drama'].map(c=>'<option value="'+c+'"'+(c===evCat?' selected':'')+'>'+(c==='All'?'All (video feed)':c)+'</option>').join('')+'</select></div><div class="field"><input id="evFile" type="file" accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.heic,.heif,.bmp,.mp4,.mov,.m4v,.3gp,.webm,.mkv,.avi" multiple></div><div class="field"><input id="evCap" maxlength="120" placeholder="Caption (hal. Sound system para sa kasal)"></div><div id="evMsg" class="muted" style="min-height:18px"></div><button type="button" class="btn primary block" id="evGo">Post</button><button type="button" class="btn block" id="evNo">Cancel</button></div>';
   o.appendChild(d);d.querySelector('#evNo').onclick=()=>d.remove();d.querySelector('#evGo').onclick=()=>evPost(d);
 }
 function evCompressVideo(f,onP){return new Promise((res,rej)=>{
@@ -1431,22 +1431,23 @@ function evCompressVideo(f,onP){return new Promise((res,rej)=>{
   }catch(e){rej(e)}
 })}
 async function evPost(d){
-  const fs=[...d.querySelector('#evFile').files],cat='Community',cap='#'+cat+' '+d.querySelector('#evCap').value.trim().slice(0,120-cat.length-2),msg=d.querySelector('#evMsg'),go=d.querySelector('#evGo');
+  const fs=[...d.querySelector('#evFile').files],cat=(d.querySelector('#evCat')||{}).value||'Community',capT=d.querySelector('#evCap').value.trim(),cap=cat==='All'?capT.slice(0,120):'#'+cat+' '+capT.slice(0,120-cat.length-2),msg=d.querySelector('#evMsg'),go=d.querySelector('#evGo');
   if(!fs.length)return msg.textContent='Pumili muna ng litrato o video.';
   const evKind=f=>{const t=f.type||'',x=(f.name.split('.').pop()||'').toLowerCase();if(/^image\//.test(t)||/^(jpe?g|png|gif|webp|heic|heif|bmp)$/.test(x))return'image';if(/^video\//.test(t)||/^(mp4|mov|m4v|3gp|webm|mkv|avi)$/.test(x))return'video';return''},imgs=fs.every(f=>evKind(f)==='image'),vid=fs.length===1&&evKind(fs[0])==='video';
   if(!imgs&&!vid)return msg.textContent=fs.length>1?'Litrato lang ang puwede kung higit sa isa.':'Litrato o video lang ang puwede.';
   if(imgs&&fs.length>5)return msg.textContent='Hanggang 5 litrato lang.';
+  if(imgs&&cat!=='Community')return msg.textContent='Video lang ang puwede sa '+cat+'. Piliin ang Community para sa litrato.';
   if(fs.some(f=>f.size>EV_MAX_MB*1048576))return msg.textContent='Masyadong malaki ang file (max '+EV_MAX_MB+' MB).';
   go.disabled=true;msg.textContent=imgs?'Inihahanda ang litrato…':'Sinusuri ang video…';
   let ups=[];
   if(imgs){try{ups=await Promise.all(fs.map(evShrink))}catch(e){go.disabled=false;return msg.textContent='Hindi mabasa ang litrato. Subukan ang JPG o PNG.'}}
   else{
     const f=fs[0],dur=await new Promise(res=>{const v=document.createElement('video'),u=URL.createObjectURL(f);v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(u);res(v.duration)};v.onerror=()=>{URL.revokeObjectURL(u);res(0)};v.src=u});
-    if(!(dur>0))return(go.disabled=false,msg.textContent='Hindi mabasa ang video na ito.');
+    const unread=!(dur>0);if(unread&&f.size>EV_UP_MB*1048576)return(go.disabled=false,msg.textContent='Hindi mabasa ang video na ito at masyadong malaki. Subukan ang mas maikling video.');if(unread)ups=[f];
     if(dur>EV_MAX_SEC+0.5)return(go.disabled=false,msg.textContent='Masyadong mahaba ('+Math.round(dur)+'s). Max '+EV_MAX_SEC+' segundo.');
     msg.textContent='Kino-convert ang video sa low quality… 0%';
     let out=null;
-    try{out=await evCompressVideo(f,p=>{msg.textContent='Kino-convert ang video sa low quality… '+Math.round(p*100)+'%. Huwag lumipat ng app.'})}catch(e){out=null}
+    try{if(!unread)out=await evCompressVideo(f,p=>{msg.textContent='Kino-convert ang video sa low quality… '+Math.round(p*100)+'%. Huwag lumipat ng app.'})}catch(e){out=null}
     if(out&&out.size>0&&(out.size<f.size||f.size>EV_UP_MB*1048576))ups=[out];
     else if(f.size<=EV_UP_MB*1048576)ups=[f];
     else return(go.disabled=false,msg.textContent='Hindi ma-convert ang video sa device na ito at masyadong malaki ito. Subukan ang mas maikling video.');
@@ -1462,7 +1463,7 @@ async function evPost(d){
       urls.push(LST_BASE+'/storage/v1/object/public/events/'+path)}
     await lstReq('/rest/v1/events',{method:'POST',headers:{Prefer:'return=minimal'},body:{id:id,owner_email:rec.ownerEmail,owner:rec.owner,caption:cap,url:urls.join('|')}});shared=true;evRemoteC.t=0
   }catch(e){}}
-  d.remove();toast(shared?'Na-post!':(navigator.onLine&&ups[0]&&ups[0].size>50*1048576)?'Hindi na-upload: masyadong malaki para sa server (50 MB ang limit nito). Naka-save lang sa device mo.':'Naka-save sa device mo lang muna (hindi pa naka-setup ang upload).');await evRender();
+  d.remove();toast(shared?'Na-post!':(navigator.onLine&&ups[0]&&ups[0].size>50*1048576)?'Hindi na-upload: masyadong malaki para sa server (50 MB ang limit nito). Naka-save lang sa device mo.':'Naka-save sa device mo lang muna (hindi pa naka-setup ang upload).');evCat=cat;await evRender();
 }
 function closeEvents(quick){evUrls.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});evUrls=[];const o=document.getElementById('evFeed');if(evIO){evIO.disconnect();evIO=null}if(!o)return;o.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});if(quick)o.remove();else{o.classList.remove('on');setTimeout(()=>o.remove(),200)}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEvents()});
