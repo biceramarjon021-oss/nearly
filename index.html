@@ -159,7 +159,6 @@ button:disabled{opacity: .38;cursor: not-allowed}
 .typetag{position: absolute;left: 8px;top: 8px;z-index: 1;max-width: calc(100% - 16px);height: 22px;padding: 0 8px;display: inline-flex;align-items: center;background: rgba(255, 255, 255, .92);border-radius: var(--radius);color: var(--ink);font-size:12px;font-weight: 500;letter-spacing: .0333em;white-space: nowrap;overflow: hidden;text-overflow: ellipsis}
 .chat-row{position: relative;-webkit-user-select: none;user-select: none;-webkit-touch-callout: none}
 .chat-del{position: absolute;inset: 0;z-index: 2;display: flex;align-items: center;justify-content: center;gap: 12px;background: var(--surface)}
-.boost-tag{position: absolute;right: 8px;top: 8px;z-index: 1;height: 22px;padding: 0 8px;display: inline-flex;align-items: center;background: var(--warning);border-radius: var(--radius);color: #fff;font-size:12px;font-weight: 700;letter-spacing: .02em;white-space: nowrap}
 .card h3{font-family: var(--font-display);font-weight: 400;margin: 0;padding: 12px 12px 0;font-size: 16px;line-height: 1.25;letter-spacing: .0125em;display: -webkit-box;-webkit-line-clamp: 2;line-clamp: 2;-webkit-box-orient: vertical;overflow: hidden}
 .card .meta{padding: 4px 12px 0;font-size: 12px;line-height: 1.4;letter-spacing: .0333em;color: var(--ink2);white-space: nowrap;overflow: hidden;text-overflow: ellipsis}
 .card .price{padding: 8px 12px 8px;font-size: 12px;color: var(--ink2)}
@@ -906,19 +905,20 @@ header.hdr .avatar{font-weight:600}
 .login .lg-help{margin:16px 0 0;color:var(--ink2,#666);font-size:14px}
 .login .note{margin:12px 0 0}
 </style>
+<style>#profileModal .sheet-head{position:static}</style>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><div class="sp-in">
   <div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span>
     <svg viewBox="0 0 32 32"><circle class="d" cx="16" cy="16" r="3.4"/><path class="a" pathLength="1" d="M21.14 9.87A8 8 0 0 1 21.14 22.13"/><path class="a" pathLength="1" d="M10.86 22.13A8 8 0 0 1 10.86 9.87"/><path class="b" pathLength="1" d="M24.36 6.04A13 13 0 0 1 24.36 25.96"/><path class="b" pathLength="1" d="M7.64 25.96A13 13 0 0 1 7.64 6.04"/></svg></div>
   <div class="sp-word">Near<i>ly</i></div>
-  <div class="sp-tag">Rent gamit, rooms &amp; resorts near you</div>
+  <div class="sp-tag">Rent items, rooms &amp; resorts near you</div>
   <div class="sp-bar"></div>
 </div></div>
 <script>(function(){var el=document.getElementById('splash');if(!el)return;var r=false;try{r=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}var done=false;function end(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},650)}el.addEventListener('click',end);setTimeout(end,r?500:7000)})();</script>
 <div class="app">
 <header class="hdr"><div class="hdr-in">
-  <div class="searchbar"><span class="ic" data-ic="search" style="display:contents"></span><input id="search" placeholder="Search gamit, room o resort..."></div>
+  <div class="searchbar"><span class="ic" data-ic="search" style="display:contents"></span><input id="search" placeholder="Search items, rooms or resorts..."></div>
   <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Dark background"></button>
   <div class="avatar" id="avatar" onclick="openProfile()">?</div>
 </div></header>
@@ -933,13 +933,6 @@ header.hdr .avatar{font-weight:600}
   <div class="rbar" id="catalog"><div><h2 id="catalogTitle">Marketplace Listings</h2><small id="resultCount"></small></div>
     <select id="sort" onchange="render()"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
     <div class="grid" id="products"></div>
-  <section id="boostView" class="inview" style="display:none">
-  <div class="note">Boost your listing para mauna ito sa feed at may <b>Boosted</b> tag. Bayad gamit ang <b>Google Pay</b>.</div>
-  <div id="boostWallet"></div>
-  <button class="btn block" type="button" style="margin:0 0 16px" onclick="openAdCreate()">Create ad</button>
-  <h3 style="margin:0 0 8px;font-size:15px">Boost a listing</h3>
-  <div id="boostList"></div>
-</section>
   <section id="callView" class="inview" style="display:none">
   <div id="callList"></div>
 </section>
@@ -953,7 +946,7 @@ header.hdr .avatar{font-weight:600}
   <div class="lg-brand"><svg class="lg-mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="d" cx="16" cy="16" r="3.4"/><path class="a" d="M21.14 9.87A8 8 0 0 1 21.14 22.13"/><path class="a" d="M10.86 22.13A8 8 0 0 1 10.86 9.87"/><path class="b" d="M24.36 6.04A13 13 0 0 1 24.36 25.96"/><path class="b" d="M7.64 25.96A13 13 0 0 1 7.64 6.04"/></svg><div class="lg-word">Near<i>ly</i></div></div>
   <h1 id="lcTitle">Log in or sign up</h1>
   <button type="button" class="lg-cta" id="ghBtn" onclick="ghStart()"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Continue with GitHub</span></button>
-  <p class="lg-help">Mag-sign in para makapag-rent at mag-post.</p>
+  <p class="lg-help">Sign in to rent and post.</p>
   <div class="note" id="ghNote" role="status" style="margin-top:12px;color:var(--error)"></div>
   </div>
 </div>
@@ -967,8 +960,8 @@ header.hdr .avatar{font-weight:600}
    <div class="field"><label id="priceLabel">Price (₱)</label><input id="pPrice" type="number" min="1" required inputmode="numeric"></div>
    <div class="field"><label id="unitLabel">Rate unit</label><select id="pUnit"></select></div>
    <div class="field"><label>Location</label><input id="pLocation" required placeholder="Barangay, City"></div>
-   <div class="field"><label>Your full name</label><input id="pOwnerName" maxlength="60" placeholder="hal. Juan Dela Cruz" required></div>
-   <div class="field"><label>Brand / business name</label><input id="pOwner" maxlength="60" placeholder="hal. Villa Rosario" required></div>
+   <div class="field"><label>Your full name</label><input id="pOwnerName" maxlength="60" placeholder="e.g. Juan Dela Cruz" required></div>
+   <div class="field"><label>Brand / business name</label><input id="pOwner" maxlength="60" placeholder="e.g. Villa Rosario" required></div>
    <div class="field full"><label>Contact number (CP)</label><input id="pPhone" required inputmode="tel" placeholder="09XX XXX XXXX"></div>
    <div class="field full"><label>Photo (optional)</label><input id="pImageFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif"><div id="photoPreview" class="upload-preview" style="display:none"><img id="photoPreviewImg" alt="Photo preview"><button type="button" class="btn sm" onclick="clearPhoto()">Remove</button></div></div>
    <div class="field full"><label>Description</label><textarea id="pDesc" rows="3" placeholder="Condition, what is included, deposit."></textarea></div>
@@ -983,7 +976,7 @@ header.hdr .avatar{font-weight:600}
 <div class="sheet-bg" id="profileModal"><div class="sheet"><div class="grab"></div><div class="sheet-head"><h2>My Profile</h2><button class="close" onclick="closeModal('profileModal')" data-ic="close" aria-label="Close"></button></div>
   <div id="pfView">
     <div class="sp-cover" id="spCover"><input id="spCoverFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div>
-    <div class="sp-avrow"><div class="sp-col"><div class="sp-avwrap"><div class="sp-av" id="spAv"></div></div><div class="sp-cap">Brand</div></div><div class="sp-col"><div class="sp-pwrap"><div class="sp-av" id="spPp"></div><button type="button" class="sp-cam" onclick="document.getElementById('ppFile').click()" aria-label="Palitan ang profile picture"></button><input id="ppFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div><div class="sp-cap">Profile</div></div></div>
+    <div class="sp-avrow"><div class="sp-col"><div class="sp-avwrap"><div class="sp-av" id="spAv"></div></div><div class="sp-cap">Brand</div></div><div class="sp-col"><div class="sp-pwrap"><div class="sp-av" id="spPp"></div><button type="button" class="sp-cam" onclick="document.getElementById('ppFile').click()" aria-label="Change profile picture"></button><input id="ppFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden></div><div class="sp-cap">Profile</div></div></div>
     <div class="sp-name" id="spName"></div><div class="sp-sub" id="spSub"></div>
     <div class="sp-stats" id="spStats"></div>
     <div class="sp-btns"><button type="button" class="btn primary" onclick="closeModal('profileModal');openListing()">+ Add listing</button><button type="button" class="btn" onclick="pfMode(true)">✎ Edit profile</button></div>
@@ -992,11 +985,11 @@ header.hdr .avatar{font-weight:600}
     <div id="spBody"></div>
   </div>
   <div id="pfEdit" hidden>
-  <button class="btn sm" type="button" onclick="pfMode(false)">← Back sa profile</button>
+  <button class="btn sm" type="button" onclick="pfMode(false)">← Back to profile</button>
   <div class="note">Signed in as <b id="profileEmail"></b></div>
   <div class="pf-photo"><div class="pf-pic" id="pfPic">?</div><div class="pf-actions"><input id="pfFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden><button class="btn" type="button" onclick="document.getElementById('pfFile').click()">Upload brand picture</button><button class="btn" type="button" id="pfRemove" onclick="pfClear()" style="display:none">Remove</button><span>Shown on your profile and listings</span></div></div>
   <form id="profileForm"><div class="formgrid">
-   <div class="field full"><label>Brand name</label><input id="profileName" required placeholder="hal. Villa Rosario"></div>
+   <div class="field full"><label>Brand name</label><input id="profileName" required placeholder="e.g. Villa Rosario"></div>
    <div class="field full"><label>Name</label><input id="profileOwner" placeholder="Full name"></div>
    <div class="field full"><label>Contact number</label><input id="profilePhone" placeholder="09XX XXX XXXX" inputmode="tel"></div>
    <div class="field full"><label>Default location</label><input id="profileLocation" placeholder="Barangay, City/Municipality"></div>
@@ -1010,15 +1003,13 @@ header.hdr .avatar{font-weight:600}
 
 <div class="sheet-bg" id="adModal"><div class="sheet"><div class="grab"></div><div class="sheet-head"><h2>Create ad</h2><button class="close" onclick="closeModal('adModal')" data-ic="close" aria-label="Close"></button></div>
   <div id="adPrev"></div>
-  <div class="field full"><label>Upload your image (poster, photo o logo)</label><input id="adFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" onchange="adUpload(this)"><button class="btn sm" id="adFileClear" type="button" style="display:none;margin-top:8px" onclick="adClearPhoto()">Remove image</button></div>
+  <div class="field full"><label>Upload your image (poster, photo or logo)</label><input id="adFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" onchange="adUpload(this)"><button class="btn sm" id="adFileClear" type="button" style="display:none;margin-top:8px" onclick="adClearPhoto()">Remove image</button></div>
   <div class="field full"><label>Ad title</label><input id="adT" maxlength="40" placeholder="e.g. Rent my drone" oninput="adPreview()"></div>
   <div class="field full"><label>Description</label><input id="adD" maxlength="100" placeholder="Short line under the title" oninput="adPreview()"></div>
   <div class="field full"><label>Button text</label><input id="adCta" maxlength="20" value="Learn more" oninput="adPreview()"></div>
   <div class="field full" style="display:none"><label>Opens</label><select id="adLink"></select></div>
   <div class="field full" style="display:none"><label>Duration</label><select id="adPlan"></select></div>
-  <button class="btn primary block" type="button" onclick="adPay()">Pay &amp; publish ad</button>
   <h3 style="margin:20px 0 8px;font-size:15px">My ads</h3>
-  <div id="adMine"></div>
 </div></div>
 
 <div class="sheet-bg" id="chatModal"><div class="sheet"><div class="grab"></div><div class="sheet-head"><h2 id="chatTitle">Chat</h2><div style="display:flex;gap:4px"><button class="btn sm" id="chatDel" type="button" style="display:none;color:var(--error)" onclick="chatDelCur()">Delete</button><button class="btn sm" id="chatBack" type="button" style="display:none" onclick="chatBack()">← Back</button><button class="close" onclick="closeChat()" data-ic="close" aria-label="Close"></button></div></div>
@@ -1027,11 +1018,6 @@ header.hdr .avatar{font-weight:600}
 
 <div class="sheet-bg" id="shopModal"><div class="sheet shop-sheet" id="shopSheet"><div id="shopBody"></div></div></div>
 
-<div class="sheet-bg" id="payModal"><div class="sheet"><div class="grab"></div><div class="sheet-head"><h2>Google Pay</h2><button class="close" type="button" onclick="payCancel()" aria-label="Close">✕</button></div>
-  <div class="note" id="payDesc"></div>
-  <div id="payButtons" style="margin-top:12px;background:#fff;border-radius:12px;padding:12px"></div>
-  <div class="muted" id="payMsg" style="margin-top:8px"></div>
-</div></div>
 
 <nav class="nav bottom-nav">
     <button class="on" onclick="goHome()"><b data-ic="search"></b><span class="nav-label">Explore</span></button>
@@ -1100,7 +1086,7 @@ const CAT_ICON={'Tools':'wrench','Gadgets':'phone','Vehicles':'bike','Furniture'
 function iconOf(p){return CAT_ICON[p.category]||'box'}
 
 const TYPES={
-  Rent:{label:'For Rent',icon:'key',desc:'Tools, gadgets at iba pang gamit',title:'Available for rent',
+  Rent:{label:'For Rent',icon:'key',desc:'Tools, gadgets and other items',title:'Available for rent',
     cats:['Tools','Gadgets','Vehicles','Furniture','Events','Appliances','Sports','Karaoke'],units:['day','hour','week'],fee:0,
     priceLabel:'Rental price (₱)',nameLabel:'Item name',namePh:'e.g. Power drill, Camping tent',descPh:'Condition, what is included, deposit.',reqType:'Rent',bookTitle:'Book rental',btn:'Request to rent',submit:'Send booking request',
     start:'Start date',end:'Return date',done:'Rental request submitted.'},
@@ -1119,6 +1105,7 @@ const UNIT_OPT={night:'Per night',hour:'Per hour',day:'Per day',week:'Per week',
 const SESSION='rentease_session_v1';
 function getSession(){try{return JSON.parse(localStorage.getItem(SESSION))}catch(e){return null}}
 let session=getSession();
+if(session&&session.via==='local'){try{localStorage.removeItem(SESSION)}catch(e){}session=null}
 if(session&&session.via!=='supa'){session=null;try{localStorage.removeItem(SESSION)}catch(e){}}
 function myEmail(){return session?session.email:''}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(USER_STORE+':'+myEmail()))||{name:session?session.name:'',ownerName:'',phone:'',location:''}}catch(e){return{name:'',ownerName:'',phone:'',location:''}}}
@@ -1157,7 +1144,7 @@ function pfClear(){pfDraft={photo:'',thumb:''};const f=document.getElementById('
 document.getElementById('pfFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const big=await squareImg(f,320,.75),sm=await squareImg(f,72,.7);pfDraft={photo:big,thumb:sm};pfRender();if(!document.getElementById('pfView').hidden)pfCommitPhoto()}catch(err){alert(err.message)}});
 function picOf(p){if(p.ownerEmail&&p.ownerEmail===myEmail())return userProfile.thumb||userProfile.photo||'';return p.ownerPic||''}
 function avHTML(pic,name){return pic?`<img alt="" src="${esc(pic)}">`:esc(String(name||'?').trim().charAt(0))}
-function saveProfile(){const _oldPh=userProfile.photo||'';setTimeout(()=>profUpsert(true),50);setTimeout(()=>pfSyncPhoto(_oldPh),80);userProfile={name:v('profileName'),ownerName:v('profileOwner'),phone:v('profilePhone'),location:v('profileLocation'),photo:pfDraft.photo,thumb:pfDraft.thumb};let saved=1,small=0;const K=USER_STORE+':'+myEmail();try{localStorage.setItem(K,JSON.stringify(userProfile))}catch(e1){try{localStorage.setItem(K,JSON.stringify({name:userProfile.name,ownerName:userProfile.ownerName,phone:userProfile.phone,location:userProfile.location,photo:'',thumb:userProfile.thumb||''}));small=1}catch(e2){try{localStorage.setItem(K,JSON.stringify({name:userProfile.name,ownerName:userProfile.ownerName,phone:userProfile.phone,location:userProfile.location,photo:'',thumb:''}));small=1}catch(e3){saved=0}}}db.products.forEach(x=>{if(x.ownerEmail!==myEmail())return;let ch=0;if(userProfile.phone&&cleanPhone(userProfile.phone)!==x.ownerPhone){x.ownerPhone=cleanPhone(userProfile.phone);ch=1}if((x.ownerPic||'')!==(userProfile.thumb||'')){x.ownerPic=userProfile.thumb||'';ch=1}if(ch)lstQueue(x.id,'upsert')});try{save()}catch(e){}applyProfile();updateGreeting();pfMode(false);spRender();toast(!saved?'Hindi na-save sa device: puno ang storage. Gumagana pa habang bukas ang app.':small?'Profile saved (walang photo, puno ang storage)':'Profile saved')}
+function saveProfile(){const _oldPh=userProfile.photo||'';setTimeout(()=>profUpsert(true),50);setTimeout(()=>pfSyncPhoto(_oldPh),80);userProfile={name:v('profileName'),ownerName:v('profileOwner'),phone:v('profilePhone'),location:v('profileLocation'),photo:pfDraft.photo,thumb:pfDraft.thumb};let saved=1,small=0;const K=USER_STORE+':'+myEmail();try{localStorage.setItem(K,JSON.stringify(userProfile))}catch(e1){try{localStorage.setItem(K,JSON.stringify({name:userProfile.name,ownerName:userProfile.ownerName,phone:userProfile.phone,location:userProfile.location,photo:'',thumb:userProfile.thumb||''}));small=1}catch(e2){try{localStorage.setItem(K,JSON.stringify({name:userProfile.name,ownerName:userProfile.ownerName,phone:userProfile.phone,location:userProfile.location,photo:'',thumb:''}));small=1}catch(e3){saved=0}}}db.products.forEach(x=>{if(x.ownerEmail!==myEmail())return;let ch=0;if(userProfile.phone&&cleanPhone(userProfile.phone)!==x.ownerPhone){x.ownerPhone=cleanPhone(userProfile.phone);ch=1}if((x.ownerPic||'')!==(userProfile.thumb||'')){x.ownerPic=userProfile.thumb||'';ch=1}if(ch)lstQueue(x.id,'upsert')});try{save()}catch(e){}applyProfile();updateGreeting();pfMode(false);spRender();toast(!saved?'Not saved on this device: storage is full. It still works while the app is open.':small?'Profile saved (no photo, storage is full)':'Profile saved')}
 function applyProfile(){const set=(id,val)=>{const el=document.getElementById(id);if(el&&(!el.value||el.dataset.pf===el.value)){el.value=val||'';el.dataset.pf=val||''}};set('pOwnerName',userProfile.ownerName);set('pOwner',userProfile.name);set('pPhone',userProfile.phone);set('pLocation',userProfile.location);set('bName',userProfile.ownerName);set('bPhone',userProfile.phone)}
 function syncThemeSw(){const d=document.documentElement.getAttribute('data-theme')==='dark',b=document.getElementById('themeSw'),t=document.getElementById('themeBtn');if(b)b.setAttribute('aria-checked',d?'true':'false');if(t){t.innerHTML=ic(d?'sun':'moon');t.setAttribute('aria-label',d?'Light background':'Dark background')}}
 syncThemeSw();
@@ -1171,7 +1158,7 @@ function ppGet(){try{return localStorage.getItem(ppKey())||''}catch(e){return ''
 function pfMode(edit){document.getElementById('pfView').hidden=edit;document.getElementById('pfEdit').hidden=!edit;document.querySelector('#profileModal .sheet').scrollTop=0}
 function spMine(){return boostMine()}
 function spRender(){
-  const name=userProfile.name||(session&&session.name)||'Walang pangalan',pic=userProfile.photo||(session&&session.picture)||'';
+  const name=userProfile.name||(session&&session.name)||'No name',pic=userProfile.photo||(session&&session.picture)||'';
   document.getElementById('spAv').innerHTML=avHTML(pic,name);
   document.getElementById('spPp').innerHTML=avHTML(ppGet()||(session&&session.picture)||'',userProfile.ownerName||(session&&session.name)||name);
   document.getElementById('spName').textContent=name;
@@ -1187,19 +1174,19 @@ function spDraw(){
   document.getElementById('spStats').innerHTML='<button type="button" onclick="spSet(\'listings\')"><b>'+mine.length+'</b> listings</button><button type="button" onclick="closeModal(\'profileModal\');openMyRentals()"><b>'+db.bookings.length+'</b> bookings</button>';
   document.getElementById('spTabs').innerHTML=[['all','All'],['listings','Listings']].map(([k,l])=>'<button type="button" class="'+(spTab===k?'on':'')+'" onclick="spSet(\''+k+'\')">'+l+'</button>').join('');
   const post=p=>'<button type="button" class="sp-post" data-id="'+esc(p.id)+'" onclick="spOpen(this.dataset.id)">'+(p.image?'<img alt="" src="'+esc(p.image)+'">':'')+'<b>'+esc(p.name)+'</b><div>'+esc(money(p.price)+' / '+unitText(p.unit))+'</div><div class="muted">'+esc(p.location||'')+'</div></button>';
-  document.getElementById('spBody').innerHTML=mine.length?mine.map(post).join(''):'<div class="empty">Wala ka pang listing. Pindutin ang + Add listing.</div>';
+  document.getElementById('spBody').innerHTML=mine.length?mine.map(post).join(''):'<div class="empty">You have no listings yet. Tap + Add listing.</div>';
 }
 function spSet(t){spTab=t;spDraw()}
 function spOpen(id){closeModal('profileModal');showDetail(id)}
 document.getElementById('ppFile').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f||!f.type.startsWith('image/'))return;
-  try{const big=await squareImg(f,320,.75);try{localStorage.setItem(ppKey(),big)}catch(x){return alert('Hindi ma-save: puno ang storage.')}spRender();pmPush('pic',big,ppKey())}catch(err){alert(err.message||'Hindi mabasa ang litrato.')}
+  try{const big=await squareImg(f,320,.75);try{localStorage.setItem(ppKey(),big)}catch(x){return alert('Could not save: storage is full.')}spRender();pmPush('pic',big,ppKey())}catch(err){alert(err.message||'Could not read the photo.')}
 });
 document.getElementById('spCoverFile').addEventListener('change',e=>{
   const f=e.target.files[0];e.target.value='';if(!f||!f.type.startsWith('image/'))return;
   const u=URL.createObjectURL(f),img=new Image();
-  img.onload=()=>{URL.revokeObjectURL(u);const c=document.createElement('canvas');c.width=900;c.height=190;const k=Math.max(900/img.width,190/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(900-w)/2,(190-h)/2,w,h);const cv=c.toDataURL('image/jpeg',.72);try{localStorage.setItem(spCoverKey(),cv)}catch(x){return alert('Hindi ma-save: puno ang storage.')}spRender();pmPush('cover',cv,spCoverKey())};
-  img.onerror=()=>{URL.revokeObjectURL(u);alert('Hindi mabasa ang litrato.')};img.src=u;
+  img.onload=()=>{URL.revokeObjectURL(u);const c=document.createElement('canvas');c.width=900;c.height=190;const k=Math.max(900/img.width,190/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(900-w)/2,(190-h)/2,w,h);const cv=c.toDataURL('image/jpeg',.72);try{localStorage.setItem(spCoverKey(),cv)}catch(x){return alert('Could not save: storage is full.')}spRender();pmPush('cover',cv,spCoverKey())};
+  img.onerror=()=>{URL.revokeObjectURL(u);alert('Could not read the photo.')};img.src=u;
 });
 function openProfile(){spTab='all';pfMode(!userProfile.name);syncThemeSw();document.getElementById('profileEmail').textContent=myEmail();document.getElementById('profileName').value=userProfile.name;document.getElementById('profileOwner').value=userProfile.ownerName||'';document.getElementById('profilePhone').value=userProfile.phone;document.getElementById('profileLocation').value=userProfile.location;pfDraft={photo:userProfile.photo||'',thumb:userProfile.thumb||''};pfRender();openModal('profileModal');spRender()}
 function goHome(){window.scrollTo({top:0,behavior:'smooth'})}
@@ -1211,7 +1198,7 @@ function tabIc(n){return '<span class="tbadge"><svg class="ic" viewBox="0 0 24 2
 function renderTypes(){
   const all=[['All','all','All'],...Object.entries(TYPES).map(([k,t])=>[k,t.icon,t.label])];
   const tabBtn=([k,i,l])=>`<button class="ttab ${activeType===k?'active':''}" onclick="setType('${k}')">${tabIc(i)}<span>${l}</span></button>`;
-  document.getElementById('marketTypes').innerHTML=tabBtn(all[0])+`<button class="ttab ${activeType==='Call'?'active':''}" type="button" onclick="openCallDir()">${tabIc('call')}<span>Call</span></button>`+all.slice(1).map(tabBtn).join('')+`<button class="ttab ${activeType==='Boost'?'active':''}" type="button" onclick="openBoost()">${tabIc('zap')}<span>Boosting</span></button>`;
+  document.getElementById('marketTypes').innerHTML=tabBtn(all[0])+`<button class="ttab ${activeType==='Call'?'active':''}" type="button" onclick="openCallDir()">${tabIc('call')}<span>Call</span></button>`+all.slice(1).map(tabBtn).join('');
 }
 function catList(){const cats=activeType==='All'?[...new Set(Object.values(TYPES).flatMap(t=>t.cats))]:TYPES[activeType].cats;return['All',...cats]}
 function renderCats(){document.getElementById('categories').innerHTML=catList().map(c=>`<button class="fchip ${activeCat===c?'active':''}" onclick="setCat(this.dataset.c)" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
@@ -1232,7 +1219,7 @@ const EV_CATS=['Community'];
 function evTabs(){return '<div class="evf-tabs" role="tablist">'+EV_CATS.map(c=>'<button type="button" role="tab" class="evf-tab'+(c===evCat?' on':'')+'" data-c="'+c+'" aria-selected="'+(c===evCat)+'">'+c+'</button>').join('')+'</div>'}
 try{evLikes=JSON.parse(localStorage.getItem('nearly_ev_likes')||'{}')||{}}catch(e){evLikes={}}
 /* Mga short video na ipo-post ng users: naka-save sa device (IndexedDB) at ina-upload sa Supabase (bucket 'events' + table 'events') kapag naka-setup */
-const EV_MAX_MB=300,EV_MAX_SEC=60,EV_UP_MB=50;
+const EV_MAX_MB=1000,EV_UP_MB=500;
 function evDb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('nearly_ev',1);r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
 async function evLocalAll(){try{const d=await evDb();return await new Promise(res=>{const q=d.transaction('v').objectStore('v').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})}catch(e){return[]}}
 async function evLocalPut(rec){const d=await evDb();return new Promise((res,rej)=>{const t=d.transaction('v','readwrite');t.objectStore('v').put(rec);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
@@ -1249,12 +1236,12 @@ async function evItems(){
   local.sort((a,b)=>String(b.created).localeCompare(String(a.created))).forEach(r=>{const bl=Array.isArray(r.blobs)&&r.blobs.length?r.blobs:[r.blob],us=bl.map(b=>{const x=URL.createObjectURL(b);evUrls.push(x);return x}),u=us[0];out.push({k:'v:'+r.id,kind:'v',id:r.id,ts:r.created,mt:r.blob.type,media:us,email:r.ownerEmail||'',video:u,t:r.caption||'Event video',d:'',tag:'Event',owner:r.owner,mine:!!mine&&String(r.ownerEmail||'').toLowerCase()===String(mine).toLowerCase(),local:true,cta:''})});
   remote.filter(r=>!ids.has(r.id)).forEach(r=>out.push({k:'v:'+r.id,kind:'v',id:r.id,ts:r.created,media:mu(r.url),email:r.owner_email||'',video:mu(r.url)[0]||r.url,t:r.caption||'Event video',d:'',tag:'Event',owner:r.owner||'',mine:!!mine&&String(r.owner_email||'').toLowerCase()===String(mine).toLowerCase(),remote:true,cta:''}));
   out.forEach(it=>{if(it.kind==='v'){if(it.mine)it.owner=evPerson();else if(it.email){const pr=db.products.find(p=>p.ownerEmail===it.email&&p.ownerName);if(pr)it.owner=pr.ownerName}}if(it.kind!=='v')return;it.isImg=it.mt?/^image\//.test(it.mt):/\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(it.video||'');const m=/^#(Community|Drama)\s*([\s\S]*)$/.exec(it.t||'');if(m){it.cat=m[1];it.t=m[2]||(it.isImg?'Photo':'Video');it.tag=m[1]}});
-  ADS.forEach((a,i)=>{if(a.video)out.push({k:'ad:'+(a.id||i),kind:'ad',i:i,video:a.video,img:a.photo||a.img||'',t:a.t,d:a.d,tag:a.tag||'Ad',cta:a.cta||'Tingnan'})});
+  ADS.forEach((a,i)=>{if(a.video)out.push({k:'ad:'+(a.id||i),kind:'ad',i:i,video:a.video,img:a.photo||a.img||'',t:a.t,d:a.d,tag:a.tag||'Ad',cta:a.cta||'View'})});
   const hid=evRead('nearly_ev_hidden');return out.filter(it=>!hid[it.k]);
 }
 async function openEvents(){
   closeEvents(1);evCat='Community';const o=document.createElement('div');o.className='evf';o.id='evFeed';o.setAttribute('role','dialog');o.setAttribute('aria-label','Events');
-  o.innerHTML='<div class="evf-top"><button type="button" class="evf-x" aria-label="Close">'+ic('close')+'</button>'+evTabs()+'<button type="button" class="evf-add" aria-label="Mag-post ng video">'+ic('plusSquare')+'</button></div><div class="evf-scroll"><section class="evi"><div class="evi-in" style="display:grid;place-items:center">Naglo-load…</div></section></div>';
+  o.innerHTML='<div class="evf-top"><button type="button" class="evf-x" aria-label="Close">'+ic('close')+'</button>'+evTabs()+'<button type="button" class="evf-add" aria-label="Post a video">'+ic('plusSquare')+'</button></div><div class="evf-scroll"><section class="evi"><div class="evi-in" style="display:grid;place-items:center">Naglo-load…</div></section></div>';
   document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   o.querySelector('.evf-x').onclick=()=>closeEvents();o.querySelector('.evf-add').onclick=()=>evPostUi();
   o.addEventListener('click',e=>evClick(e));
@@ -1281,8 +1268,8 @@ function evPaint(){
     evInfo(it)+'<div class="evi-rail">'+'<button type="button" class="ev-cta" data-n="'+n+'" aria-label="View">'+evBtnIc('view')+'</button>'+'<button type="button" class="ev-like'+liked+'" aria-label="Like" data-k="'+esc(it.k)+'">'+ic('heart')+'</button>'+'<button type="button" class="ev-mute" aria-label="Sound">'+ic(evMuted?'mute':'volume')+'</button>'+'</div>'+
     '</div></section>';
   }).join('');
-  o.querySelector('.evf-scroll').innerHTML=sec||'<section class="evi"><div class="evi-in" style="display:grid;place-items:center;text-align:center;padding:24px">Wala pang video'+(evCat==='All'?'':' sa '+evCat)+'. Pindutin ang + sa taas para mag-post.<div class="evi-rail"><button type="button" class="ev-none" aria-label="View">'+evBtnIc('view')+'</button><button type="button" class="ev-none" aria-label="Like">'+ic('heart')+'</button><button type="button" class="ev-mute" aria-label="Sound">'+ic(evMuted?'mute':'volume')+'</button></div></div></section>';
-  if(!o.querySelector('.evf-hint')&&items.length>1){const h=document.createElement('div');h.className='evf-hint';h.textContent='Mag-scroll pababa ↓';o.appendChild(h)}
+  o.querySelector('.evf-scroll').innerHTML=sec||'<section class="evi"><div class="evi-in" style="display:grid;place-items:center;text-align:center;padding:24px">No videos yet'+(evCat==='All'?'':' in '+evCat)+'. Tap + at the top to post.<div class="evi-rail"><button type="button" class="ev-none" aria-label="View">'+evBtnIc('view')+'</button><button type="button" class="ev-none" aria-label="Like">'+ic('heart')+'</button><button type="button" class="ev-mute" aria-label="Sound">'+ic(evMuted?'mute':'volume')+'</button></div></div></section>';
+  if(!o.querySelector('.evf-hint')&&items.length>1){const h=document.createElement('div');h.className='evf-hint';h.textContent='Scroll down ↓';o.appendChild(h)}
   if(evIO)evIO.disconnect();
   evIO=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target.querySelector('video');if(!v)return;
     if(en.isIntersecting&&en.intersectionRatio>=.6){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.muted=evMuted;v.play().catch(()=>{})}else{v.pause()}}),{root:o.querySelector('.evf-scroll'),threshold:[0,.6,1]});
@@ -1303,7 +1290,34 @@ const EV_SV={
 function evSv(n,c){return '<svg class="'+(c||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+EV_SV[n]+'</svg>'}
 function evRead(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){return{}}}
 function evWrite(key,fn){const m=evRead(key);fn(m);try{localStorage.setItem(key,JSON.stringify(m))}catch(e){}return m}
-function evCm(k){const a=evRead('nearly_ev_cm')[k];return Array.isArray(a)?a:[]}
+let evStats={},evCmS={};
+function evSid(k){k=String(k||'');return k.indexOf('v:')===0?k.slice(2):''}
+function evCm(k){const c=evCmS[k];if(Array.isArray(c))return c;const a=evRead('nearly_ev_cm')[k];return Array.isArray(a)?a:[]}
+function evLikeSave(){try{localStorage.setItem('nearly_ev_likes',JSON.stringify(evLikes))}catch(x){}}
+async function evSocialLoad(d){
+  const k=d._it.k,id=evSid(k);if(!id)return;
+  try{
+    const me=session?encodeURIComponent(myEmail()):'';
+    const [st,cm,mine]=await Promise.all([
+      lstReq('/rest/v1/event_stats?event_id=eq.'+id+'&select=likes,shares'),
+      lstReq('/rest/v1/event_comments?event_id=eq.'+id+'&select=user_name,body,created&order=created.asc&limit=200'),
+      me?lstReq('/rest/v1/event_likes?event_id=eq.'+id+'&user_email=eq.'+me+'&select=event_id'):Promise.resolve([])
+    ]);
+    const r=Array.isArray(st)&&st[0]?st[0]:{};
+    evStats[id]={l:Number(r.likes)||0,s:Number(r.shares)||0};
+    evCmS[k]=(Array.isArray(cm)?cm:[]).map(c=>({n:c.user_name||'User',t:c.body||'',ts:c.created}));
+    if(session){evLikes[k]=Array.isArray(mine)&&mine.length>0;evLikeSave()}
+    if(d.isConnected)evDetailUpd(d);
+  }catch(e){}
+}
+function evLikeSet(k,on){
+  const id=evSid(k);evLikes[k]=on;evLikeSave();if(!id)return;
+  const st=evStats[id]=evStats[id]||{l:0,s:0};st.l=Math.max(0,(st.l||0)+(on?1:-1));
+  const e=encodeURIComponent(myEmail());
+  (on?lstReq('/rest/v1/event_likes',{method:'POST',headers:{Prefer:'return=minimal,resolution=ignore-duplicates'},body:{event_id:id,user_email:myEmail()}})
+     :lstReq('/rest/v1/event_likes?event_id=eq.'+id+'&user_email=eq.'+e,{method:'DELETE'})
+  ).catch(()=>{evLikes[k]=!on;evLikeSave();st.l=Math.max(0,st.l+(on?-1:1));toast('Could not save your like');const d=document.querySelector('.cdt');if(d&&d._it&&d._it.k===k)evDetailUpd(d)});
+}
 function evCol(s){let h=0;for(const c of String(s||'u'))h=(h*31+c.charCodeAt(0))>>>0;return 'hsl('+(h%360)+',55%,45%)'}
 function evAv(name,c){return '<span class="cg-av'+(c?' '+c:'')+'" style="background:'+evCol(name)+'">'+esc(String(name||'U').trim().charAt(0).toUpperCase()||'U')+'</span>'}
 function evAgo(iso){const s=(Date.now()-new Date(iso))/1000;if(!(s>=0))return '';if(s<60)return 'Just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'}
@@ -1311,7 +1325,7 @@ function evPerson(){return (userProfile&&userProfile.ownerName)||(session&&sessi
 function evMe(){return evPerson()}
 function evGrid(o,items){
   const sc=o.querySelector('.evf-scroll');
-  if(!items.length){sc.innerHTML='<div class="cg-empty">Wala pang post sa Community. Pindutin ang + sa taas para mag-post ng litrato o video.</div>';return}
+  if(!items.length){sc.innerHTML='<div class="cg-empty">No posts in Community yet. Tap + at the top to post a photo.</div>';return}
   const cols=['',''];
   items.forEach((it,n)=>{
     const liked=!!evLikes[it.k],m=it.isImg?'<img alt="" loading="lazy" src="'+esc(it.video)+'">':'<video muted playsinline preload="metadata" src="'+esc(it.video)+'#t=0.1"></video><span class="cg-pl"></span>';
@@ -1322,7 +1336,7 @@ function evGrid(o,items){
 function evFollowKey(it){return it.email||it.owner||'user'}
 function evActs(d){
   const it=d._it,k=it.k,liked=!!evLikes[k],bm=!!evRead('nearly_ev_bm')[k];
-  return '<button type="button" data-cd="like" class="'+(liked?'on':'')+'" aria-label="Like">'+evSv('heart')+'<span>'+(liked?1:0)+'</span></button><button type="button" data-cd="focus" aria-label="Comment">'+evSv('chat')+'<span>'+evCm(k).length+'</span></button><button type="button" data-cd="share" aria-label="Share">'+evSv('share')+'<span>0</span></button>';
+  return '<button type="button" data-cd="like" class="'+(liked?'on':'')+'" aria-label="Like">'+evSv('heart')+'<span>'+(evSid(k)&&evStats[evSid(k)]?evStats[evSid(k)].l:(liked?1:0))+'</span></button><button type="button" data-cd="focus" aria-label="Comment">'+evSv('chat')+'<span>'+evCm(k).length+'</span></button><button type="button" data-cd="share" aria-label="Share">'+evSv('share')+'<span>'+((evStats[evSid(k)]||{}).s||0)+'</span></button>';
 }
 function evDetailUpd(d){
   const it=d._it,cms=evCm(it.k),fol=!!evRead('nearly_ev_follow')[evFollowKey(it)];
@@ -1339,7 +1353,7 @@ function evOpenPost(n){
   d.innerHTML='<div class="cdt-top"><button type="button" class="cdt-b" data-cd="back" aria-label="Back">'+evSv('back')+'</button>'+evAv(it.owner,'lg')+'<div class="cdt-who"><b>'+esc(it.owner||'User')+'</b><small>Community</small></div></div>'+
   '<div class="cdt-sc">'+media+'<div class="cdt-cap">'+esc(it.t)+'</div><div class="cdt-time">'+esc(evAgo(it.ts))+'</div><div class="cdt-line"></div><div class="cdt-cn"></div><button type="button" class="cdt-th" data-cd="focus">'+evAv(evMe())+'<span>Share your thoughts</span></button><div class="cdt-cl"></div></div>'+
   '<div class="cdt-bar"><input class="cdt-in" maxlength="300" enterkeyhint="send" placeholder="Add comment…" aria-label="Add comment"><div class="cdt-acts"></div></div>';
-  o.appendChild(d);evDetailUpd(d);
+  o.appendChild(d);evDetailUpd(d);evSocialLoad(d);
   const car=d.querySelector('.cdt-car');if(car)car.addEventListener('scroll',()=>{const i=Math.round(car.scrollLeft/Math.max(1,car.clientWidth));d.querySelectorAll('.cdt-dots i').forEach((x,j)=>x.classList.toggle('on',j===i));const ct=d.querySelector('.cdt-ct');if(ct)ct.textContent=(i+1)+'/'+d.querySelectorAll('.cdt-dots i').length},{passive:true});
   d.querySelector('.cdt-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();evSend(d)}});
 }
@@ -1347,7 +1361,12 @@ function evSend(d){
   const i=d.querySelector('.cdt-in'),t=i.value.trim();if(!t)return;
   if(!session){closeEvents(1);return showLogin()}
   const k=d._it.k,me=evMe();
-  evWrite('nearly_ev_cm',m=>{(m[k]=Array.isArray(m[k])?m[k]:[]).push({n:me,t:t.slice(0,300),ts:new Date().toISOString()})});
+  const c={n:me,t:t.slice(0,300),ts:new Date().toISOString()},id=evSid(k);
+  if(id){
+    evCmS[k]=evCm(k).slice();evCmS[k].push(c);
+    lstReq('/rest/v1/event_comments',{method:'POST',headers:{Prefer:'return=minimal'},body:{event_id:id,user_email:myEmail(),user_name:me,body:c.t}})
+      .catch(()=>{evCmS[k]=evCmS[k].filter(x=>x!==c);toast('Could not send your comment');if(d.isConnected)evDetailUpd(d)});
+  }else evWrite('nearly_ev_cm',m=>{(m[k]=Array.isArray(m[k])?m[k]:[]).push(c)});
   i.value='';evDetailUpd(d);
 }
 function evCdAct(a,d,el){
@@ -1355,12 +1374,13 @@ function evCdAct(a,d,el){
   if(a==='dot'){const c=d.querySelector('.cdt-car');if(c)c.scrollTo({left:(+el.dataset.i)*c.clientWidth,behavior:'smooth'});return}
   if(a==='back'){const o=document.getElementById('evFeed'),sc=o&&o.querySelector('.evf-scroll'),st=sc?sc.scrollTop:0;d.remove();if(o&&o.classList.contains('grid')){evPaint();const s2=o.querySelector('.evf-scroll');if(s2)s2.scrollTop=st}return}
   if(a==='follow'){evWrite('nearly_ev_follow',m=>{const f=evFollowKey(it);if(m[f])delete m[f];else m[f]=1});return evDetailUpd(d)}
-  if(a==='like'){evLikes[k]=!evLikes[k];try{localStorage.setItem('nearly_ev_likes',JSON.stringify(evLikes))}catch(x){}return evDetailUpd(d)}
+  if(a==='like'){if(evSid(k)&&!session){closeEvents(1);return showLogin()}evLikeSet(k,!evLikes[k]);return evDetailUpd(d)}
   if(a==='bm'){evWrite('nearly_ev_bm',m=>{if(m[k])delete m[k];else m[k]=1});return evDetailUpd(d)}
   if(a==='focus'){d.querySelector('.cdt-in').focus();return}
   if(a==='share'){
-    if(navigator.share)navigator.share({title:'Nearly',text:it.t,url:location.href}).catch(()=>{});
-    else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>toast('Na-copy ang link'),()=>{});
+    const shared=()=>{const id=evSid(k);if(!id)return;const st=evStats[id]=evStats[id]||{l:0,s:0};st.s=(st.s||0)+1;if(d.isConnected)evDetailUpd(d);lstReq('/rest/v1/event_shares',{method:'POST',headers:{Prefer:'return=minimal'},body:{event_id:id,user_email:myEmail()}}).catch(()=>{})};
+    if(navigator.share)navigator.share({title:'Nearly',text:it.t,url:location.href}).then(shared,()=>{});
+    else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>{toast('Link copied');shared()},()=>{});
   }
 }
 async function evShrink(f){
@@ -1379,8 +1399,8 @@ let evDeleting=false;
 async function evDelete(it){
   if(evDeleting)return;
   const me=String(myEmail()||'').toLowerCase();
-  if(!session||!it||it.kind!=='v'||!it.mine||!me||String(it.email||'').toLowerCase()!==me){toast('Sarili mong post lang ang pwede mong burahin.');return}
-  if(!confirm('Burahin ang post na ito?'))return;evDeleting=true;
+  if(!session||!it||it.kind!=='v'||!it.mine||!me||String(it.email||'').toLowerCase()!==me){toast('You can only delete your own posts.');return}
+  if(!confirm('Delete this post?'))return;evDeleting=true;
   const q='/rest/v1/events?id=eq.'+encodeURIComponent(it.id);
   try{
     const row=await lstReq(q+'&select=id,url');
@@ -1389,15 +1409,15 @@ async function evDelete(it){
       if(!gone||!gone.length)throw new Error('forbidden');
       for(const u of String(row[0].url||'').split('|')){const file=u.split('/public/events/')[1];if(file)try{await lstReq('/storage/v1/object/events/'+file,{method:'DELETE'})}catch(e){}}
     }
-    await evLocalDel(it.id);evRemoteC={t:0,rows:evRemoteC.rows.filter(r=>r.id!==it.id)};toast('Nabura ang post');await evRender();
-  }catch(e){alert('Hindi nabura sa server, kaya posibleng makita pa ito ng iba. '+(e.message==='forbidden'?'Walang pahintulot magbura.':'Tingnan ang koneksyon at subukan ulit.'))}
+    await evLocalDel(it.id);evRemoteC={t:0,rows:evRemoteC.rows.filter(r=>r.id!==it.id)};toast('Post deleted');await evRender();
+  }catch(e){alert('Not deleted from the server, so others may still see it. '+(e.message==='forbidden'?'No permission to delete.':'Check your connection and try again.'))}
   finally{evDeleting=false}
 }
 /* View ng video ng user: detalye, at shop ng nag-post kung may listing siya */
 function evView(it){
   const o=document.getElementById('evFeed');if(!o||o.querySelector('.evpost'))return;
   const p=it.email?db.products.find(x=>shopKey(x)===it.email):null,d=document.createElement('div');d.className='evpost';
-  d.innerHTML='<div class="evpost-in"><h3>'+esc(it.t)+'</h3><div class="muted">Pinost ni '+esc(it.owner||'user')+'</div>'+(p?'<button type="button" class="btn primary block" id="evShop">Tingnan ang mga paupahan</button>':'<div class="muted">Wala pang listing ang nag-post nito.</div>')+'<button type="button" class="btn block" id="evShut">Isara</button></div>';
+  d.innerHTML='<div class="evpost-in"><h3>'+esc(it.t)+'</h3><div class="muted">Pinost ni '+esc(it.owner||'user')+'</div>'+(p?'<button type="button" class="btn primary block" id="evShop">View rentals</button>':'<div class="muted">This poster has no listings yet.</div>')+'<button type="button" class="btn block" id="evShut">Close</button></div>';
   o.appendChild(d);d.querySelector('#evShut').onclick=()=>d.remove();
   const g=d.querySelector('#evShop');if(g)g.onclick=()=>{closeEvents(1);openShop(it.email)};
 }
@@ -1407,9 +1427,9 @@ function evClick(e){
   const cd=e.target.closest('[data-cd]');if(cd){evCdAct(cd.dataset.cd,cd.closest('.cdt'),cd);return}
   if(e.target.closest('.cdt'))return;
   const gc=e.target.closest('.cg-card');if(gc){if(evLpFired){evLpFired=false;return}evOpenPost(+gc.dataset.n);return}
-  const l=e.target.closest('.ev-like');if(l){const k=l.dataset.k;evLikes[k]=!evLikes[k];l.classList.toggle('liked',!!evLikes[k]);try{localStorage.setItem('nearly_ev_likes',JSON.stringify(evLikes))}catch(x){}return}
+  const l=e.target.closest('.ev-like');if(l){const k=l.dataset.k;if(evSid(k)&&!session){closeEvents(1);return showLogin()}evLikeSet(k,!evLikes[k]);l.classList.toggle('liked',!!evLikes[k]);return}
   const m=e.target.closest('.ev-mute');if(m){evMuted=!evMuted;o.querySelectorAll('video').forEach(v=>v.muted=evMuted);o.querySelectorAll('.ev-mute').forEach(b=>b.innerHTML=ic(evMuted?'mute':'volume'));return}
-  if(e.target.closest('.ev-none'))return toast('Wala pang video');
+  if(e.target.closest('.ev-none'))return toast('No videos yet');
   const c=e.target.closest('.ev-cta');if(c){const it=(o._items||[])[+c.dataset.n];if(!it)return;
     if(it.kind==='v')evView(it);else{closeEvents(1);adGo(it.i)}return}
   const v=e.target.closest('video');if(v){v.paused?v.play().catch(()=>{}):v.pause()}
@@ -1418,60 +1438,21 @@ function evPostUi(){
   if(!session){closeEvents(1);return showLogin()}
   const o=document.getElementById('evFeed');if(!o||o.querySelector('.evpost'))return;
   const d=document.createElement('div');d.className='evpost';
-  d.innerHTML='<div class="evpost-in"><h3>Mag-post ng litrato o video</h3><div class="muted">Kahit anong video, hanggang 1 minuto. Awtomatikong ginagawang low quality para magkasya. Hanggang 5 litrato ang puwede.</div><div class="field"><input id="evFile" type="file" accept="image/*,video/*,.jpg,.jpeg,.png,.gif,.webp,.heic,.heif,.bmp,.mp4,.mov,.m4v,.3gp,.webm,.mkv,.avi" multiple></div><div class="field"><input id="evCap" maxlength="120" placeholder="Caption (hal. Sound system para sa kasal)"></div><div id="evMsg" class="muted" style="min-height:18px"></div><button type="button" class="btn primary block" id="evGo">Post</button><button type="button" class="btn block" id="evNo">Cancel</button></div>';
+  d.innerHTML='<div class="evpost-in"><h3>Post a photo</h3><div class="field"><input id="evFile" type="file" accept="image/*,.jpg,.jpeg,.png,.gif,.webp,.heic,.heif,.bmp" multiple></div><div class="field"><input id="evCap" maxlength="120" placeholder="Caption (e.g. Sound system for a wedding)"></div><div id="evMsg" class="muted" style="min-height:18px"></div><button type="button" class="btn primary block" id="evGo">Post</button><button type="button" class="btn block" id="evNo">Cancel</button></div>';
   o.appendChild(d);d.querySelector('#evNo').onclick=()=>d.remove();d.querySelector('#evGo').onclick=()=>evPost(d);
 }
-function evCompressVideo(f,onP){return new Promise((res,rej)=>{
-  try{
-    if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return rej(new Error('nosupport'));
-    const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
-    if(!mime)return rej(new Error('nosupport'));
-    const url=URL.createObjectURL(f),v=document.createElement('video');
-    v.src=url;v.playsInline=true;v.preload='auto';v.style.cssText='position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.appendChild(v);
-    let done=false,rec=null,actx=null,raf=0,tm=0;const chunks=[];
-    const cleanup=()=>{cancelAnimationFrame(raf);clearTimeout(tm);try{v.pause()}catch(e){}try{v.remove()}catch(e){}URL.revokeObjectURL(url);try{actx&&actx.close()}catch(e){}};
-    const fail=e=>{if(done)return;done=true;cleanup();try{if(rec&&rec.state!=='inactive')rec.stop()}catch(x){}rej(e)};
-    v.onerror=()=>fail(new Error('read'));
-    v.onloadedmetadata=()=>{
-      const W=v.videoWidth,H=v.videoHeight,dur=v.duration;if(!W||!H||!(dur>0))return fail(new Error('read'));
-      const k=Math.min(1,960/Math.max(W,H)),cw=Math.max(2,Math.round(W*k/2)*2),ch=Math.max(2,Math.round(H*k/2)*2),c=document.createElement('canvas');c.width=cw;c.height=ch;
-      const g=c.getContext('2d'),stream=c.captureStream(24);
-      try{const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();const src=actx.createMediaElementSource(v),dst=actx.createMediaStreamDestination();src.connect(dst);dst.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}catch(e){}
-      try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:900000,audioBitsPerSecond:64000})}catch(e){return fail(e)}
-      rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-      rec.onstop=()=>{if(done)return;done=true;cleanup();res(new Blob(chunks,{type:mime.indexOf('video/mp4')===0?'video/mp4':'video/webm'}))};
-      const draw=()=>{try{g.drawImage(v,0,0,cw,ch)}catch(e){}if(onP)onP(Math.min(1,v.currentTime/dur));raf=requestAnimationFrame(draw)};
-      v.onended=()=>setTimeout(()=>{try{if(rec.state!=='inactive')rec.stop()}catch(e){fail(e)}},250);
-      tm=setTimeout(()=>fail(new Error('timeout')),(dur+25)*1000);
-      rec.start(1000);v.play().then(draw).catch(fail);
-    };
-  }catch(e){rej(e)}
-})}
 async function evPost(d){
   const fs=[...d.querySelector('#evFile').files],cat=(d.querySelector('#evCat')||{}).value||'Community',capT=d.querySelector('#evCap').value.trim(),cap=cat==='All'?capT.slice(0,120):'#'+cat+' '+capT.slice(0,120-cat.length-2),msg=d.querySelector('#evMsg'),go=d.querySelector('#evGo');
-  if(!fs.length)return msg.textContent='Pumili muna ng litrato o video.';
-  const evKind=f=>{const t=f.type||'',x=(f.name.split('.').pop()||'').toLowerCase();if(/^image\//.test(t)||/^(jpe?g|png|gif|webp|heic|heif|bmp)$/.test(x))return'image';if(/^video\//.test(t)||/^(mp4|mov|m4v|3gp|webm|mkv|avi)$/.test(x))return'video';return''},imgs=fs.every(f=>evKind(f)==='image'),vid=fs.length===1&&evKind(fs[0])==='video';
-  if(!imgs&&!vid)return msg.textContent=fs.length>1?'Litrato lang ang puwede kung higit sa isa.':'Litrato o video lang ang puwede.';
-  if(imgs&&fs.length>5)return msg.textContent='Hanggang 5 litrato lang.';
-  if(imgs&&cat!=='Community')return msg.textContent='Video lang ang puwede sa '+cat+'. Piliin ang Community para sa litrato.';
-  if(fs.some(f=>f.size>EV_MAX_MB*1048576))return msg.textContent='Masyadong malaki ang file (max '+EV_MAX_MB+' MB).';
-  go.disabled=true;msg.textContent=imgs?'Inihahanda ang litrato…':'Sinusuri ang video…';
+  if(!fs.length)return msg.textContent='Choose a photo first.';
+  const evKind=f=>{const t=f.type||'',x=(f.name.split('.').pop()||'').toLowerCase();if(/^image\//.test(t)||/^(jpe?g|png|gif|webp|heic|heif|bmp)$/.test(x))return'image';if(/^video\//.test(t)||/^(mp4|mov|m4v|3gp|webm|mkv|avi)$/.test(x))return'video';return''},imgs=fs.every(f=>evKind(f)==='image');
+  if(!imgs)return msg.textContent='Only photos are allowed.';
+  if(imgs&&fs.length>5)return msg.textContent='Up to 5 photos only.';
+  if(fs.some(f=>f.size>EV_MAX_MB*1048576))return msg.textContent='File is too large (max '+EV_MAX_MB+' MB).';
+  go.disabled=true;msg.textContent='Preparing photo…';
   let ups=[];
-  if(imgs){try{ups=await Promise.all(fs.map(evShrink))}catch(e){go.disabled=false;return msg.textContent='Hindi mabasa ang litrato. Subukan ang JPG o PNG.'}}
-  else{
-    const f=fs[0],dur=await new Promise(res=>{const v=document.createElement('video'),u=URL.createObjectURL(f);v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(u);res(v.duration)};v.onerror=()=>{URL.revokeObjectURL(u);res(0)};v.src=u});
-    const unread=!(dur>0);if(unread&&f.size>EV_UP_MB*1048576)return(go.disabled=false,msg.textContent='Hindi mabasa ang video na ito at masyadong malaki. Subukan ang mas maikling video.');if(unread)ups=[f];
-    if(dur>EV_MAX_SEC+0.5)return(go.disabled=false,msg.textContent='Masyadong mahaba ('+Math.round(dur)+'s). Max '+EV_MAX_SEC+' segundo.');
-    msg.textContent='Kino-convert ang video sa low quality… 0%';
-    let out=null;
-    try{if(!unread)out=await evCompressVideo(f,p=>{msg.textContent='Kino-convert ang video sa low quality… '+Math.round(p*100)+'%. Huwag lumipat ng app.'})}catch(e){out=null}
-    if(out&&out.size>0&&(out.size<f.size||f.size>EV_UP_MB*1048576))ups=[out];
-    else if(f.size<=EV_UP_MB*1048576)ups=[f];
-    else return(go.disabled=false,msg.textContent='Hindi ma-convert ang video sa device na ito at masyadong malaki ito. Subukan ang mas maikling video.');
-    if(ups[0].size>EV_UP_MB*1048576)return(go.disabled=false,msg.textContent='Malaki pa rin ang video kahit na-convert ('+Math.round(ups[0].size/1048576)+' MB). Subukan ang mas maikling video.');
-  }
+  if(imgs){try{ups=await Promise.all(fs.map(evShrink))}catch(e){go.disabled=false;return msg.textContent='Could not read the photo. Try JPG or PNG.'}}
   const id='ev'+Date.now()+Math.random().toString(36).slice(2,6),rec={id:id,blob:ups[0],blobs:ups,caption:cap,owner:evPerson(),ownerEmail:myEmail(),created:new Date().toISOString()};
-  try{await evLocalPut(rec)}catch(e){go.disabled=false;return msg.textContent='Hindi ma-save sa device (puno ang storage).'}
+  try{await evLocalPut(rec)}catch(e){go.disabled=false;return msg.textContent='Could not save on device (storage is full).'}
   let shared=false;
   if(navigator.onLine){try{
     msg.textContent='Ina-upload…';const dx=imgs?'jpg':'mp4',urls=[];
@@ -1480,7 +1461,7 @@ async function evPost(d){
       urls.push(LST_BASE+'/storage/v1/object/public/events/'+path)}
     await lstReq('/rest/v1/events',{method:'POST',headers:{Prefer:'return=minimal'},body:{id:id,owner_email:rec.ownerEmail,owner:rec.owner,caption:cap,url:urls.join('|')}});shared=true;evRemoteC.t=0
   }catch(e){}}
-  d.remove();toast(shared?'Na-post!':(navigator.onLine&&ups[0]&&ups[0].size>50*1048576)?'Hindi na-upload: masyadong malaki para sa server (50 MB ang limit nito). Naka-save lang sa device mo.':'Naka-save sa device mo lang muna (hindi pa naka-setup ang upload).');evCat=cat;await evRender();
+  d.remove();toast(shared?'Posted!':(navigator.onLine&&ups[0]&&ups[0].size>EV_UP_MB*1048576)?'Not uploaded: too large for the server ('+EV_UP_MB+' MB limit). Saved on your device only.':'Saved on your device only for now (upload is not set up yet).');evCat=cat;await evRender();
 }
 function closeEvents(quick){evUrls.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});evUrls=[];const o=document.getElementById('evFeed');if(evIO){evIO.disconnect();evIO=null}if(!o)return;o.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});if(quick)o.remove();else{o.classList.remove('on');setTimeout(()=>o.remove(),200)}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEvents()});
@@ -1520,10 +1501,9 @@ async function adPull(){if(adBusy||!navigator.onLine)return;adBusy=true;try{cons
 setTimeout(()=>{try{const m=adMerge(ADS);if(m.length!==ADS.length){ADS=m;render()}}catch(e){}},400);setTimeout(adPull,900);setInterval(()=>{if(!document.hidden)adPull()},60000);
 function cols(arr){const l=[],r=[];arr.forEach((h,i)=>(i%2?r:l).push(h));return '<div class="mcol">'+l.join('')+'</div><div class="mcol">'+r.join('')+'</div>'}
 function render(){
-  if(activeType==='Boost'&&!session)activeType='All';
   callTop();
-  const inV=activeType==='Boost'||activeType==='Call';
-  [['callView','Call'],['boostView','Boost']].forEach(([id,t])=>{const e=document.getElementById(id);if(e){const on=activeType===t,was=e.style.display!=='none';e.style.display=on?'':'none';if(on&&!was)e.style.animation='fade .2s'}});
+  const inV=activeType==='Call';
+  [['callView','Call']].forEach(([id,t])=>{const e=document.getElementById(id);if(e){const on=activeType===t,was=e.style.display!=='none';e.style.display=on?'':'none';if(on&&!was)e.style.animation='fade .2s'}});
   ['categories','catalog','products'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=inV?'none':''});
   if(inV){renderTypes();updateGreeting();try{chBadge()}catch(e){}return}
   renderTypes();renderCats();updateGreeting();try{chBadge()}catch(e){}
@@ -1531,14 +1511,13 @@ function render(){
   let list=db.products.filter(p=>(activeType==='All'||(p.type||'Rent')===activeType)&&(activeCat==='All'||p.category===activeCat)&&(h=>q.split(/\s+/).every(w=>h.includes(w)))([p.name,p.category,p.location,p.owner,p.desc,tcfg(p).label].join(' ').toLowerCase()));
   document.getElementById('catalogTitle').textContent=activeType==='All'?'All Listings':TYPES[activeType].title;
   if(sort==='low')list.sort((a,b)=>a.price-b.price);if(sort==='high')list.sort((a,b)=>b.price-a.price);
-  list=[...list.filter(isBoosted),...list.filter(p=>!isBoosted(p))];
   document.getElementById('resultCount').textContent=list.length+' listing(s)';
   const cardsH=list.map(p=>cardHTML(p,false,true));if(!q&&ADS.length&&cardsH.length>=3)cardsH.splice(2,0,adCardHTML());document.getElementById('products').innerHTML=list.length?cols(cardsH):'<div class="empty">No listings found.<br>Try a different search or category.</div>';
 }
 function cleanPhone(x){return typeof x==='string'?x.replace(/[^\d+\-() ]/g,'').trim().slice(0,20):''}
-function callBtn(p,big){const n=p.ownerPhone||((p.ownerEmail&&p.ownerEmail===myEmail())?cleanPhone(userProfile.phone):'');if(!n)return '';return `<a class="call-btn${big?' big':''}" href="tel:${esc(n.replace(/[^\d+]/g,''))}" onclick="event.stopPropagation()" aria-label="Tawagan si ${esc(p.owner||'seller')}">${ic('call')}<span>${esc(n)}</span></a>`}
+function callBtn(p,big){const n=p.ownerPhone||((p.ownerEmail&&p.ownerEmail===myEmail())?cleanPhone(userProfile.phone):'');if(!n)return '';return `<a class="call-btn${big?' big':''}" href="tel:${esc(n.replace(/[^\d+]/g,''))}" onclick="event.stopPropagation()" aria-label="Call ${esc(p.owner||'seller')}">${ic('call')}<span>${esc(n)}</span></a>`}
 function shopKey(p){return p.ownerEmail||('n:'+(p.owner||''))}
-function cardHTML(p,noSeller){return `<article class="card" onclick="showDetail('${p.id}')"><div class="media">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.remove()">`:ic(iconOf(p))}<span class="typetag">${tcfg(p).label}</span>${isBoosted(p)?'<span class="boost-tag">⚡ Boosted</span>':''}</div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.category)} · ${esc(p.location)}</div>${rvBadge(p)}<div class="price"><span><b>${money(p.price)}</b> / ${unitText(p.unit)}</span></div>${noSeller?'':`<div class="seller" data-k="${esc(shopKey(p))}" onclick="event.stopPropagation();openShop(this.dataset.k)"><span class="sv">${avHTML(picOf(p),p.owner)}</span><span class="sn">${esc(p.owner||'Seller')}</span><span class="sc">›</span></div>`}</article>`}
+function cardHTML(p,noSeller){return `<article class="card" onclick="showDetail('${p.id}')"><div class="media">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.remove()">`:ic(iconOf(p))}<span class="typetag">${tcfg(p).label}</span></div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.category)} · ${esc(p.location)}</div>${rvBadge(p)}<div class="price"><span><b>${money(p.price)}</b> / ${unitText(p.unit)}</span></div>${noSeller?'':`<div class="seller" data-k="${esc(shopKey(p))}" onclick="event.stopPropagation();openShop(this.dataset.k)"><span class="sv">${avHTML(picOf(p),p.owner)}</span><span class="sn">${esc(p.owner||'Seller')}</span><span class="sc">›</span></div>`}</article>`}
 function openModal(id){document.getElementById(id).classList.add('show')}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 document.querySelectorAll('.sheet-bg').forEach(bg=>bg.addEventListener('click',e=>{if(e.target===bg)bg.classList.remove('show')}));
@@ -1577,8 +1556,8 @@ function rvMine(p){const e=myEmail();return e?rvList(p).find(x=>x.email===e):nul
 function rvHTML(p){
   const l=rvList(p).slice().sort((a,b)=>b.ts-a.ts),mine=rvMine(p),own=p.ownerEmail&&p.ownerEmail===myEmail();
   rvStars=mine?mine.stars:0;
-  const sum=l.length?`<span class="rv-st">${'★'.repeat(Math.round(rvAvg(p)))}${'☆'.repeat(5-Math.round(rvAvg(p)))}</span> ${rvAvg(p).toFixed(1)} · ${l.length} review${l.length>1?'s':''}`:'Wala pang review.';
-  const form=!session?`<button class="btn block" type="button" onclick="closeModal('detailModal');showLogin()">Mag-login para mag-review</button>`:own?'':`<div style="margin-top:14px"><b>${mine?'Baguhin ang review mo':'Mag-review'}</b><div class="rv-pick" id="rvPick">${[1,2,3,4,5].map(n=>`<button type="button" class="${n<=rvStars?'on':''}" onclick="rvPickStar(${n})" aria-label="${n} star">★</button>`).join('')}</div><textarea id="rvText" maxlength="300" placeholder="Ano ang karanasan mo? (optional)">${esc(mine?mine.text:'')}</textarea><button class="btn primary sm" type="button" style="display:flex;width:fit-content;margin:8px 0 0 auto" onclick="rvSubmit('${p.id}')">${mine?'I-update ang review':'Ipost ang review'}</button></div>`;
+  const sum=l.length?`<span class="rv-st">${'★'.repeat(Math.round(rvAvg(p)))}${'☆'.repeat(5-Math.round(rvAvg(p)))}</span> ${rvAvg(p).toFixed(1)} · ${l.length} review${l.length>1?'s':''}`:'No reviews yet.';
+  const form=!session?`<button class="btn block" type="button" onclick="closeModal('detailModal');showLogin()">Log in to review</button>`:own?'':`<div style="margin-top:14px"><b>${mine?'Edit your review':'Write a review'}</b><div class="rv-pick" id="rvPick">${[1,2,3,4,5].map(n=>`<button type="button" class="${n<=rvStars?'on':''}" onclick="rvPickStar(${n})" aria-label="${n} star">★</button>`).join('')}</div><textarea id="rvText" maxlength="300" placeholder="How was your experience? (optional)">${esc(mine?mine.text:'')}</textarea><button class="btn primary sm" type="button" style="display:flex;width:fit-content;margin:8px 0 0 auto" onclick="rvSubmit('${p.id}')">${mine?'Update review':'Post review'}</button></div>`;
   return `<div class="rv"><h3>Reviews</h3><div class="rv-sum">${sum}</div>${l.map(x=>`<div class="rv-item${x.email&&x.email===myEmail()?' rv-mine':''}" data-pid="${p.id}"><b>${esc(x.email&&x.email===myEmail()?((userProfile&&userProfile.ownerName)||x.by):x.by)}</b><small>${new Date(x.ts).toLocaleDateString()}</small><div class="rv-st">${'★'.repeat(x.stars)}${'☆'.repeat(5-x.stars)}</div>${x.text?`<p>${esc(x.text)}</p>`:''}</div>`).join('')}${form}</div>`}
 (function(){
   const host=document.getElementById('detailContent');if(!host)return;
@@ -1586,7 +1565,7 @@ function rvHTML(p){
   const stop=()=>{if(tm){clearTimeout(tm);tm=null}if(el){el.classList.remove('pressing');el=null}};
   host.addEventListener('pointerdown',e=>{const it=e.target.closest&&e.target.closest('.rv-mine');if(!it)return;sx=e.clientX;sy=e.clientY;stop();el=it;it.classList.add('pressing');
     tm=setTimeout(()=>{tm=null;const pid=it.dataset.pid;it.classList.remove('pressing');el=null;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}
-      if(confirm('Burahin ang review mo?'))rvDelete(pid)},500)});
+      if(confirm('Delete your review?'))rvDelete(pid)},500)});
   host.addEventListener('pointermove',e=>{if(tm&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))stop()});
   ['pointerup','pointercancel','pointerleave','scroll'].forEach(n=>host.addEventListener(n,stop,true));
   host.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.rv-mine'))e.preventDefault()});
@@ -1595,18 +1574,18 @@ function rvPickStar(n){rvStars=n;document.querySelectorAll('#rvPick button').for
 function rvSubmit(id){
   const p=db.products.find(x=>x.id===id);if(!p)return;
   if(!session)return showLogin();
-  if(p.ownerEmail&&p.ownerEmail===myEmail())return toast('Hindi mo pwedeng i-review ang sarili mong listing.');
-  if(!rvStars)return toast('Pumili muna ng bituin (1-5).');
+  if(p.ownerEmail&&p.ownerEmail===myEmail())return toast('You cannot review your own listing.');
+  if(!rvStars)return toast('Choose a star rating first (1-5).');
   const t=document.getElementById('rvText'),text=(t?t.value:'').trim().slice(0,300),me=myEmail();
   const by=((userProfile&&userProfile.ownerName)||'').trim();
-  if(!by){closeModal('detailModal');toast('Ilagay muna ang Name mo sa Profile para makapag-review.');return openProfile()}
+  if(!by){closeModal('detailModal');toast('Enter your Name in Profile first to leave a review.');return openProfile()}
   p.reviews=rvList(p).filter(x=>x.email!==me);
   p.reviews.push({id:'r'+Date.now(),email:me,by:by,stars:rvStars,text:text,ts:Date.now()});
-  save();showDetail(id);toast('Salamat sa review!');
+  save();showDetail(id);toast('Thanks for your review!');
 }
 function rvDelete(id){
   const p=db.products.find(x=>x.id===id);if(!p)return;const me=myEmail();
-  p.reviews=rvList(p).filter(x=>x.email!==me);save();showDetail(id);toast('Nabura ang review mo.');
+  p.reviews=rvList(p).filter(x=>x.email!==me);save();showDetail(id);toast('Your review was deleted.');
 }
 function showDetail(id){
   const p=db.products.find(x=>x.id===id);if(!p)return;selectedProduct=p;const t=tcfg(p);
@@ -1616,13 +1595,7 @@ function showDetail(id){
 }
 function contactNote(p){
   if(p.ownerPhone)return '';
-  return `<div class="empty">${p.id.startsWith('p')?'Wala pang contact ang listing na ito.':'Sample listing lang ito, kaya walang chat o tawag.'}</div>`;
-}
-function deleteFromDetail(){
-  const p=selectedProduct;if(!p)return;
-  const dm=document.getElementById('dots-detail');if(dm)dm.classList.remove('show');
-  deleteListedItem(null,p.id);
-  if(!db.products.some(x=>x.id===p.id))closeModal('detailModal');
+  return `<div class="empty">${p.id.startsWith('p')?'This listing has no contact yet.':'This is only a sample listing, so there is no chat or call.'}</div>`;
 }
 function rentChat(id){
   const p=db.products.find(x=>x.id===id);if(!p)return;
@@ -1664,91 +1637,17 @@ document.addEventListener('click',e=>{
 });
 function deleteActivity(id,tab){
   const b=db.bookings.find(x=>x.id===id);if(!b)return;
-  if(!confirm('Cancel/delete this activity? Mabubuksan ulit ang mga petsa nito. Hindi na ito mababawi.'))return;
+  if(!confirm('Cancel/delete this activity? Its dates will open up again. This cannot be undone.'))return;
   db.bookings=db.bookings.filter(x=>x.id!==id);
   save();showMyTab(tab||'bookings');toast('Deleted activity');
-}
-function deleteListedItem(e,id){
-  if(e) e.stopPropagation();
-  const p=db.products.find(x=>x.id===id);if(!p)return;
-  if(db.bookings.some(b=>b.productId===id))return alert('This listing has booking records and cannot be deleted yet.');
-  if(!confirm('Delete this listing? This cannot be undone.'))return;
-  db.products=db.products.filter(x=>x.id!==id);lstQueue(id,'delete');
-  save();render();toast('Deleted listing');
 }
 function removeListing(id){
   if(db.bookings.some(b=>b.productId===id))return alert('This listing has booking records and cannot be deleted yet.');
   if(confirm('Delete listing?')){db.products=db.products.filter(p=>p.id!==id);lstQueue(id,'delete');save();render();showMyTab('listings')}
 }
-function isBoosted(p){return Number(p.boostUntil)>Date.now()}
 function boostMine(){return db.products.filter(p=>p.id.startsWith('p')&&(!p.ownerEmail||p.ownerEmail===myEmail()))}
-function boostLeft(p){const ms=Number(p.boostUntil)-Date.now(),d=Math.floor(ms/864e5),h=Math.ceil((ms%864e5)/36e5);return d>0?d+'d '+(h>=24?0:h)+'h left':h+'h left'}
-const PAY_CFG={
-  environment:'TEST', /* 'TEST' o 'PRODUCTION' */
-  merchantId:'', /* mula sa Google Pay & Wallet Console (kailangan sa PRODUCTION) */
-  merchantName:'Nearly',
-  gateway:'example', /* pangalan ng payment processor mo sa Google Pay; 'example' = test lang */
-  gatewayMerchantId:'exampleGatewayMerchantId',
-  chargeUrl:'', /* server mo na sisingil gamit ang token; dapat magbalik ng {ok:true,id:'...'} kapag bayad na */
-  country:'PH',currency:'USD',
-  prices:{1:1,3:2.5,7:5} /* boost: days: USD */
-};
-function boostPrice(d){return PAY_CFG.prices[d]}
-function boostRender(){const el=document.getElementById('boostList'),mine=boostMine(),w=document.getElementById('boostWallet');
-  if(w)w.innerHTML='';
-  const opts=Object.keys(PAY_CFG.prices).map(d=>`<option value="${d}"${d==7?' selected':''}>${d} day${d>1?'s':''} · $${boostPrice(d)}</option>`).join('');
-  el.innerHTML=mine.length?mine.map(p=>{const on=isBoosted(p);return `<div class="list-row" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>${esc(p.name)}</b><div class="muted">${TYPES[p.type||'Rent'].label} · ${money(p.price)}/${unitText(p.unit)}</div>${on?`<div class="muted" style="color:var(--success-text)">⚡ Boosted · ${boostLeft(p)}</div>`:''}</div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><select id="bd-${p.id}" aria-label="Boost duration">${opts}</select><button class="btn sm primary" type="button" onclick="boostStart('${p.id}')">${on?'Extend':'Pay &amp; Boost'}</button></div></div>`}).join(''):'<div class="empty">You have no listings yet.<br>Tap List to post one, then boost it here.</div>'}
-function openBoost(){if(!session){showLogin();return}activeType='Boost';activeCat='All';boostRender();render();window.scrollTo({top:0})}
-/* Bayad sa BOOST at ADS = Google Pay. Token lang ang galing sa Google; ang server (chargeUrl) ang sumisingil. */
-let paySdk=null,payJob=null;
-function paySdkLoad(){
-  if(window.google&&google.payments&&google.payments.api)return Promise.resolve();
-  if(!paySdk)paySdk=new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://pay.google.com/gp/p/js/pay.js';t.onload=ok;t.onerror=()=>{t.remove();paySdk=null;no(new Error('sdk'))};document.head.appendChild(t)});
-  return paySdk;
-}
-function payCard(){return{type:'CARD',parameters:{allowedAuthMethods:['PAN_ONLY','CRYPTOGRAM_3DS'],allowedCardNetworks:['VISA','MASTERCARD']}}}
-function payCancel(){if(payJob&&payJob.charging)return toast('Pinoproseso pa ang bayad…');payJob=null;document.getElementById('payButtons').innerHTML='';closeModal('payModal')}
-async function payStart(usd,desc,onPaid){
-  const C=PAY_CFG,live=C.environment==='PRODUCTION';
-  if(live&&(!C.merchantId||!C.chargeUrl||C.gateway==='example'))return alert('Hindi pa kumpleto ang Google Pay setup (merchantId, gateway, chargeUrl).');
-  if(location.protocol!=='https:')return alert('Para gumana ang Google Pay, dapat naka-host ang app sa https link.');
-  if(payJob&&payJob.charging)return toast('Pinoproseso pa ang bayad…');
-  const job=payJob={charging:false},box=document.getElementById('payButtons'),msg=document.getElementById('payMsg'),amt=Number(usd).toFixed(2);
-  document.getElementById('payDesc').textContent=desc+' · $'+amt+' '+C.currency+(live?'':' · TEST MODE');
-  box.innerHTML='';msg.textContent='Loading Google Pay…';openModal('payModal');
-  try{
-    await paySdkLoad();if(payJob!==job)return;
-    const client=new google.payments.api.PaymentsClient({environment:C.environment}),base={apiVersion:2,apiVersionMinor:0};
-    const ready=await client.isReadyToPay(Object.assign({allowedPaymentMethods:[payCard()]},base));
-    if(payJob!==job)return;
-    if(!ready.result){msg.textContent='Hindi available ang Google Pay sa device o browser na ito.';return}
-    const click=async()=>{
-      if(payJob!==job||job.charging)return;job.charging=true;msg.textContent='';
-      let token;
-      try{
-        const info={merchantName:C.merchantName};if(C.merchantId)info.merchantId=C.merchantId;
-        const data=await client.loadPaymentData(Object.assign({merchantInfo:info,transactionInfo:{totalPriceStatus:'FINAL',totalPrice:amt,currencyCode:C.currency,countryCode:C.country},allowedPaymentMethods:[Object.assign(payCard(),{tokenizationSpecification:{type:'PAYMENT_GATEWAY',parameters:{gateway:C.gateway,gatewayMerchantId:C.gatewayMerchantId}}})]},base));
-        token=data.paymentMethodData.tokenizationData.token;
-      }catch(e){job.charging=false;msg.textContent=e&&e.statusCode==='CANCELED'?'Payment cancelled.':'Hindi natuloy ang Google Pay.';return}
-      if(!live){job.charging=false;msg.textContent='Test OK. Walang siningil, kaya walang na-activate.';return}
-      msg.textContent='Kinukumpirma ang bayad…';
-      try{
-        const h={'Content-Type':'application/json'};if(C.chargeUrl.startsWith(LST_BASE+'/')){h.apikey=RX_KEY;h.Authorization='Bearer '+RX_KEY}
-        const r=await fetch(C.chargeUrl,{method:'POST',headers:h,body:JSON.stringify({token:token,amount:amt,currency:C.currency,description:desc})}),d=await r.json();
-        if(!r.ok||d.ok!==true||!d.id)throw 0;
-        await onPaid(String(d.id));job.charging=false;if(payJob===job)payCancel();
-      }catch(e){job.charging=false;msg.textContent='';alert('Hindi nakumpirma ang bayad, kaya hindi na-activate. Tingnan muna ang card statement bago umulit.')}
-    };
-    box.innerHTML='';box.appendChild(client.createButton({onClick:click,allowedPaymentMethods:[payCard()],buttonSizeMode:'fill'}));msg.textContent='';
-  }catch(e){if(payJob===job)msg.textContent='Hindi ma-load ang Google Pay. Subukan ulit.'}
-}
-function boostStart(id){
-  const p=db.products.find(x=>x.id===id);if(!p)return;
-  const d=Number((document.getElementById('bd-'+id)||{}).value)||7,price=boostPrice(d);if(!price)return;
-  payStart(price,d+'-day boost: '+p.name,tx=>{p.boostUntil=Math.max(Date.now(),Number(p.boostUntil)||0)+d*864e5;p.boostTx=tx;lstQueue(id,'upsert');save();boostRender();toast('Boosted for '+d+' day'+(d>1?'s':''))});
-}
 
-/* ===== Create ads (bayad gamit Google Pay, lalabas sa feed) ===== */
+/* ===== Create ads (lalabas sa feed) ===== */
 const AD_PLANS={3:2,7:4,14:7}; /* days: USD */
 const AD_COLORS=[['#EC407A','#AD1457'],['#00897B','#004D40'],['#F57C00','#BF360C'],['#7B1FA2','#4A148C'],['#C2185B','#880E4F'],['#0288D1','#01579B']];
 let adColor=0,adBusy2=false,adSvg='',adPhoto='';
@@ -1796,7 +1695,7 @@ function adFallbackSvg(c1,c2,style,head,sub){
   const hl=adLines((head||'SPECIAL PROMO').toUpperCase(),12),sb=adX((sub||'').slice(0,34)),H=(y0,fs,fill,extra)=>hl.map((l,i)=>`<text x="150" y="${y0+i*(fs+4)}" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="${fs}" fill="${fill}" ${extra||''}>${adX(l)}</text>`).join('');
   const head0=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice">`;
   if(st==='sale'){let rays='';for(let i=0;i<12;i++)rays+=`<path d="M150 215 L${150+400*Math.cos(i*Math.PI/6)} ${215+400*Math.sin(i*Math.PI/6)} L${150+400*Math.cos((i+.5)*Math.PI/6)} ${215+400*Math.sin((i+.5)*Math.PI/6)}Z" fill="#fff" opacity=".13"/>`;
-    return head0+`<rect width="300" height="430" fill="#E53935"/><g><animateTransform attributeName="transform" type="rotate" values="0 150 215;30 150 215" dur="14s" repeatCount="indefinite"/>${rays}</g><g transform="translate(150,230)"><path d="M0 -92 L22 -60 L58 -70 L56 -33 L90 -16 L62 8 L78 42 L42 42 L28 80 L0 58 L-28 80 L-42 42 L-78 42 L-62 8 L-90 -16 L-56 -33 L-58 -70 L-22 -60Z" fill="#FFD600" stroke="#B71C1C" stroke-width="4"><animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="1.6s" repeatCount="indefinite"/></path><text y="8" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#B71C1C">SALE</text><text y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#B71C1C">LIMITED TIME</text></g>${H(60,30,'#fff','stroke="#7F0000" stroke-width="1.5"')}<rect x="40" y="368" width="220" height="34" rx="17" fill="#fff"/><text x="150" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#B71C1C">${sb||'ORDER NA!'}</text>${[40,90,200,250,120,170].map((x,i)=>`<rect x="${x}" y="-10" width="8" height="14" fill="${['#fff','#FFD600','#1E88E5'][i%3]}"><animate attributeName="y" values="-10;440" dur="${3+i*.4}s" repeatCount="indefinite"/></rect>`).join('')}</svg>`}
+    return head0+`<rect width="300" height="430" fill="#E53935"/><g><animateTransform attributeName="transform" type="rotate" values="0 150 215;30 150 215" dur="14s" repeatCount="indefinite"/>${rays}</g><g transform="translate(150,230)"><path d="M0 -92 L22 -60 L58 -70 L56 -33 L90 -16 L62 8 L78 42 L42 42 L28 80 L0 58 L-28 80 L-42 42 L-78 42 L-62 8 L-90 -16 L-56 -33 L-58 -70 L-22 -60Z" fill="#FFD600" stroke="#B71C1C" stroke-width="4"><animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="1.6s" repeatCount="indefinite"/></path><text y="8" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#B71C1C">SALE</text><text y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#B71C1C">LIMITED TIME</text></g>${H(60,30,'#fff','stroke="#7F0000" stroke-width="1.5"')}<rect x="40" y="368" width="220" height="34" rx="17" fill="#fff"/><text x="150" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#B71C1C">${sb||'ORDER NOW!'}</text>${[40,90,200,250,120,170].map((x,i)=>`<rect x="${x}" y="-10" width="8" height="14" fill="${['#fff','#FFD600','#1E88E5'][i%3]}"><animate attributeName="y" values="-10;440" dur="${3+i*.4}s" repeatCount="indefinite"/></rect>`).join('')}</svg>`}
   if(st==='food'){return head0+`<defs><radialGradient id="fg" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#FF8F00"/><stop offset=".55" stop-color="#8D2A00"/><stop offset="1" stop-color="#140603"/></radialGradient></defs><rect width="300" height="430" fill="url(#fg)"/><circle cx="150" cy="250" r="96" fill="#FFB300" opacity=".22"><animate attributeName="r" values="90;104;90" dur="2.6s" repeatCount="indefinite"/></circle><g transform="translate(150,250)"><ellipse cx="0" cy="62" rx="100" ry="24" fill="#000" opacity=".35"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2.2s" repeatCount="indefinite"/><path d="M-70 8 Q-84 -50 -20 -66 Q60 -78 84 -20 Q96 36 30 52 Q-40 66 -70 8Z" fill="#C2540A"/><path d="M-50 4 Q-58 -36 -10 -48 Q48 -56 66 -16 Q72 22 24 34 Q-28 44 -50 4Z" fill="#F08A24"/><g stroke="#5A2306" stroke-width="5" stroke-linecap="round"><path d="M-30 -30 L-12 -4"/><path d="M0 -42 L18 -14"/><path d="M30 -38 L44 -16"/></g><path d="M-62 30 L-98 60" stroke="#FFE0B2" stroke-width="12" stroke-linecap="round"/><circle cx="-102" cy="63" r="9" fill="#FFE0B2"/></g><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0"><path d="M-20 -80 q-9 -12 0 -24 q9 -12 0 -24"/><animate attributeName="opacity" values="0;.65;0" dur="2.4s" repeatCount="indefinite"/></g></g><path d="M20 108 L280 96 L272 156 L12 168Z" fill="#C62828"/>${H(100,28,'#fff','transform="rotate(-2 150 130)"')}<g text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#FFD54F"><text x="150" y="372">&#10003; ${sb||'SMOKY-SARAP OVERLOAD!'}</text><text x="150" y="394">&#10003; JUICY AT MALASA!</text></g>${[50,250,90,210].map((x,i)=>`<circle cx="${x}" cy="${300+i*18}" r="2.6" fill="#FFCA28"><animate attributeName="cy" values="${380-i*20};${240-i*20}" dur="${2+i*.6}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="${2+i*.6}s" repeatCount="indefinite"/></circle>`).join('')}</svg>`}
   if(st==='gold'){return head0+`<defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE082"/><stop offset=".5" stop-color="#C79100"/><stop offset="1" stop-color="#FFE082"/></linearGradient></defs><rect width="300" height="430" fill="#0A0A0A"/><rect x="14" y="14" width="272" height="402" rx="14" fill="none" stroke="url(#gd)" stroke-width="3"/><rect x="24" y="24" width="252" height="382" rx="10" fill="none" stroke="url(#gd)" stroke-width="1"/><circle cx="150" cy="210" r="62" fill="none" stroke="url(#gd)" stroke-width="4"><animate attributeName="r" values="58;68;58" dur="3s" repeatCount="indefinite"/></circle><path d="M150 160 L166 200 L208 204 L176 230 L186 272 L150 250 L114 272 L124 230 L92 204 L134 200Z" fill="url(#gd)"><animateTransform attributeName="transform" type="rotate" values="0 150 214;360 150 214" dur="18s" repeatCount="indefinite"/></path>${H(76,28,'url(#gd)')}<text x="150" y="372" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#FFE082">${sb||'Premium. Trusted. Yours.'}</text>${[44,250,70,230,150].map((x,i)=>`<path d="M${x} ${90+i*50} l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#FFE082"><animate attributeName="opacity" values="0;1;0" dur="${1.5+i*.4}s" repeatCount="indefinite"/></path>`).join('')}</svg>`}
   if(st==='neon'){return head0+`<rect width="300" height="430" fill="#0B0820"/><g stroke="#FF2BD6" stroke-width="1" opacity=".55">${[0,1,2,3,4,5,6].map(i=>`<path d="M0 ${300+i*i*3.2+i*6} H300"/>`).join('')}${[-3,-2,-1,0,1,2,3].map(i=>`<path d="M${150+i*18} 300 L${150+i*70} 430"/>`).join('')}</g><circle cx="150" cy="215" r="70" fill="none" stroke="#00E5FF" stroke-width="5"><animate attributeName="r" values="66;76;66" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.5;1" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="150" cy="215" r="48" fill="none" stroke="#FF2BD6" stroke-width="4"><animate attributeName="opacity" values=".4;1;.4" dur="1.8s" repeatCount="indefinite"/></circle><path d="M122 215 L142 240 L182 190" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>${H(70,30,'#fff','stroke="#00E5FF" stroke-width="1.2"')}<text x="150" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#00E5FF">${sb||'LIMITED OFFER'}</text>${[40,250,90,220].map((x,i)=>`<circle cx="${x}" cy="${120+i*60}" r="3" fill="#FF2BD6"><animate attributeName="opacity" values="0;1;0" dur="${1.6+i*.5}s" repeatCount="indefinite"/></circle>`).join('')}</svg>`}
@@ -1823,33 +1722,12 @@ function adUpload(inp){
   adIngestImage(URL.createObjectURL(f),true);
 }
 function adClearPhoto(){adPhoto='';const f=document.getElementById('adFile');if(f)f.value='';adPreview();adFileUi()}
-function adMineRender(){const el=document.getElementById('adMine'),a=myAds().filter(r=>r.exp>Date.now());el.innerHTML=a.length?a.map(r=>{const d=Math.ceil((r.exp-Date.now())/864e5);return `<div class="list-row"><div style="flex:1;min-width:0"><b>${esc(r.t)}</b><div class="muted">${d} day${d>1?'s':''} left</div></div><button class="btn sm" type="button" onclick="adRemove('${r.id}')">Remove</button></div>`}).join(''):'<div class="muted">You have no active ads.</div>'}
-function adRemove(id){if(!confirm('Remove this ad? No refund.'))return;mySaveAds(myAds().filter(r=>r.id!==id));ADS=ADS.filter(a=>a.id!==id);adMineRender();render()}
-function openAdCreate(){
-  if(!session){showLogin();return}
-  const mine=boostMine();
-  document.getElementById('adLink').innerHTML=mine.map(p=>`<option value="l:${esc(p.id)}">My listing: ${esc(p.name)}</option>`).join('')+Object.entries(TYPES).map(([k,t])=>`<option value="t:${k}">${esc(t.label)} category</option>`).join('');
-  document.getElementById('adPlan').innerHTML=Object.keys(AD_PLANS).map(d=>`<option value="${d}"${d==7?' selected':''}>${d} days · $${AD_PLANS[d]}</option>`).join('');
-  ['adT','adD'].forEach(i=>document.getElementById(i).value='');adSvg='';adPhoto='';{const f=document.getElementById('adFile');if(f)f.value=''}adFileUi();document.getElementById('adCta').value='Learn more';
-  adPreview();adMineRender();openModal('adModal');
-}
-function adPay(){
-  const r=adRecFromForm();if(!r.t)return alert('Please enter a title for your ad.');if(!r.svg&&!r.photo)r.svg=adFallbackSvg(r.c1,r.c2,'',r.t,'');
-  const d=Number(document.getElementById('adPlan').value)||7,price=AD_PLANS[d];if(!price)return;
-  const owner=myEmail();
-  payStart(price,d+'-day ad: '+r.t,async tx=>{
-    const rec=Object.assign(r,{id:'a'+Date.now()+Math.random().toString(36).slice(2,5),exp:Date.now()+d*864e5,tx:tx,owner:owner});
-    const a=myAds();a.push(rec);mySaveAds(a);
-    try{await fetch(LST_BASE+'/rest/v1/ads',{method:'POST',headers:{apikey:RX_KEY,Authorization:'Bearer '+RX_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({data:rec,active:true,sort:100})})}catch(e){}
-    ADS=adMerge(ADS.filter(x=>x.id!==rec.id));adIdx=0;render();adMineRender();toast('Your ad is live for '+d+' days');
-  });
-}
 
 /* ===== Call directory: listahan ng mga number, pababa ===== */
 const CALL_HOTLINES=[
-  {name:'National Emergency Hotline',sub:'Pulis, bumbero, ambulansya',phone:'911'},
-  {name:'Philippine Red Cross',sub:'Emergency at medical',phone:'143'},
-  {name:'Citizens\' Complaint Hotline',sub:'Reklamo at tulong sa gobyerno',phone:'8888'}
+  {name:'National Emergency Hotline',sub:'Police, fire, ambulance',phone:'911'},
+  {name:'Philippine Red Cross',sub:'Emergency and medical',phone:'143'},
+  {name:'Citizens\' Complaint Hotline',sub:'Complaints and government help',phone:'8888'}
 ];
 function callRow(name,sub,phone){const t=String(phone).replace(/[^\d+]/g,'');return `<div class="list-row"><div style="flex:1;min-width:0"><b>${esc(name)}</b>${sub?`<div class="muted">${esc(sub)}</div>`:''}<div style="margin-top:2px">${esc(phone)}</div></div><a class="call-btn" style="margin:0;min-width:92px" href="tel:${esc(t)}" aria-label="Call ${esc(name)}">${ic('call')}<span>Call</span></a></div>`}
 function callRender(){
@@ -1860,15 +1738,15 @@ function callRender(){
   const hot=CALL_HOTLINES.filter(h=>!q||[h.name,h.sub,h.phone].join(' ').toLowerCase().includes(q));
   let h='';
   if(hot.length)h+='<div class="muted" style="margin:8px 0 4px">Emergency hotlines</div>'+hot.map(x=>callRow(x.name,x.sub,x.phone)).join('');
-  if(sellers.length)h+='<div class="muted" style="margin:12px 0 4px">Mga seller</div>'+sellers.map(e=>callRow(e.name,e.loc,e.phone)).join('');
-  document.getElementById('callList').innerHTML=h||'<div class="empty">Walang nahanap.</div>';
+  if(sellers.length)h+='<div class="muted" style="margin:12px 0 4px">Sellers</div>'+sellers.map(e=>callRow(e.name,e.loc,e.phone)).join('');
+  document.getElementById('callList').innerHTML=h||'<div class="empty">Nothing found.</div>';
 }
 function openCallDir(){activeType='Call';activeCat='All';render();window.scrollTo({top:0})}
 /* Sa Call, ang search sa taas ang naghahanap ng contacts; ibinabalik ang dati pag-alis */
 let callOn=false,callOld=['',''];
 function callTop(){
   const i=document.getElementById('search'),on=activeType==='Call';
-  if(on!==callOn){callOn=on;if(on){callOld=[i.value,i.placeholder];i.value='';i.placeholder='Search name o number'}else{i.value=callOld[0];i.placeholder=callOld[1]}}
+  if(on!==callOn){callOn=on;if(on){callOld=[i.value,i.placeholder];i.value='';i.placeholder='Search name or number'}else{i.value=callOld[0];i.placeholder=callOld[1]}}
   if(on)callRender();
 }
 /* ===== Shop page ng owner ===== */
@@ -1896,7 +1774,7 @@ function shopDraw(keepInput){
   let list=shopProducts();
   if(shopTab==='owner'){
     bar.innerHTML='';const o=list[0]||{},ph=cleanPhone((list.find(p=>cleanPhone(p.ownerPhone))||{}).ownerPhone),row=(l,v)=>`<div class="shop-cat shop-info" style="cursor:default"><small>${l}</small><b>${v}</b></div>`;
-    grid.innerHTML=row('Owner name',esc((list.find(p=>p.ownerName)||{}).ownerName||'—'))+row('Brand name',esc(o.owner||'Seller'))+row('Location',esc(o.location||'—'))+row('Contact number',ph?esc(ph):'Walang number')+row('Listings',list.length)+(ph?`<div style="display:flex;gap:8px;padding:16px">${ph?`<a class="btn" style="flex:1;text-align:center;justify-content:center;text-decoration:none" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>`:''}</div>`:'');
+    grid.innerHTML=row('Owner name',esc((list.find(p=>p.ownerName)||{}).ownerName||'—'))+row('Brand name',esc(o.owner||'Seller'))+row('Location',esc(o.location||'—'))+row('Contact number',ph?esc(ph):'No number')+row('Listings',list.length)+(ph?`<div style="display:flex;gap:8px;padding:16px">${ph?`<a class="btn" style="flex:1;text-align:center;justify-content:center;text-decoration:none" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">Call</a>`:''}</div>`:'');
     return;
   }
   bar.innerHTML='';
@@ -1950,7 +1828,7 @@ async function lstSync(){
         const p=db.products.find(x=>x.id===it.id);
         if(p){
           const img=await lstUpImg(p.image);if(img!==p.image){p.image=img;try{localStorage.setItem(STORE,JSON.stringify(db))}catch(e){}}
-          await lstReq('/rest/v1/listings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{id:p.id,owner_email:p.ownerEmail||'',data:{type:p.type,name:p.name,category:p.category,price:p.price,unit:p.unit,location:p.location,owner:p.owner,ownerName:p.ownerName||'',phone:p.ownerPhone||'',pic:p.ownerPic||'',desc:p.desc,image:p.image||'',boost:isBoosted(p)?p.boostUntil:0,btx:p.boostTx||''}}});
+          await lstReq('/rest/v1/listings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{id:p.id,owner_email:p.ownerEmail||'',data:{type:p.type,name:p.name,category:p.category,price:p.price,unit:p.unit,location:p.location,owner:p.owner,ownerName:p.ownerName||'',phone:p.ownerPhone||'',pic:p.ownerPic||'',desc:p.desc,image:p.image||'',boost:Number(p.boostUntil)>Date.now()?p.boostUntil:0,btx:p.boostTx||''}}});
           p._r=1;
         }
       }
@@ -2136,7 +2014,7 @@ function chDraw(){
   }
   body.classList.remove('thread');body.classList.add('listv');document.getElementById('chatTitle').textContent='Chat';
   if(!body.querySelector('#chList')){body.innerHTML=`<div class="ch-scroll"><div class="chat-search">${ic('search')}<input id="chSearch" type="search" placeholder="Search chats" autocomplete="off" oninput="chDrawList()"></div><div class="chat-users" id="chUsers"></div><div id="chList"></div></div>
-      <div class="chat-send ghost" onclick="chPick()"><button type="button" class="cs-ic" aria-label="More" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><textarea rows="1" readonly placeholder="Pumili ng kausap…" aria-label="Message box"></textarea><button type="button" class="btn primary send" tabindex="-1" aria-label="Send">${ic('send')}</button></div>`}
+      <div class="chat-send ghost" onclick="chPick()"><button type="button" class="cs-ic" aria-label="More" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><textarea rows="1" readonly placeholder="Choose who to chat with…" aria-label="Message box"></textarea><button type="button" class="btn primary send" tabindex="-1" aria-label="Send">${ic('send')}</button></div>`}
   chDrawList();
 }
 function chTime(iso){const d=new Date(iso);if(isNaN(d))return '';const n=new Date(),day=86400000,sod=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),diff=Math.round((sod(n)-sod(d))/day);if(diff<=0)return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});if(diff<7)return d.toLocaleDateString('en-US',{weekday:'short'});return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
@@ -2177,7 +2055,7 @@ function chFocus(){setTimeout(()=>{const i=document.getElementById('chatInput');
 window.chPick=function(){
   const u=document.getElementById('chUsers'),first=document.querySelector('#chList .chat-row');
   if(first&&!u.children.length){chatOpen(first.dataset.t);return}
-  toast('Pumili muna ng kausap sa itaas');
+  toast('Choose someone to chat with above first');
   if(u&&u.children.length){u.classList.remove('nudge');void u.offsetWidth;u.classList.add('nudge');const sc=u.closest('.ch-scroll');if(sc)sc.scrollTop=0}
 };
 window.chatOpen=function(t){chThread=t;chView='thread';chDraw();chFocus()};
@@ -2199,7 +2077,7 @@ window.chRowMenu=function(row){
 })();
 window.chatDelCur=function(){
   if(chView!=='thread'||!chThread)return;
-  if(!confirm('Burahin ang usapang ito? Sa iyo lang ito mawawala, mananatili pa rin ito sa kausap mo.'))return;
+  if(!confirm('Delete this conversation? It will only be removed for you; the other person will still have it.'))return;
   const t=chThread;chView='list';chThread=null;chCompose=null;chDelete(t);chDraw();
 };
 window.chatBack=function(){chView='list';chThread=null;chCompose=null;chDraw()};
@@ -2231,7 +2109,7 @@ async function chUpload(blob,ext){
 function chShrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),img=new Image();img.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.65)};img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
 async function chSendMedia(kind,blob,ext,name){
   try{const url=await chUpload(blob,ext);if(chPost('['+kind+']'+url+(name?'|'+name:'')))chDraw()}
-  catch(e){alert('Hindi na-send. Tingnan ang koneksyon at subukan ulit.')}
+  catch(e){alert('Not sent. Check your connection and try again.')}
 }
 function chPopClose(){const p=document.getElementById('chPop');if(p)p.remove()}
 function chPopOpen(o){const f=document.querySelector('#chatBody .chat-send');if(!f)return null;const had=document.getElementById('chPop'),same=had&&had.dataset.k===o.k;chPopClose();if(same)return null;const d=document.createElement('div');d.className='cs-pop';d.id='chPop';d.dataset.k=o.k;d.innerHTML=o.h;f.parentNode.insertBefore(d,f);return d}
@@ -2242,7 +2120,7 @@ function chEmoji(){
 }
 function chFile(accept,capture){
   const i=document.createElement('input');i.type='file';i.accept=accept;if(capture)i.setAttribute('capture',capture);
-  i.onchange=async()=>{const f=i.files[0];if(!f||!f.type.startsWith('image/'))return;chPopClose();let b;try{b=await chShrink(f)}catch(e){return alert('Hindi mabasa ang litrato.')}await chSendMedia('img',b,'jpg')};
+  i.onchange=async()=>{const f=i.files[0];if(!f||!f.type.startsWith('image/'))return;chPopClose();let b;try{b=await chShrink(f)}catch(e){return alert('Could not read the photo.')}await chSendMedia('img',b,'jpg')};
   i.click();
 }
 function chPhoto(){chFile('image/*')}
@@ -2251,8 +2129,8 @@ function chPlus(){
   const i=document.createElement('input');i.type='file';
   i.onchange=async()=>{
     const f=i.files[0];if(!f)return;
-    if(f.size>10*1048576)return alert('Masyadong malaki ang file (hanggang 10 MB).');
-    if(f.type.startsWith('image/')){let b;try{b=await chShrink(f)}catch(e){return alert('Hindi mabasa ang litrato.')}return chSendMedia('img',b,'jpg')}
+    if(f.size>10*1048576)return alert('File is too large (up to 10 MB).');
+    if(f.type.startsWith('image/')){let b;try{b=await chShrink(f)}catch(e){return alert('Could not read the photo.')}return chSendMedia('img',b,'jpg')}
     const name=f.name.replace(/[|\r\n]/g,' ').trim().slice(0,80)||'file',ext=((name.split('.').pop()||'bin').replace(/[^a-z0-9]/gi,'').slice(0,6))||'bin';
     await chSendMedia('file',f,ext,name);
   };
@@ -2261,14 +2139,14 @@ function chPlus(){
 let chRec=null,chRecT=0;
 async function chMic(){
   if(chRec){chRec.stop();return}
-  if(!navigator.mediaDevices||!window.MediaRecorder)return alert('Hindi suportado ang voice message sa browser na ito.');
-  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return alert('I-allow ang microphone para makapag-voice message.')}
+  if(!navigator.mediaDevices||!window.MediaRecorder)return alert('Voice messages are not supported in this browser.');
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return alert('Allow the microphone to send voice messages.')}
   const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t))||'',parts=[],r=new MediaRecorder(st,mt?{mimeType:mt}:undefined);
   r.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
   r.onstop=async()=>{clearTimeout(chRecT);st.getTracks().forEach(t=>t.stop());chRec=null;const mb=document.getElementById('chMic');if(mb)mb.classList.remove('rec');
-    const type=r.mimeType||mt||'audio/webm',b=new Blob(parts,{type:type});if(b.size<1200)return toast('Masyadong maikli');
+    const type=r.mimeType||mt||'audio/webm',b=new Blob(parts,{type:type});if(b.size<1200)return toast('Too short');
     await chSendMedia('aud',b,type.includes('mp4')?'m4a':'webm')};
-  chRec=r;r.start();const mb=document.getElementById('chMic');if(mb)mb.classList.add('rec');toast('Nire-record… pindutin ulit ang mic para i-send');
+  chRec=r;r.start();const mb=document.getElementById('chMic');if(mb)mb.classList.add('rec');toast('Recording… tap the mic again to send');
   chRecT=setTimeout(()=>{if(chRec)chRec.stop()},60000);
 }
 function openChat(){
@@ -2305,7 +2183,7 @@ async function profUpsert(full){
     await lstReq('/rest/v1/profiles',{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:{email:me,name:up.name||session.name||me.split('@')[0],owner_name:up.ownerName||'',phone:up.phone||'',location:up.location||'',photo:th}});
     if(full)await lstReq('/rest/v1/profiles?email=eq.'+encodeURIComponent(me),{method:'PATCH',headers:{Prefer:'return=minimal'},body:{name:up.name||session.name||me.split('@')[0],owner_name:up.ownerName||'',phone:up.phone||'',location:up.location||'',photo:th}});
     chProfC.t=0;
-  }catch(e){if(full)toast('Profile hindi na-save online: '+(e.message||'error'))}
+  }catch(e){if(full)toast('Profile not saved online: '+(e.message||'error'))}
 }
 /* ===== Profile photos -> Supabase (storage + profiles table) ===== */
 const PM_COLS={photo:'photo_url',pic:'pic_url',cover:'cover_url'};
@@ -2317,7 +2195,7 @@ async function profMedia(kind,du){
     await profUpsert(false);
     await lstReq('/rest/v1/profiles?email=eq.'+encodeURIComponent(me),{method:'PATCH',headers:{Prefer:'return=minimal'},body:{[PM_COLS[kind]]:url}});
     return url;
-  }catch(e){toast('Photo hindi na-save online: '+(e.message||'error'));return null}
+  }catch(e){toast('Photo not saved online: '+(e.message||'error'));return null}
 }
 function pmPush(kind,du,key){profMedia(kind,du).then(u=>{if(u){try{localStorage.setItem(key,u)}catch(e){}spRender()}})}
 function pfSyncPhoto(old){const cur=userProfile.photo||'';if(cur===old)return;profMedia('photo',cur).then(u=>{if(u&&cur.startsWith('data:')){userProfile.photo=u;persistProfile();spRender()}})}
@@ -2353,7 +2231,7 @@ function startSession(s){
   toast('Welcome, '+(userProfile.name||s.email).split(' ')[0]);
 }
 function logout(){
-  if(!confirm('Mag-sign out?'))return;
+  if(!confirm('Sign out?'))return;
   if(session&&session.via==='supa')fetch(LST_BASE+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:RX_KEY,Authorization:'Bearer '+session.at}}).catch(()=>{});
   endSession();
 }
@@ -2376,7 +2254,7 @@ async function ghRefresh(){
   if(saved&&saved.via==='supa'&&saved.email===session.email&&saved.exp>session.exp){session=saved;if(Date.now()<session.exp-60000)return}
   const cur=session,r=await authPost('refresh_token',{refresh_token:cur.rt});
   if(session!==cur)return;
-  if(r.status===400||r.status===401||r.status===403){endSession();ghNote('Nag-expire ang session. Mag-sign in ulit.');return}
+  if(r.status===400||r.status===401||r.status===403){endSession();ghNote('Session expired. Sign in again.');return}
   if(!r.ok)throw new TypeError('auth unavailable');
   const d=await r.json();if(session!==cur)return;
   Object.assign(session,ghTokens(d));localStorage.setItem(SESSION,JSON.stringify(session));
@@ -2390,21 +2268,21 @@ async function authBearer(){
   if(!session||session.via!=='supa')throw new TypeError('signed out');
   return session.at;
 }
-/* ----- GitHub: simulan ang login (redirect sa Supabase -> GitHub) ----- */
+/* ----- GitHub: start login (redirect via Supabase -> GitHub) ----- */
 const GH_REDIRECT='https://biceramarjon021-oss.github.io/nearly/index.html',GH_VER='nearly_gh_verifier';
 function ghRedirect(){return /github\.io$/i.test(location.hostname)?GH_REDIRECT:location.origin+location.pathname}
 async function ghStart(){
   const btn=document.getElementById('ghBtn');
   try{
-    if(!window.crypto||!crypto.subtle)return ghNote('Hindi supported ng browser na ito ang GitHub login.');
+    if(!window.crypto||!crypto.subtle)return ghNote('GitHub login is not supported in this browser.');
     if(btn)btn.disabled=true;ghNote('');
     const a=new Uint8Array(48);crypto.getRandomValues(a);
     const v=b64url(a),ch=b64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
     localStorage.setItem(GH_VER,v);
     location.href=LST_BASE+'/auth/v1/authorize?provider=github&redirect_to='+encodeURIComponent(ghRedirect())+'&code_challenge='+ch+'&code_challenge_method=s256';
-  }catch(e){if(btn)btn.disabled=false;ghNote('Hindi makapag-GitHub login ngayon. Subukan ulit.')}
+  }catch(e){if(btn)btn.disabled=false;ghNote('Could not start GitHub login right now. Try again.')}
 }
-/* ----- GitHub: pagbalik galing GitHub (?code=...) -> palitan ng session ----- */
+/* ----- GitHub: return from GitHub (?code=...) -> exchange for a session ----- */
 async function ghCallback(){
   const q=new URLSearchParams(location.search),code=q.get('code'),err=q.get('error_description')||q.get('error');
   if(!code&&!err)return;
@@ -2412,16 +2290,16 @@ async function ghCallback(){
   const v=localStorage.getItem(GH_VER);localStorage.removeItem(GH_VER);
   const btn=document.getElementById('ghBtn');
   if(err){showLogin();return ghNote('GitHub login: '+err)}
-  if(!v){showLogin();return ghNote('Nag-expire ang GitHub login. Subukan ulit.')}
-  showLogin();ghNote('Sina-sign in…');if(btn)btn.disabled=true;
+  if(!v){showLogin();return ghNote('GitHub login expired. Try again.')}
+  showLogin();ghNote('Signing in…');if(btn)btn.disabled=true;
   try{
     const r=await authPost('pkce',{auth_code:code,code_verifier:v});
     if(!r.ok)throw new Error('exchange failed');
     const d=await r.json(),u=d.user||{},m=u.user_metadata||{},email=String(u.email||m.email||'').toLowerCase();
-    if(!chEmailOk(email)){ghNote('Walang email ang GitHub account mo. Lagyan ng verified email sa GitHub settings.');return}
+    if(!chEmailOk(email)){ghNote('Your GitHub account has no email. Add a verified email in GitHub settings.');return}
     ghNote('');
     startSession(Object.assign({email:email,name:m.full_name||m.name||m.user_name||email.split('@')[0],picture:m.avatar_url||'',via:'supa'},ghTokens(d)));
-  }catch(e){ghNote('Hindi nagtagumpay ang GitHub login. Subukan ulit.')}
+  }catch(e){ghNote('GitHub login failed. Try again.')}
   finally{if(btn)btn.disabled=false}
 }
 hydrateIcons();
