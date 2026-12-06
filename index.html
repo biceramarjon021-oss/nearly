@@ -1228,7 +1228,7 @@ let evRemoteC={t:0,rows:[]},evUrls=[];
 async function evRemote(){
   if(Date.now()-evRemoteC.t<60000)return evRemoteC.rows;
   try{const rows=await Promise.race([lstReq('/rest/v1/events?select=id,owner_email,owner,caption,url,created&order=created.desc&limit=30'),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
-    evRemoteC={t:Date.now(),rows:(Array.isArray(rows)?rows:[]).filter(r=>r&&typeof r.url==='string'&&/^https:\/\/[^\s"'<>]+$/.test(r.url))}}catch(e){evRemoteC={t:Date.now()-45000,rows:evRemoteC.rows}}
+    evRemoteC={t:Date.now(),rows:(Array.isArray(rows)?rows:[]).filter(r=>r&&typeof r.url==='string'&&/^https:\/\/[^\s"'<>]+$/.test(r.url))};if(!window._evDbg){window._evDbg=1;toast('DEBUG events: '+(Array.isArray(rows)?rows.length:'wala')+' galing server, '+evRemoteC.rows.length+' valid')}}catch(e){evRemoteC={t:Date.now()-45000,rows:evRemoteC.rows};if(!window._evDbg){window._evDbg=1;toast('DEBUG events error: '+((e&&e.message)||'timeout'))}}
   return evRemoteC.rows;
 }
 async function evItems(){
