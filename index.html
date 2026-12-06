@@ -1225,11 +1225,10 @@ async function evLocalAll(){try{const d=await evDb();return await new Promise(re
 async function evLocalPut(rec){const d=await evDb();return new Promise((res,rej)=>{const t=d.transaction('v','readwrite');t.objectStore('v').put(rec);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
 async function evLocalDel(id){try{const d=await evDb();await new Promise(res=>{const t=d.transaction('v','readwrite');t.objectStore('v').delete(id);t.oncomplete=t.onerror=t.onabort=()=>res()})}catch(e){}}
 let evRemoteC={t:0,rows:[]},evUrls=[];
-function evDbgBox(m){try{let b=document.getElementById('evDbgBox');if(!b){b=document.createElement('div');b.id='evDbgBox';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;background:#111;color:#0f0;font:12px/1.4 monospace;padding:8px 10px;border-radius:8px;word-break:break-all;white-space:pre-wrap';b.onclick=()=>b.remove();document.body.appendChild(b)}b.textContent+=(b.textContent?'\n':'')+m}catch(e){}}
 async function evRemote(){
   if(Date.now()-evRemoteC.t<60000)return evRemoteC.rows;
   try{const rows=await Promise.race([lstReq('/rest/v1/events?select=id,owner_email,owner,caption,url,created&order=created.desc&limit=30'),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
-    evRemoteC={t:Date.now(),rows:(Array.isArray(rows)?rows:[]).filter(r=>r&&typeof r.url==='string'&&/^https:\/\/[^\s"'<>]+$/.test(r.url))};evDbgBox('events: '+(Array.isArray(rows)?rows.length:'wala')+' galing server, '+evRemoteC.rows.length+' valid')}catch(e){evRemoteC={t:Date.now()-45000,rows:evRemoteC.rows};evDbgBox('events ERROR: '+((e&&e.message)||'timeout'))}
+    evRemoteC={t:Date.now(),rows:(Array.isArray(rows)?rows:[]).filter(r=>r&&typeof r.url==='string'&&/^https:\/\/[^\s"'<>]+$/.test(r.url))};0}catch(e){evRemoteC={t:Date.now()-45000,rows:evRemoteC.rows};console.warn('events:',e&&e.message)}
   return evRemoteC.rows;
 }
 async function evItems(){
@@ -1241,7 +1240,7 @@ async function evItems(){
   const hid=evRead('nearly_ev_hidden');return out.filter(it=>!hid[it.k]);
 }
 async function openEvents(){
-  evDbgBox('BUILD d8 | '+location.href.slice(0,70)+' | '+LST_BASE.slice(8,16)+' | '+(session?(session.via||'?'):'no-session'));closeEvents(1);evCat='Community';const o=document.createElement('div');o.className='evf';o.id='evFeed';o.setAttribute('role','dialog');o.setAttribute('aria-label','Events');
+  closeEvents(1);evCat='Community';const o=document.createElement('div');o.className='evf';o.id='evFeed';o.setAttribute('role','dialog');o.setAttribute('aria-label','Events');
   o.innerHTML='<div class="evf-top"><button type="button" class="evf-x" aria-label="Close">'+ic('close')+'</button>'+evTabs()+'<button type="button" class="evf-add" aria-label="Post a video">'+ic('plusSquare')+'</button></div><div class="evf-scroll"><section class="evi"><div class="evi-in" style="display:grid;place-items:center">Naglo-load…</div></section></div>';
   document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   o.querySelector('.evf-x').onclick=()=>closeEvents();o.querySelector('.evf-add').onclick=()=>evPostUi();
@@ -1257,6 +1256,21 @@ async function openEvents(){
 function evBtnIc(k){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">'+(k==='del'?'<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>':'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>')+'</svg>'}
 async function evRender(){
   const o=document.getElementById('evFeed');if(!o)return;const all=await evItems();if(!document.getElementById('evFeed'))return;o._all=all;evPaint();
+  evStatsLoad(o,all);
+}
+/* Kunin ang totoong bilang ng likes ng lahat ng post para makita agad sa grid, hindi na kailangan buksan ang bawat isa */
+async function evStatsLoad(o,all){
+  try{
+    const ids=all.filter(i=>i.kind==='v'&&/^[\w-]+$/.test(evSid(i.k))).map(i=>evSid(i.k));if(!ids.length)return;
+    const inl='in.('+ids.join(',')+')',me=session?encodeURIComponent(myEmail()):'';
+    const [st,mine]=await Promise.allSettled([
+      lstReq('/rest/v1/event_stats?select=event_id,likes,shares&event_id='+inl),
+      me?lstReq('/rest/v1/event_likes?select=event_id&user_email=eq.'+me+'&event_id='+inl):Promise.resolve([])
+    ]);
+    if(st.status==='fulfilled'&&Array.isArray(st.value))st.value.forEach(r=>{evStats[r.event_id]={l:Number(r.likes)||0,s:Number(r.shares)||0}});
+    if(session&&mine.status==='fulfilled'&&Array.isArray(mine.value)){const set=new Set(mine.value.map(r=>r.event_id));ids.forEach(id=>{evLikes['v:'+id]=set.has(id)});evLikeSave()}
+    if(document.getElementById('evFeed')===o)evPaint();
+  }catch(e){}
 }
 function evPaint(){
   const o=document.getElementById('evFeed');if(!o)return;const grid=evCat==='Community',items=(o._all||[]).filter(it=>grid?it.kind==='v':(!it.isImg&&(evCat==='All'||it.cat===evCat)));o._items=items;o.classList.toggle('grid',grid);if(evIO){evIO.disconnect();evIO=null}o.querySelectorAll('.evf-hint').forEach(h=>h.remove());
@@ -1329,7 +1343,7 @@ function evGrid(o,items){
   const cols=['',''];
   items.forEach((it,n)=>{
     const liked=!!evLikes[it.k],m=it.isImg?'<img alt="" loading="lazy" src="'+esc(it.video)+'">':'<video muted playsinline preload="metadata" src="'+esc(it.video)+'#t=0.1"></video><span class="cg-pl"></span>';
-    cols[n%2]+='<article class="cg-card" data-n="'+n+'"><div class="cg-m cg-r'+(n%3)+'">'+m+(it.media&&it.media.length>1?'<span class="cg-mu"></span>':'')+'</div><div class="cg-t">'+esc(it.t)+'</div><div class="cg-b">'+evAv(it.owner)+'<span class="cg-n">'+esc(it.owner||'User')+'</span><span class="cg-h'+(liked?' on':'')+'">'+evSv('heart')+(liked?1:0)+'</span></div></article>';
+    cols[n%2]+='<article class="cg-card" data-n="'+n+'"><div class="cg-m cg-r'+(n%3)+'">'+m+(it.media&&it.media.length>1?'<span class="cg-mu"></span>':'')+'</div><div class="cg-t">'+esc(it.t)+'</div><div class="cg-b">'+evAv(it.owner)+'<span class="cg-n">'+esc(it.owner||'User')+'</span><span class="cg-h'+(liked?' on':'')+'">'+evSv('heart')+(evStats[evSid(it.k)]?evStats[evSid(it.k)].l:(liked?1:0))+'</span></div></article>';
   });
   sc.innerHTML='<div class="cg"><div class="cg-c">'+cols[0]+'</div><div class="cg-c">'+cols[1]+'</div></div>';
 }
@@ -1460,7 +1474,7 @@ async function evPost(d){
       await lstReq('/storage/v1/object/events/'+path,{method:'POST',raw:true,body:b,headers:{'Content-Type':b.type,'x-upsert':'false'}});
       urls.push(LST_BASE+'/storage/v1/object/public/events/'+path)}
     await lstReq('/rest/v1/events',{method:'POST',headers:{Prefer:'return=minimal'},body:{id:id,owner_email:rec.ownerEmail,owner:rec.owner,caption:cap,url:urls.join('|')}});shared=true;evRemoteC.t=0
-  }catch(e){evDbgBox('UPLOAD ERROR: '+((e&&e.message)||e)+' | '+((e&&e.detail)||''))}}
+  }catch(e){console.warn('upload:',e&&e.message,e&&e.detail)}}
   d.remove();toast(shared?'Posted!':(navigator.onLine&&ups[0]&&ups[0].size>EV_UP_MB*1048576)?'Not uploaded: too large for the server ('+EV_UP_MB+' MB limit). Saved on your device only.':'Saved on your device only for now (upload is not set up yet).');evCat=cat;await evRender();
 }
 function closeEvents(quick){evUrls.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});evUrls=[];const o=document.getElementById('evFeed');if(evIO){evIO.disconnect();evIO=null}if(!o)return;o.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load()}catch(e){}});if(quick)o.remove();else{o.classList.remove('on');setTimeout(()=>o.remove(),200)}}
