@@ -1227,7 +1227,7 @@ async function evLocalDel(id){try{const d=await evDb();await new Promise(res=>{c
 let evRemoteC={t:0,rows:[]},evUrls=[];
 async function evRemote(){
   if(Date.now()-evRemoteC.t<60000)return evRemoteC.rows;
-  try{const rows=await Promise.race([lstReq('/rest/v1/events?select=id,owner_email,owner,caption,url,created&order=created.desc&limit=30'),new Promise((_,r)=>setTimeout(()=>r(0),2500))]);
+  try{const rows=await Promise.race([lstReq('/rest/v1/events?select=id,owner_email,owner,caption,url,created&order=created.desc&limit=30'),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
     evRemoteC={t:Date.now(),rows:(Array.isArray(rows)?rows:[]).filter(r=>r&&typeof r.url==='string'&&/^https:\/\/[^\s"'<>]+$/.test(r.url))}}catch(e){evRemoteC={t:Date.now()-45000,rows:evRemoteC.rows}}
   return evRemoteC.rows;
 }
@@ -1804,9 +1804,13 @@ function lstOut(){try{const a=JSON.parse(localStorage.getItem(LST_OUT));return A
 function lstSetOut(a){try{localStorage.setItem(LST_OUT,JSON.stringify(a))}catch(e){}}
 function lstQueue(id,op,quiet){const a=lstOut().filter(x=>x.id!==id);a.push({id:id,op:op});lstSetOut(a);if(!quiet)lstSync()}
 async function lstReq(path,opt){
-  opt=opt||{};const h=Object.assign({apikey:RX_KEY,Authorization:'Bearer '+await authBearer()},opt.headers||{});let body=opt.body;
+  opt=opt||{};let bt;try{bt=await authBearer()}catch(e){bt=RX_KEY}
+  const h=Object.assign({apikey:RX_KEY,Authorization:'Bearer '+bt},opt.headers||{});let body=opt.body;
   if(body!==undefined&&!opt.raw){h['Content-Type']='application/json';body=JSON.stringify(body)}
-  const r=await fetch(LST_BASE+path,{method:opt.method||'GET',headers:h,body:body}),t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+  let r=await fetch(LST_BASE+path,{method:opt.method||'GET',headers:h,body:body});
+  /* APK/webview: kapag expired o sira ang token ng login, subukan ulit gamit ang anon key para sa pagbasa */
+  if(r.status===401&&bt!==RX_KEY&&(opt.method||'GET')==='GET'){h.Authorization='Bearer '+RX_KEY;r=await fetch(LST_BASE+path,{method:'GET',headers:h})}
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
   if(!r.ok)throw new Error(r.status===401||r.status===403?'forbidden':((d&&(d.message||d.error))||('HTTP '+r.status)));
   return d;
 }
