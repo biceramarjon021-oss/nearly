@@ -1602,10 +1602,11 @@ function rvDelete(id){
   p.reviews=rvList(p).filter(x=>x.email!==me);rvDel(id);save();showDetail(id);toast('Your review was deleted.');
 }
 /* ===== Reviews -> Supabase (table "reviews"): hindi na mawawala kapag nag-clear cache ===== */
-async function rvPush(p,r){
-  if(!session||!navigator.onLine)return;
-  try{await lstReq('/rest/v1/reviews?on_conflict=listing_id,user_email',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{listing_id:p.id,user_email:r.email,by_name:r.by,stars:r.stars,body:r.text||'',ts:r.ts}})}
-  catch(e){toast('Review not saved online: '+String((e&&e.message)||e).slice(0,80))}
+async function rvPush(p,r,quiet){
+  if(!session){if(!quiet)toast('Review not saved online: hindi naka-login');return}
+  if(!navigator.onLine){if(!quiet)toast('Review not saved online: walang internet');return}
+  try{await lstReq('/rest/v1/reviews?on_conflict=listing_id,user_email',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{listing_id:p.id,user_email:r.email,by_name:r.by,stars:r.stars,body:r.text||'',ts:r.ts}});if(!quiet)toast('Review saved online ✓')}
+  catch(e){toast('Review not saved online: '+String((e&&(e.detail||e.message))||e).slice(0,140))}
 }
 async function rvDel(pid){
   const me=myEmail();if(!session||!me||!navigator.onLine)return;
@@ -1622,7 +1623,7 @@ async function rvPull(){
     db.products.forEach(p=>{
       const srv=(by[p.id]||[]).slice();
       /* review na nasa phone lang pero wala pa sa server: ipadala */
-      if(session&&me){const lm=rvList(p).find(x=>x.email===me);if(lm&&!srv.some(x=>x.email===me)){srv.push(lm);rvPush(p,lm)}}
+      if(session&&me){const lm=rvList(p).find(x=>x.email===me);if(lm&&!srv.some(x=>x.email===me)){srv.push(lm);rvPush(p,lm,true)}}
       if(sg(rvList(p))!==sg(srv)){p.reviews=srv;ch=1}
     });
     if(ch)save();
