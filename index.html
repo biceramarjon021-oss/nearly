@@ -1594,12 +1594,39 @@ function rvSubmit(id){
   const by=((userProfile&&userProfile.ownerName)||'').trim();
   if(!by){closeModal('detailModal');toast('Enter your Name in Profile first to leave a review.');return openProfile()}
   p.reviews=rvList(p).filter(x=>x.email!==me);
-  p.reviews.push({id:'r'+Date.now(),email:me,by:by,stars:rvStars,text:text,ts:Date.now()});
+  const rv={id:'r'+Date.now(),email:me,by:by,stars:rvStars,text:text,ts:Date.now()};p.reviews.push(rv);rvPush(p,rv);
   save();showDetail(id);toast('Thanks for your review!');
 }
 function rvDelete(id){
   const p=db.products.find(x=>x.id===id);if(!p)return;const me=myEmail();
-  p.reviews=rvList(p).filter(x=>x.email!==me);save();showDetail(id);toast('Your review was deleted.');
+  p.reviews=rvList(p).filter(x=>x.email!==me);rvDel(id);save();showDetail(id);toast('Your review was deleted.');
+}
+/* ===== Reviews -> Supabase (table "reviews"): hindi na mawawala kapag nag-clear cache ===== */
+async function rvPush(p,r){
+  if(!session||!navigator.onLine)return;
+  try{await lstReq('/rest/v1/reviews?on_conflict=listing_id,user_email',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{listing_id:p.id,user_email:r.email,by_name:r.by,stars:r.stars,body:r.text||'',ts:r.ts}})}
+  catch(e){toast('Review not saved online: '+String((e&&e.message)||e).slice(0,80))}
+}
+async function rvDel(pid){
+  const me=myEmail();if(!session||!me||!navigator.onLine)return;
+  try{await lstReq('/rest/v1/reviews?listing_id=eq.'+encodeURIComponent(pid)+'&user_email=eq.'+encodeURIComponent(me),{method:'DELETE',headers:{Prefer:'return=minimal'}})}catch(e){}
+}
+let rvPulling=false;
+async function rvPull(){
+  if(rvPulling||!navigator.onLine)return;rvPulling=true;
+  try{
+    const rows=await lstReq('/rest/v1/reviews?select=listing_id,user_email,by_name,stars,body,ts&order=ts.desc&limit=2000');
+    if(!Array.isArray(rows))return;
+    const by={};rows.forEach(r=>{(by[r.listing_id]=by[r.listing_id]||[]).push({id:'r'+r.ts,email:r.user_email,by:r.by_name||'User',stars:Math.min(5,Math.max(1,Number(r.stars)||1)),text:String(r.body||'').slice(0,300),ts:Number(r.ts)||0})});
+    const me=myEmail(),sg=l=>JSON.stringify(l.map(x=>[x.email,x.stars,x.text,x.ts]));let ch=0;
+    db.products.forEach(p=>{
+      const srv=(by[p.id]||[]).slice();
+      /* review na nasa phone lang pero wala pa sa server: ipadala */
+      if(session&&me){const lm=rvList(p).find(x=>x.email===me);if(lm&&!srv.some(x=>x.email===me)){srv.push(lm);rvPush(p,lm)}}
+      if(sg(rvList(p))!==sg(srv)){p.reviews=srv;ch=1}
+    });
+    if(ch)save();
+  }catch(e){}finally{rvPulling=false}
 }
 function showDetail(id){
   const p=db.products.find(x=>x.id===id);if(!p)return;selectedProduct=p;const t=tcfg(p);
@@ -1887,7 +1914,7 @@ async function lstPull(){
     const oldP=new Map(db.products.map(p=>[p.id,p]));remote.forEach(x=>{const o=oldP.get(x.id);if(o&&Array.isArray(o.reviews)&&o.reviews.length)x.reviews=o.reviews});
     db.products=[...keepLocal,...remote,...seeds];
     if(lstSig()!==before)save();
-    lstSync();
+    lstSync();rvPull();
   }catch(e){}finally{lstPulling=false}
 }
 setTimeout(lstPull,800);setTimeout(profHydrate,1500);
