@@ -1296,19 +1296,18 @@ function evCm(k){const c=evCmS[k];if(Array.isArray(c))return c;const a=evRead('n
 function evLikeSave(){try{localStorage.setItem('nearly_ev_likes',JSON.stringify(evLikes))}catch(x){}}
 async function evSocialLoad(d){
   const k=d._it.k,id=evSid(k);if(!id)return;
-  try{
-    const me=session?encodeURIComponent(myEmail()):'';
-    const [st,cm,mine]=await Promise.all([
-      lstReq('/rest/v1/event_stats?event_id=eq.'+id+'&select=likes,shares'),
-      lstReq('/rest/v1/event_comments?event_id=eq.'+id+'&select=user_name,body,created&order=created.asc&limit=200'),
-      me?lstReq('/rest/v1/event_likes?event_id=eq.'+id+'&user_email=eq.'+me+'&select=event_id'):Promise.resolve([])
-    ]);
-    const r=Array.isArray(st)&&st[0]?st[0]:{};
-    evStats[id]={l:Number(r.likes)||0,s:Number(r.shares)||0};
-    evCmS[k]=(Array.isArray(cm)?cm:[]).map(c=>({n:c.user_name||'User',t:c.body||'',ts:c.created}));
-    if(session){evLikes[k]=Array.isArray(mine)&&mine.length>0;evLikeSave()}
-    if(d.isConnected)evDetailUpd(d);
-  }catch(e){}
+  const me=session?encodeURIComponent(myEmail()):'';
+  const [st,cm,mine]=await Promise.allSettled([
+    lstReq('/rest/v1/event_stats?event_id=eq.'+encodeURIComponent(id)+'&select=likes,shares'),
+    lstReq('/rest/v1/event_comments?event_id=eq.'+encodeURIComponent(id)+'&select=user_name,body,created&order=created.asc&limit=200'),
+    me?lstReq('/rest/v1/event_likes?event_id=eq.'+encodeURIComponent(id)+'&user_email=eq.'+me+'&select=event_id'):Promise.resolve([])
+  ]);
+  const bad=[st,cm,mine].find(x=>x.status==='rejected');
+  if(bad)toast('Social data error: '+String((bad.reason&&bad.reason.message)||bad.reason).slice(0,90));
+  if(st.status==='fulfilled'){const r=Array.isArray(st.value)&&st.value[0]?st.value[0]:{};evStats[id]={l:Number(r.likes)||0,s:Number(r.shares)||0}}
+  if(cm.status==='fulfilled')evCmS[k]=(Array.isArray(cm.value)?cm.value:[]).map(c=>({n:c.user_name||'User',t:c.body||'',ts:c.created}));
+  if(session&&mine.status==='fulfilled'){evLikes[k]=Array.isArray(mine.value)&&mine.value.length>0;evLikeSave()}
+  if(d.isConnected)evDetailUpd(d);
 }
 function evLikeSet(k,on){
   const id=evSid(k);evLikes[k]=on;evLikeSave();if(!id)return;
@@ -1316,7 +1315,7 @@ function evLikeSet(k,on){
   const e=encodeURIComponent(myEmail());
   (on?lstReq('/rest/v1/event_likes',{method:'POST',headers:{Prefer:'return=minimal,resolution=ignore-duplicates'},body:{event_id:id,user_email:myEmail()}})
      :lstReq('/rest/v1/event_likes?event_id=eq.'+id+'&user_email=eq.'+e,{method:'DELETE'})
-  ).catch(()=>{evLikes[k]=!on;evLikeSave();st.l=Math.max(0,st.l+(on?-1:1));toast('Could not save your like');const d=document.querySelector('.cdt');if(d&&d._it&&d._it.k===k)evDetailUpd(d)});
+  ).catch(er=>{evLikes[k]=!on;evLikeSave();st.l=Math.max(0,st.l+(on?-1:1));toast('Could not save like: '+String(er&&er.message||er).slice(0,80));const d=document.querySelector('.cdt');if(d&&d._it&&d._it.k===k)evDetailUpd(d)});
 }
 function evCol(s){let h=0;for(const c of String(s||'u'))h=(h*31+c.charCodeAt(0))>>>0;return 'hsl('+(h%360)+',55%,45%)'}
 function evAv(name,c){return '<span class="cg-av'+(c?' '+c:'')+'" style="background:'+evCol(name)+'">'+esc(String(name||'U').trim().charAt(0).toUpperCase()||'U')+'</span>'}
@@ -1365,7 +1364,7 @@ function evSend(d){
   if(id){
     evCmS[k]=evCm(k).slice();evCmS[k].push(c);
     lstReq('/rest/v1/event_comments',{method:'POST',headers:{Prefer:'return=minimal'},body:{event_id:id,user_email:myEmail(),user_name:me,body:c.t}})
-      .catch(()=>{evCmS[k]=evCmS[k].filter(x=>x!==c);toast('Could not send your comment');if(d.isConnected)evDetailUpd(d)});
+      .catch(er=>{evCmS[k]=evCmS[k].filter(x=>x!==c);toast('Could not send comment: '+String(er&&er.message||er).slice(0,80));if(d.isConnected)evDetailUpd(d)});
   }else evWrite('nearly_ev_cm',m=>{(m[k]=Array.isArray(m[k])?m[k]:[]).push(c)});
   i.value='';evDetailUpd(d);
 }
