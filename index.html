@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#F2F2F7">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007AFF'/%3E%3Ccircle cx='16' cy='16' r='3.4' fill='%23fff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M21.14 9.87A8 8 0 0 1 21.14 22.13M10.86 22.13A8 8 0 0 1 10.86 9.87'/%3E%3Cpath opacity='.55' d='M24.36 6.04A13 13 0 0 1 24.36 25.96M7.64 25.96A13 13 0 0 1 7.64 6.04'/%3E%3C/g%3E%3C/svg%3E">
 <title>Nearly</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,7 +212,7 @@ button:disabled{opacity: .38;cursor: not-allowed}
 .call-btn span{overflow: hidden;text-overflow: ellipsis}
 .seller-link{color: var(--primary);font-weight: 500;text-decoration: none;cursor: pointer}
 .shop-sheet{padding: 0;height: 96%;max-height: 96%;background: var(--bg)}
-.shop-top{background: linear-gradient(165deg, var(--primary), #B71C1C);color: #fff;padding: 12px 16px 24px}
+.shop-top{background: var(--primary);color: #fff;padding: 12px 16px 24px}
 .shop-bar{display: flex;align-items: center;gap: 8px}
 .shop-bar button.shop-back{width: 40px;height: 40px;flex: none;display: grid;place-items: center;border: 0;background: transparent;color: #fff;border-radius: 50%;cursor: pointer}
 .shop-search{flex: 1;min-width: 0;display: flex;align-items: center;gap: 8px;height: 40px;padding: 0 12px;border-radius: var(--radius);background: rgba(255,255,255,.22);color: #fff}
@@ -433,20 +432,20 @@ label{display: block;margin-bottom: 4px;font-size: 12px;font-weight: 500;line-he
 .on-login .nav.bottom-nav{display:none}
 .on-login .login{bottom:0;padding-bottom:var(--sab)}
 /* ---------- splash / presentation animation ---------- */
-.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#0A84FF 0%,#007AFF 45%,#B71C1C 100%);color:#fff;overflow:hidden;transition:opacity .55s ease,transform .55s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--surface);color:var(--ink);overflow:hidden;transition:opacity .55s ease,transform .55s cubic-bezier(.4,0,.2,1);cursor:pointer}
 .splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
 .sp-in{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;padding:0 24px}
 .sp-logo{position:relative;width:132px;height:132px;display:grid;place-items:center}
 .sp-logo svg{width:100%;height:100%;overflow:visible}
-.sp-logo .d{fill:#fff;transform-origin:16px 16px}
-.sp-logo .a,.sp-logo .b{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.sp-logo .d{fill:var(--primary);transform-origin:16px 16px}
+.sp-logo .a,.sp-logo .b{fill:none;stroke:var(--primary);stroke-width:2.4;stroke-linecap:round}
 .sp-logo .b{opacity:.55}
-.sp-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);opacity:0}
-.sp-word{font-size:44px;line-height:1;letter-spacing:-.02em;font-weight:700}
+.sp-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(var(--primary-rgb),.35);opacity:0}
+.sp-word{color:var(--primary);font-size:44px;line-height:1;letter-spacing:-.02em;font-weight:700}
 .sp-word i{font-style:normal;font-weight:300;opacity:.92}
-.sp-tag{font-size:15px;letter-spacing:.04em;opacity:.85}
-.sp-bar{width:120px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
-.sp-bar::after{content:"";display:block;height:100%;width:100%;background:#fff;transform:translateX(-100%)}
+.sp-tag{color:var(--ink2);font-size:15px;letter-spacing:.04em;opacity:.85}
+.sp-bar{width:120px;height:3px;border-radius:999px;background:var(--divider);overflow:hidden}
+.sp-bar::after{content:"";display:block;height:100%;width:100%;background:var(--primary);transform:translateX(-100%)}
 @media (prefers-reduced-motion:no-preference){
   .sp-logo .d{transform:scale(0);animation:spDot .7s cubic-bezier(.2,1.4,.4,1) .15s forwards}
   .sp-logo .a,.sp-logo .b{stroke-dasharray:1;stroke-dashoffset:1;animation:spDraw .8s cubic-bezier(.3,.7,.2,1) forwards}
@@ -601,7 +600,7 @@ label{display: block;margin-bottom: 4px;font-size: 12px;font-weight: 500;line-he
 .cdt-acts button{border:0;background:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 7px;cursor:pointer;font-size:12px}
 .cdt-acts svg,.cdt-b svg{width:26px;height:26px}
 .cdt-acts button.on{color:#007AFF}.cdt-acts button.on svg{fill:currentColor}
-.evi-in{background:linear-gradient(160deg,#007AFF 0%,#B71C1C 55%,#10131A 100%)}
+.evi-in{background:#000}
 .evi .evi-ic{color:#fff;opacity:.3}
 .evf-x{position:absolute;left:12px;top:calc(8px + env(safe-area-inset-top,0px));pointer-events:auto;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer}
 .evf-add{position:absolute;right:12px;top:calc(8px + env(safe-area-inset-top,0px));pointer-events:auto;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -628,7 +627,7 @@ label{display: block;margin-bottom: 4px;font-size: 12px;font-weight: 500;line-he
 
 /* Input boxes: malaki, rounded, malambot ang kulay; chat = box na may bilog na send button sa loob */
 :root{--box:#F3F4F6;--box-line:rgba(0,0,0,.08)}
-:root[data-theme="dark"]{--box:#1E1E1E;--box-line:rgba(255,255,255,.1)}
+:root[data-theme="dark"]{--box:var(--surface);--box-line:rgba(255,255,255,.1)}
 .field input,.field textarea,.field select,.searchbar input{background:var(--box);border:1px solid var(--box-line);border-radius:20px;padding-left:18px;padding-right:18px}
 .field textarea{border-radius:22px;padding-top:16px;padding-bottom:16px;min-height:104px;resize:none}
 .searchbar input{height:56px;border-radius:28px;padding-left:48px}
@@ -692,167 +691,13 @@ label{display: block;margin-bottom: 4px;font-size: 12px;font-weight: 500;line-he
 #marketTypes .tbadge .t{fill:currentColor;fill-opacity:.22}
 #marketTypes .ttab.active .tbadge{background:#fff;color:var(--primary)}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap">
-<style>
-/* ===== Luxury White: ivory, itim na tinta, ginto ===== */
-:root:root{--primary:#8C6D2F;--primary-rgb:140,109,47;--on-primary:#FFFFFF;--bg:#FBFAF7;--surface:#FFFFFF;--divider:#ECE6DA;--ink:#1C1A17;--ink2:#6F685D;--box:#FFFFFF;--box-line:#E6DDCB;--hdr-bg:#FBFAF7;--lux-serif:'Cormorant Garamond','Noto Serif',Georgia,serif;--lux-gold:linear-gradient(135deg,#9A7B38,#7A5C22)}
-:root:root[data-theme="dark"]{--primary:#D4B472;--primary-rgb:212,180,114;--on-primary:#17130A;--bg:#0C0B09;--surface:#151310;--divider:#2E2920;--ink:#F3EEE3;--ink2:#ABA292;--box:#151310;--box-line:#37301F;--hdr-bg:#0C0B09;--lux-gold:linear-gradient(135deg,#E3C888,#B8955A)}
-body{background:var(--bg)}
-header.hdr .theme-btn,header.hdr .avatar{background:var(--surface)!important;color:var(--primary)!important;border:1px solid var(--box-line);font-family:var(--lux-serif)}
-.searchbar input{box-shadow:0 6px 20px rgba(60,45,15,.06)}
-#marketTypes .ttab{background:var(--surface);border:1px solid var(--divider);border-radius:14px;box-shadow:0 6px 18px rgba(60,45,15,.05);color:var(--ink2);letter-spacing:.06em}
-#marketTypes .tbadge{border-radius:50%;background:transparent;border:1px solid rgba(var(--primary-rgb),.4)}
-#marketTypes .tbadge .ic{stroke-width:1.3;width:24px;height:24px}
-#marketTypes .tbadge .t{fill-opacity:.1}
-#marketTypes .ttab.active{background:var(--surface);border-color:var(--primary);color:var(--primary);box-shadow:0 8px 22px rgba(var(--primary-rgb),.18)}
-#marketTypes .ttab.active .tbadge{background:var(--lux-gold);border-color:transparent;color:var(--on-primary)}
-.fchip{background:var(--surface);border-color:var(--divider);letter-spacing:.04em}
-.fchip.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.rbar h2{font-family:var(--lux-serif);font-weight:600;font-size:24px;letter-spacing:.08em;color:var(--ink)}
-.card{border:1px solid var(--divider);box-shadow:0 10px 28px rgba(60,45,15,.07);border-radius:14px}
-.card .media{border-radius:13px 13px 0 0}
-.card .media:not(:has(img)){background:linear-gradient(145deg,rgba(var(--primary-rgb),.13),rgba(var(--primary-rgb),.03))}
-.card .media:not(:has(img)) .ic{color:var(--primary);stroke-width:1}
-.card h3{font-family:var(--lux-serif);font-weight:600;font-size:19px}
-.card .price b{font-family:var(--lux-serif);font-size:22px;font-variant-numeric:lining-nums}
-.sheet-head h2{font-family:var(--lux-serif);font-weight:600;font-size:24px}
-.btn.primary{background:var(--lux-gold);color:var(--on-primary);letter-spacing:.05em}
-.nav.bottom-nav{background:var(--surface);border-top:1px solid var(--divider);box-shadow:0 -6px 20px rgba(60,45,15,.05)}
-</style>
-<style>
-/* ===== Luxury White loading screen ===== */
-.splash{background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,#FBFAF7 48%,#F0E9DA 100%);color:#1C1A17}
-.splash::before{content:"";position:absolute;inset:14px;border:1px solid rgba(154,123,56,.35);border-radius:22px;pointer-events:none}
-.sp-logo .d{fill:#9A7B38}
-.sp-logo .a,.sp-logo .b{stroke:#9A7B38;stroke-width:1.7}
-.sp-logo .b{stroke:#C2A25C;opacity:.7}
-.sp-ring{border:1px solid rgba(154,123,56,.6)}
-.sp-word{font-family:var(--lux-serif);font-size:52px;line-height:1.25;padding-bottom:4px;font-weight:600;letter-spacing:.04em;background:linear-gradient(100deg,#7A5C22 20%,#9A7B38 40%,#E6CF93 50%,#9A7B38 60%,#7A5C22 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.sp-word i{font-weight:500;opacity:1}
-.sp-tag{color:#6F685D;opacity:1;letter-spacing:.08em;font-size:14px}
-.sp-bar{height:2px;width:140px;background:rgba(154,123,56,.18)}
-.sp-bar::after{background:linear-gradient(90deg,#7A5C22,#D4B472)}
-:root[data-theme="dark"] .splash{background:radial-gradient(circle at 50% 42%,#1F1B13 0%,#0C0B09 70%);color:#F3EEE3}
-:root[data-theme="dark"] .sp-word{background-image:linear-gradient(100deg,#B8955A 20%,#D4B472 40%,#FFF1C9 50%,#D4B472 60%,#B8955A 80%)}
-:root[data-theme="dark"] .sp-tag{color:#ABA292}
-:root[data-theme="dark"] :is(.sp-logo .a,.sp-logo .b){stroke:#D4B472}
-:root[data-theme="dark"] .sp-logo .d{fill:#D4B472}
-@media (prefers-reduced-motion:no-preference){
-  .sp-word{animation:spUp .7s cubic-bezier(.2,.8,.2,1) 1s forwards,spShine 2.8s ease-in-out 1.7s infinite}
-  @keyframes spShine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
-}
-</style>
-<style>
-/* ===== Luxury White B: boutique editorial (puro puti, itim, champagne) ===== */
-:root:root{--primary:#111111;--primary-rgb:17,17,17;--on-primary:#FFFFFF;--bg:#FFFFFF;--surface:#FFFFFF;--divider:#EBE8E2;--ink:#111111;--ink2:#77736B;--box:#FFFFFF;--box-line:#DDD8CE;--hdr-bg:#FFFFFF;--champ:#B9A27A;--lux-gold:linear-gradient(#111,#111)}
-:root:root[data-theme="dark"]{--primary:#F5F2EC;--primary-rgb:245,242,236;--on-primary:#0B0B0B;--bg:#0B0B0B;--surface:#0B0B0B;--divider:#262522;--ink:#F5F2EC;--ink2:#A19D94;--box:#0B0B0B;--box-line:#34322D;--hdr-bg:#0B0B0B;--lux-gold:linear-gradient(#F5F2EC,#F5F2EC)}
-header.hdr .searchbar input{border-width:0 0 1px;border-radius:0;box-shadow:none;background:transparent}
-header.hdr .theme-btn,header.hdr .avatar{border:0;background:transparent!important;color:var(--ink)!important}
-header.hdr .avatar{border:1px solid var(--champ);font-size:17px}
-#marketTypes{gap:2px;border-bottom:1px solid var(--divider);padding-bottom:0}
-#marketTypes .ttab,#marketTypes .ttab.active{min-width:78px;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;background:transparent;text-transform:uppercase;font-size:10px;letter-spacing:.14em;padding:6px 6px 12px}
-#marketTypes .ttab.active{border-bottom-color:var(--champ);color:var(--ink)}
-#marketTypes .tbadge,#marketTypes .ttab.active .tbadge{background:transparent;border:0;color:var(--ink);height:32px}
-#marketTypes .ttab.active .tbadge{color:var(--champ)}
-#marketTypes .tbadge .ic{width:28px;height:28px;stroke-width:1}
-#marketTypes .tbadge .t{fill:none}
-.fchip,.fchip.active{border-radius:0;text-transform:uppercase;font-size:11px;letter-spacing:.14em}
-.rbar{flex-wrap:wrap}
-.rbar h2{font-weight:500;font-size:26px;letter-spacing:.16em;font-size:22px}
-.rbar h2::after{content:"";display:block;width:36px;height:1px;margin-top:6px;background:var(--champ)}
-.rbar select{border-radius:0}
-.card,.card .media{border-radius:0}
-.card{border:0;box-shadow:none;background:transparent}
-#products .mcol .card .media{aspect-ratio:3/4}
-.card .media:not(:has(img)){background:#F6F4EF}
-:root[data-theme="dark"] .card .media:not(:has(img)){background:#171614}
-.card .media:not(:has(img)) .ic{color:var(--champ)}
-.card h3{font-weight:500;padding-left:2px}
-.card .meta{padding-left:2px;text-transform:uppercase;font-size:10px;letter-spacing:.12em}
-.card .price{padding-left:2px}
-.card .price b{font-weight:500}
-.btn,.btn.primary{border-radius:0;text-transform:uppercase;letter-spacing:.14em}
-.nav.bottom-nav{box-shadow:none}
-.nav.bottom-nav .nav-label{text-transform:uppercase;font-size:9px;letter-spacing:.14em}
-.nav.bottom-nav button.on{color:var(--ink)}
-.nav.bottom-nav button.on .ic{color:var(--champ)}
-/* loading screen */
-.splash,:root[data-theme="dark"] .splash{background:var(--bg);color:var(--ink)}
-.splash::before{inset:16px;border-radius:0;border-color:#B9A27A;box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px rgba(185,162,122,.4)}
-.sp-ring{display:none}
-.sp-logo{width:96px;height:96px}
-.sp-logo .a,.sp-logo .b,:root[data-theme="dark"] :is(.sp-logo .a,.sp-logo .b){stroke:var(--ink);stroke-width:.9}
-.sp-logo .b{stroke:#B9A27A;opacity:1}
-.sp-logo .d,:root[data-theme="dark"] .sp-logo .d{fill:#B9A27A}
-.sp-word,:root[data-theme="dark"] .sp-word{background:none;color:var(--ink);font-size:36px;font-weight:500;text-transform:uppercase;letter-spacing:.36em;padding-left:.36em}
-.sp-word i{font-weight:500}
-.sp-tag{text-transform:uppercase;font-size:10px;letter-spacing:.14em;max-width:340px;line-height:1.9}
-.sp-bar{width:60px;height:1px}
-.sp-bar::after{background:#B9A27A}
-@media (prefers-reduced-motion:no-preference){
-  .sp-word{animation:spTrack 1.4s cubic-bezier(.2,.8,.2,1) 1s forwards}
-  @keyframes spTrack{from{opacity:0;letter-spacing:.7em}to{opacity:1;transform:none;letter-spacing:.36em}}
-}
-</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
-<style>
-/* ===== Malinis na puti + bilugang sans na sulat (icons at layout: hindi ginalaw) ===== */
-:root:root{--font:'Figtree',-apple-system,'Segoe UI',Roboto,sans-serif;--font-display:var(--font);--lux-serif:var(--font);--ink:#222222;--ink2:#6A6A6A;--primary:#222222;--primary-rgb:34,34,34;--bg:#FFFFFF;--surface:#FFFFFF;--hdr-bg:#FFFFFF;--divider:#EBEBEB;--box-line:#E4E4E4}
-:root:root[data-theme="dark"]{--ink:#F2F2F2;--ink2:#A8A8A8;--primary:#F2F2F2;--primary-rgb:242,242,242;--bg:#0E0E0E;--surface:#0E0E0E;--hdr-bg:#0E0E0E;--divider:#272727;--box-line:#333333}
-body,button,input,select,textarea,.splash{font-family:var(--font)}
-header.hdr{background:linear-gradient(#F2F2F2,#FFFFFF)!important}
-header.hdr .searchbar input{border:1px solid var(--box-line);border-radius:28px;height:52px;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.1);font-weight:500}
-:root[data-theme="dark"] header.hdr{background:var(--bg)!important}
-:root[data-theme="dark"] header.hdr .searchbar input{background:#1C1C1C;box-shadow:none}
-#marketTypes .ttab,#marketTypes .ttab.active,.fchip,.fchip.active,.card .meta,.nav.bottom-nav .nav-label,.btn,.btn.primary{text-transform:none;letter-spacing:0}
-#marketTypes .ttab,#marketTypes .ttab.active{font-size:13px;font-weight:500}
-#marketTypes .ttab.active{font-weight:600}
-.fchip,.fchip.active{font-size:14px;font-weight:500;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
-.fchip.active{font-weight:600}
-.rbar h2{text-transform:none;letter-spacing:-.01em;font-size:22px;font-weight:600}
-#catalogTitle{text-transform:lowercase}
-#catalogTitle::first-letter{text-transform:uppercase}
-.rbar h2::after{display:none}
-.rbar select{border-radius:20px}
-.card .media{border-radius:20px}
-#products .card .media:not(:has(img)){background:#F5F5F5}
-:root[data-theme="dark"] #products .card .media:not(:has(img)){background:#1A1A1A}
-.card h3{font-weight:600;font-size:15px}
-.card .meta{font-size:13px}
-.card .price b{font-size:15px;font-weight:600}
-.card .price{font-size:13px}
-.sheet-head h2{font-weight:600;font-size:22px}
-.btn,.btn.primary{border-radius:12px;font-weight:600}
-.nav.bottom-nav .nav-label{font-size:11px;font-weight:500}
-header.hdr .avatar{font-weight:600}
-.splash .sp-word{text-transform:none;font-family:var(--font);font-weight:700;letter-spacing:-.02em;padding-left:0;font-size:44px}
-.splash .sp-word i{font-weight:400}
-.splash .sp-tag{text-transform:none;letter-spacing:0;font-size:15px}
-@media (prefers-reduced-motion:no-preference){.splash .sp-word{animation:spUp .7s cubic-bezier(.2,.8,.2,1) 1s forwards}}
-</style>
-<style>
-/* Puti lahat ng linya (light mode); anino ang naghihiwalay sa mga kontrol */
-:root:root:not([data-theme="dark"]){--divider:#FFFFFF;--box-line:#FFFFFF}
-:root:not([data-theme="dark"]) :is(#marketTypes,.card,.card *,.rbar select,.fchip,.searchbar input,.field input,.field select,.field textarea,.list-row,.nav.bottom-nav,.sheet-head){border-top-color:#fff!important;border-left-color:#fff!important;border-right-color:#fff!important}
-:root:not([data-theme="dark"]) :is(.card,.card *,.rbar select,.fchip,.searchbar input,.field input,.field select,.field textarea,.list-row,.nav.bottom-nav,.sheet-head,#marketTypes){border-bottom-color:#fff!important}
-:root:not([data-theme="dark"]) :is(.rbar select,.field input,.field select,.field textarea,.list-row){box-shadow:0 2px 10px rgba(0,0,0,.09)}
-:root:not([data-theme="dark"]) .nav.bottom-nav{box-shadow:0 -4px 16px rgba(0,0,0,.06)}
-</style>
-<style>
-:root:root{--primary:#007AFF;--primary-rgb:0,122,255;--on-primary:#FFFFFF;--champ:#007AFF;--lux-gold:linear-gradient(#007AFF,#007AFF)}
-:root:root[data-theme="dark"]{--primary:#0A84FF;--primary-rgb:10,132,255;--champ:#0A84FF;--lux-gold:linear-gradient(#0A84FF,#0A84FF)}
-#marketTypes .ttab.active{color:var(--primary)}
-.fchip.active,.fchip.active:hover{background:var(--primary);border-color:var(--primary)!important;color:#fff}
-.nav.bottom-nav button.on{color:var(--primary)}
-.rbar h2,.card .price b{color:var(--primary)}
-.splash::before{border-color:var(--primary);box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 6px rgba(var(--primary-rgb),.35)}
-.splash .sp-logo :is(.a,.b),:root[data-theme="dark"] .splash .sp-logo :is(.a,.b){stroke:var(--primary)}
-.splash .sp-logo .b{opacity:.55}
-.splash .sp-logo .d,:root[data-theme="dark"] .splash .sp-logo .d{fill:var(--primary)}
-.splash .sp-word,:root[data-theme="dark"] .splash .sp-word{color:var(--primary)}
-.splash .sp-bar{background:rgba(var(--primary-rgb),.18)}
-.splash .sp-bar::after{background:var(--primary)}
-</style>
+
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+
+
 <style>/* Walang frame sa loading screen */
 .splash::before{display:none}/* Search chats: may guhit para makita */
 #chatModal .chat-search{border:1.5px solid #8A8F98!important;border-radius:999px!important}
@@ -861,7 +706,7 @@ header.hdr .avatar{font-weight:600}
 /* Social profile */
 #profileModal .sheet{height:100%;max-height:100%}
 #pfView{text-align:center}
-.sp-cover{position:relative;height:76px;margin:0 -16px;background:linear-gradient(135deg,#007AFF,#B71C1C) center/cover}
+.sp-cover{position:relative;height:76px;margin:0 -16px;background:var(--primary)}
 .sp-cam{position:absolute;right:12px;bottom:8px;width:34px;height:34px;border:2px solid var(--surface);border-radius:50%;background:#3A3D42;color:#fff;display:grid;place-items:center;cursor:pointer}
 .sp-cam .ic{width:20px;height:20px}
 .sp-avwrap{position:relative;width:128px;height:128px;margin:-64px auto 0}
@@ -907,120 +752,28 @@ header.hdr .avatar{font-weight:600}
 .login .note{margin:12px 0 0}
 </style>
 <style>#profileModal .sheet-head{position:static}</style>
-<style>
-/* ===== Card box: Airbnb-style (malaking rounded na larawan, text sa ilalim, walang kahon) ===== */
-.grid{gap:12px}
-.card,.card:hover{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
-#products .mcol .card .media,.card .media{aspect-ratio:1/1!important;border-radius:24px!important;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.card .media img{width:100%;height:100%;object-fit:cover;display:block}
-.card .media:not(:has(img)){background:linear-gradient(145deg,rgba(var(--primary-rgb),.10),rgba(var(--primary-rgb),.03))!important}
-.typetag{left:12px!important;top:12px!important;height:28px!important;padding:0 12px!important;border-radius:999px!important;background:rgba(255,255,255,.96)!important;color:#111!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.card h3{font-family:var(--font)!important;font-weight:600!important;font-size:16px!important;line-height:1.3!important;letter-spacing:0!important;padding:10px 2px 0!important}
-.card .meta{padding:2px 2px 0!important;font-size:14px!important;letter-spacing:0!important;color:var(--ink2)}
-.card .price{padding:2px 2px 8px!important;font-size:14px!important;color:var(--ink2)}
-.card .price b{font-family:var(--font)!important;font-size:15px!important;font-weight:600!important;color:var(--ink)!important;letter-spacing:0}
-.card .seller{margin:0 2px 10px!important;padding-top:0!important;border-top:0!important}
-:root[data-theme="dark"] .typetag{background:rgba(30,30,30,.96)!important;color:#fff!important}
-:root[data-theme="dark"] #products .mcol .card .media,:root[data-theme="dark"] .card .media{box-shadow:0 6px 18px rgba(0,0,0,.5)}
-</style>
-<style>
-/* Makukulay na icons ng category tabs */
-#marketTypes .tbadge,#marketTypes .ttab.active .tbadge{width:50px;height:50px;border-radius:17px;border:0;background:var(--tint);transition:transform .15s,box-shadow .15s}
-#marketTypes .tbadge .ic{width:30px;height:30px;stroke:none}
-#marketTypes .ttab{--tint:rgba(124,92,252,.13)}
-#marketTypes .ttab:nth-child(2){--tint:rgba(34,197,94,.14)}
-#marketTypes .ttab:nth-child(3){--tint:rgba(255,184,32,.18)}
-#marketTypes .ttab:nth-child(4){--tint:rgba(56,189,248,.16)}
-#marketTypes .ttab:nth-child(5){--tint:rgba(244,81,30,.13)}
-#marketTypes .ttab.active .tbadge{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.14)}
-</style>
-<style>
-/* visible card outline (grid lines) */
-.card{border:1px solid var(--divider)!important;border-radius:12px!important;overflow:hidden;background:var(--surface)!important}
-.card .media{border-radius:0!important}
-.card h3,.card .meta,.card .price{padding-left:12px!important;padding-right:12px!important}
-.card .seller{margin:0 12px 10px!important}
-:root[data-theme="dark"] .card{border-color:rgba(255,255,255,.14)!important}
-</style>
+
+
+
 <style>
 .catbox{background:var(--surface,#fff);border:1px solid var(--divider);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:4px 10px;margin:12px 0 0;overflow:hidden}
 .rbar{background:none;border:0;box-shadow:none;padding:0 2px;margin:16px 0 12px;align-items:center}
-:root:root .rbar h2{font-size:17px;line-height:1.3}
-:root:root .rbar small{font-size:11px}
-:root:root .rbar select{height:34px;font-size:13px;max-width:130px}
+:root .rbar h2{font-size:17px;line-height:1.3}
+:root .rbar small{font-size:11px}
+:root .rbar select{height:34px;font-size:13px;max-width:130px}
 .catbox .ttabs{padding-top:12px;padding-bottom:8px}
 .catbox .fchips{padding-top:8px;padding-bottom:8px}
-:root:root .catbox{border-radius:36px;padding:4px 10px}
-:root:root .catbox:has(#marketTypes){background:#007AFF!important;border-color:#007AFF!important;box-shadow:none!important}
-:root:root .catbox.catbox-cats{background:#007AFF!important;border:1px solid #007AFF!important;box-shadow:none!important;border-radius:36px;padding:4px 10px}
-:root:root:root #marketTypes .ttab{color:rgba(255,255,255,.88)!important}
-:root:root:root #marketTypes .ttab.active{color:#fff!important;font-weight:700}
-:root:root:root #marketTypes .ttab,:root:root:root #marketTypes .ttab.active{border-bottom:0!important;box-shadow:none!important}
-:root:root:root #marketTypes{border-bottom:0!important;padding-bottom:0}
-:root:root:root #marketTypes .ttab::after,:root:root:root #marketTypes .ttab.active::after{display:none!important}
-:root:root:root #marketTypes .tbadge,:root:root:root #marketTypes .ttab.active .tbadge{background:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-:root:root:root #marketTypes .ttab.active .tbadge{box-shadow:0 0 0 3px rgba(255,255,255,.45),0 6px 14px rgba(0,0,0,.25)}
-:root:root:root #marketTypes .tbadge .ic [fill]:not([fill="none"]):not([fill="#fff"]){fill:#007AFF!important}
-:root:root:root #marketTypes .tbadge .ic [stroke]{stroke:#007AFF!important}
-:root:root:root #marketTypes .tbadge .ic [fill="#38BDF8"],:root:root:root #marketTypes .tbadge .ic [fill="#0A84FF"]{fill-opacity:.55}
+:root .catbox{border-radius:36px;padding:4px 10px}
+:root #marketTypes{border-bottom:0!important;padding-bottom:0}
 /* Search: walang kulay na palibot, may guhit lang */
-:root:root:root header.hdr .searchbar input#search{border:1.5px solid #8A8F98!important;border-radius:999px!important;box-shadow:none!important}
-:root:root:root header.hdr .searchbar input#search:focus{border-color:#007AFF!important}
-:root:root:root:root .card{border:1.5px solid #8A8F98!important;border-radius:14px!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important}
-:root[data-theme="dark"]:root:root:root .card{border:1.5px solid rgba(255,255,255,.35)!important}
+:root header.hdr .searchbar input#search{border:1.5px solid #8A8F98!important;border-radius:999px!important;box-shadow:none!important}
+:root header.hdr .searchbar input#search:focus{border-color:#007AFF!important}
+:root .card{border:1.5px solid #8A8F98!important;border-radius:14px!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important}
+:root[data-theme="dark"] .card{border:1.5px solid rgba(255,255,255,.35)!important}
 </style>
-<style>
-/* ===== Lahat ng card box = bilog ang gilid; lahat ng button = pill ===== */
-:root:root:root:root:root .card,
-:root:root:root:root:root .card:hover,
-:root:root:root:root:root .adcard,
-:root:root:root:root:root .list-row,
-:root:root:root:root:root .how-card,
-:root:root:root:root:root .sum,
-:root:root:root:root:root .empty,
-:root:root:root:root:root .catbox,
-:root:root:root:root:root .upload-preview,
-:root:root:root:root:root .detail-img{border-radius:24px!important;overflow:hidden}
-:root:root:root:root:root .card .media{border-radius:0!important}
-:root:root:root:root:root .btn,
-:root:root:root:root:root .btn.primary,
-:root:root:root:root:root .btn.sm,
-:root:root:root:root:root .btn.block,
-:root:root:root:root:root .call-btn,
-:root:root:root:root:root .shop-chat,
-:root:root:root:root:root .fchip,
-:root:root:root:root:root .fchip.active,
-:root:root:root:root:root .cdt-f,
-:root:root:root:root:root .adv-cta,
-:root:root:root:root:root .ad-slide u,
-:root:root:root:root:root #marketTypes .ttab,
-:root:root:root:root:root #marketTypes .ttab.active,
-:root:root:root:root:root .rbar select{border-radius:999px!important}
-:root:root:root:root:root .btn::before,
-:root:root:root:root:root .fchip::before,
-:root:root:root:root:root .ttab::before{border-radius:inherit}
-</style>
-<style>
-/* ===== Puro puti (light mode lang): lahat ng background, card, button, nav, sheet ===== */
-:root:root:root:root:root:not([data-theme="dark"]){--bg:#fff;--surface:#fff;--box:#fff;--hdr-bg:#fff;--tonal:#fff;--btn2:#fff;--divider:#E6E6E6;--box-line:#DADADA;--ink:#111;--ink2:#6B6B6B}
-html:not([data-theme="dark"]),:root:not([data-theme="dark"]) body,:root:not([data-theme="dark"]) .sheet,:root:not([data-theme="dark"]) .sheet-bg .sheet,:root:not([data-theme="dark"]) .nav.bottom-nav,:root:not([data-theme="dark"]) .splash,:root:not([data-theme="dark"]) .field input,:root:not([data-theme="dark"]) .field textarea,:root:not([data-theme="dark"]) .field select,:root:not([data-theme="dark"]) .searchbar input,:root:not([data-theme="dark"]) .chat-send,:root:not([data-theme="dark"]) .chat-search input,:root:not([data-theme="dark"]) .cs-pop,:root:not([data-theme="dark"]) .dots-menu,:root:not([data-theme="dark"]) .shop-panel,:root:not([data-theme="dark"]) .evpost-in,:root:not([data-theme="dark"]) .login,:root:not([data-theme="dark"]) .login-card{background-color:#fff!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) header.hdr{background:#fff!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) header.hdr .theme-btn,:root:root:root:root:root:root:not([data-theme="dark"]) header.hdr .avatar{background:#fff!important;color:#111!important;border:1px solid #DADADA}
-:root:root:root:root:root:root:not([data-theme="dark"]) .card,:root:root:root:root:root:root:not([data-theme="dark"]) .card:hover,:root:root:root:root:root:root:not([data-theme="dark"]) .list-row,:root:root:root:root:root:root:not([data-theme="dark"]) .how-card,:root:root:root:root:root:root:not([data-theme="dark"]) .sum,:root:root:root:root:root:root:not([data-theme="dark"]) .empty,:root:root:root:root:root:root:not([data-theme="dark"]) .upload-preview,:root:root:root:root:root:root:not([data-theme="dark"]) .detail-img{background:#fff!important;border:1px solid #E1E1E1!important;box-shadow:0 2px 8px rgba(0,0,0,.05)!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) .card .media:not(:has(img)){background:#fff!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) .catbox,:root:root:root:root:root:root:not([data-theme="dark"]) .catbox.catbox-cats,:root:root:root:root:root:root:not([data-theme="dark"]) .catbox:has(#marketTypes){background:#fff!important;border:1px solid #E1E1E1!important;box-shadow:0 2px 8px rgba(0,0,0,.05)!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) #marketTypes .ttab{color:#6B6B6B!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) #marketTypes .ttab.active{color:#111!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) #marketTypes .tbadge,:root:root:root:root:root:root:not([data-theme="dark"]) #marketTypes .ttab.active .tbadge{background:#fff!important;border:1px solid #E1E1E1!important;box-shadow:none!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) .btn,:root:root:root:root:root:root:not([data-theme="dark"]) .btn.primary,:root:root:root:root:root:root:not([data-theme="dark"]) .call-btn,:root:root:root:root:root:root:not([data-theme="dark"]) .shop-chat,:root:root:root:root:root:root:not([data-theme="dark"]) .fchip,:root:root:root:root:root:root:not([data-theme="dark"]) .fchip.active,:root:root:root:root:root:root:not([data-theme="dark"]) .adv-cta{background:#fff!important;color:#111!important;border:1px solid #CFCFCF!important;box-shadow:none!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) .btn.primary,:root:root:root:root:root:root:not([data-theme="dark"]) .call-btn,:root:root:root:root:root:root:not([data-theme="dark"]) .fchip.active{border:1.5px solid #111!important}
-:root:root:root:root:root:root:not([data-theme="dark"]) .btn:disabled{opacity:.5}
-</style>
-<style>
-/* ===== Splash: Nearly = pula ===== */
-:root:root:root:root:root:root:root .splash .sp-word,:root:root:root:root:root:root:root :root[data-theme="dark"] .splash .sp-word{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#007AFF!important;-webkit-text-fill-color:#007AFF!important}
-:root:root:root:root:root:root:root .splash .sp-word i,:root:root:root:root:root:root:root :root[data-theme="dark"] .splash .sp-word i{color:#007AFF!important;-webkit-text-fill-color:#007AFF!important;opacity:1}
-</style>
+
+
+
 <style>
 /* ===== Airbnb-style cards: bilog na larawan, text sa ilalim, slide pakaliwa/pakanan ===== */
 #products.air-mode{display:block;margin:0}
@@ -1032,53 +785,53 @@ html:not([data-theme="dark"]),:root:not([data-theme="dark"]) body,:root:not([dat
 .air-row{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 10px;scroll-padding-left:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .air-row::-webkit-scrollbar{display:none}
 .air-row>.card{flex:0 0 42%;min-width:0;scroll-snap-align:start}
-:root:root:root:root:root:root:root:root .card,:root:root:root:root:root:root:root:root .card:hover{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
-:root:root:root:root:root:root:root:root .card.adcard{border-radius:24px!important;overflow:hidden!important}
-:root:root:root:root:root:root:root:root .card .media,:root:root:root:root:root:root:root:root #products .card .media,:root:root:root:root:root:root:root:root #products .mcol .card .media{aspect-ratio:1/1!important;border-radius:24px!important;overflow:hidden!important;box-shadow:0 4px 14px rgba(0,0,0,.14)!important}
-:root:root:root:root:root:root:root:root .card .media:not(:has(img)){background:#F2F2F2!important}
-:root:root:root:root:root:root:root:root .card .media img{width:100%;height:100%;object-fit:cover;display:block}
-:root:root:root:root:root:root:root:root .card .typetag{max-width:calc(100% - 60px)}
-:root:root:root:root:root:root:root:root .card h3{font:500 16px/1.25 var(--font)!important;letter-spacing:0!important;padding:10px 2px 0!important;color:#111!important}
-:root:root:root:root:root:root:root:root .card .meta{padding:2px 2px 0!important;font-size:14px!important;text-transform:none!important;letter-spacing:0!important;color:#6B6B6B!important}
-:root:root:root:root:root:root:root:root .card .price{padding:2px 2px 6px!important;font-size:14px!important;color:#6B6B6B!important}
-:root:root:root:root:root:root:root:root .card .price b{font:500 14px var(--font)!important;color:#6B6B6B!important}
-:root:root:root:root:root:root:root:root .card .seller,:root:root:root:root:root:root:root:root .card .rv-card{display:none!important}
+
+
+
+
+:root .card .media img{width:100%;height:100%;object-fit:cover;display:block}
+:root .card .typetag{max-width:calc(100% - 60px)}
+:root .card h3{font:500 16px/1.25 var(--font)!important;letter-spacing:0!important;padding:10px 2px 0!important;color:#111!important}
+:root .card .meta{padding:2px 2px 0!important;font-size:14px!important;text-transform:none!important;letter-spacing:0!important;color:#6B6B6B!important}
+:root .card .price{padding:2px 2px 6px!important;font-size:14px!important;color:#6B6B6B!important}
+:root .card .price b{font:500 14px var(--font)!important;color:#6B6B6B!important}
+:root .card .seller,:root .card .rv-card{display:none!important}
 .air-fav{position:absolute;right:8px;top:8px;z-index:2;width:36px;height:36px;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
-:root:root:root:root:root:root:root:root .air-fav .ic{width:26px;height:26px;fill:rgba(0,0,0,.5)!important;stroke:#fff!important;stroke-width:2!important}
-:root:root:root:root:root:root:root:root .air-fav.on .ic{fill:#007AFF!important}
+:root .air-fav .ic{width:26px;height:26px;fill:rgba(0,0,0,.5)!important;stroke:#fff!important;stroke-width:2!important}
+:root .air-fav.on .ic{fill:#007AFF!important}
 </style>
 <style>
 /* ===== Dark mode: ibinalik; kulay ng Airbnb-style cards sa dark ===== */
-:root[data-theme="dark"] .air-h h2{color:#F5F2EC}
-:root[data-theme="dark"] .air-go{background:#262626;color:#F5F2EC}
-:root:root:root:root:root:root:root:root[data-theme="dark"] .card h3{color:#F5F2EC!important}
-:root:root:root:root:root:root:root:root[data-theme="dark"] .card .meta,:root:root:root:root:root:root:root:root[data-theme="dark"] .card .price,:root:root:root:root:root:root:root:root[data-theme="dark"] .card .price b{color:#A19D94!important}
-:root:root:root:root:root:root:root:root[data-theme="dark"] .card .media:not(:has(img)){background:#1C1C1C!important}
-:root:root:root:root:root:root:root:root[data-theme="dark"] .card .media,:root:root:root:root:root:root:root:root[data-theme="dark"] #products .card .media,:root:root:root:root:root:root:root:root[data-theme="dark"] #products .mcol .card .media{box-shadow:0 4px 14px rgba(0,0,0,.5)!important}
+:root[data-theme="dark"] .air-h h2{color:var(--ink)}
+:root[data-theme="dark"] .air-go{background:var(--fill);color:var(--ink)}
+:root[data-theme="dark"] .card h3{color:var(--ink)!important}
+:root[data-theme="dark"] .card .meta,:root[data-theme="dark"] .card .price,:root[data-theme="dark"] .card .price b{color:var(--ink2)!important}
+:root[data-theme="dark"] .card .media:not(:has(img)){background:#1C1C1C!important}
+:root[data-theme="dark"] .card .media,:root[data-theme="dark"] #products .card .media,:root[data-theme="dark"] #products .mcol .card .media{box-shadow:0 4px 14px rgba(0,0,0,.5)!important}
 </style>
 <style>
 /* ===== Mas malaki ang bottom nav ===== */
-:root:root:root:root{--nav-h:64px}
-:root:root:root:root:root:root:root:root:root .nav.bottom-nav button{min-height:64px;gap:3px;padding:6px 4px}
-:root:root:root:root:root:root:root:root:root .nav.bottom-nav button b{width:28px;height:28px;font-size:26px}
-:root:root:root:root:root:root:root:root:root .nav.bottom-nav button b .ic{width:26px;height:26px}
-:root:root:root:root:root:root:root:root:root .nav.bottom-nav .nav-label{font-size:12px;font-weight:500;letter-spacing:0}
-:root:root:root:root:root:root:root:root:root .nav.bottom-nav .nbadge{top:8px;margin-left:10px;min-width:20px;height:20px;border-radius:10px;font:700 12px/20px var(--font)}
+:root{--nav-h:64px}
+:root .nav.bottom-nav button{min-height:64px;gap:3px;padding:6px 4px}
+:root .nav.bottom-nav button b{width:28px;height:28px;font-size:26px}
+:root .nav.bottom-nav button b .ic{width:26px;height:26px}
+:root .nav.bottom-nav .nav-label{font-size:12px;font-weight:500;letter-spacing:0}
+:root .nav.bottom-nav .nbadge{top:8px;margin-left:10px;min-width:20px;height:20px;border-radius:10px;font:700 12px/20px var(--font)}
 </style>
 <style>
 /* ===== Lahat ng button = pula (#007AFF), puting text ===== */
-:root:root:root:root:root:root:root:root:root:root .btn,:root:root:root:root:root:root:root:root:root:root .btn.primary,:root:root:root:root:root:root:root:root:root:root .btn.sm,:root:root:root:root:root:root:root:root:root:root .btn.block,:root:root:root:root:root:root:root:root:root:root .btn.gh,:root:root:root:root:root:root:root:root:root:root .call-btn,:root:root:root:root:root:root:root:root:root:root .shop-chat,:root:root:root:root:root:root:root:root:root:root .fchip.active{background:#007AFF!important;color:#fff!important;border:0!important;box-shadow:0 2px 8px rgba(0,122,255,.32)!important}
-:root:root:root:root:root:root:root:root:root:root .btn:active,:root:root:root:root:root:root:root:root:root:root .call-btn:active,:root:root:root:root:root:root:root:root:root:root .shop-chat:active{background:#C62828!important}
-:root:root:root:root:root:root:root:root:root:root .btn:disabled{opacity:.5}
+:root .btn,:root .btn.primary,:root .btn.sm,:root .btn.block,:root .btn.gh,:root .call-btn,:root .shop-chat,:root .fchip.active{background:#007AFF!important;color:#fff!important;border:0!important;box-shadow:0 2px 8px rgba(0,122,255,.32)!important}
+:root .btn:active,:root .call-btn:active,:root .shop-chat:active{background:#C62828!important}
+:root .btn:disabled{opacity:.5}
 </style>
 <style>
 /* ===== Dark mode: walang pulang kulay ang category boxes ===== */
-:root:root:root:root:root:root:root:root[data-theme="dark"] .catbox,:root:root:root:root:root:root:root:root[data-theme="dark"] .catbox.catbox-cats,:root:root:root:root:root:root:root:root[data-theme="dark"] .catbox:has(#marketTypes){background:#141414!important;border:1px solid #262522!important;box-shadow:none!important}
-:root:root:root:root:root:root:root:root[data-theme="dark"] .fchip:not(.active){background:#1E1E1E!important;border-color:#2E2E2E!important;color:#F5F2EC!important}
+:root[data-theme="dark"] .catbox,:root[data-theme="dark"] .catbox.catbox-cats,:root[data-theme="dark"] .catbox:has(#marketTypes){background:var(--surface)!important;border:1px solid var(--divider)!important;box-shadow:none!important}
+:root[data-theme="dark"] .fchip:not(.active){background:var(--surface)!important;border-color:var(--divider)!important;color:var(--ink)!important}
 </style>
 <style>
 /* Avatar: nagbubukas ng Dashboard */
-:root:root:root:root:root:root:root:root:root:root header.hdr .avatar{cursor:pointer}
+:root header.hdr .avatar{cursor:pointer}
 </style>
 <style>
 /* ===== Dashboard ===== */
@@ -1108,10 +861,10 @@ html:not([data-theme="dark"]),:root:not([data-theme="dark"]) body,:root:not([dat
 </style>
 <style>
 /* ===== Dark mode: itim din ang mga icon tile ng All / Call / For Rent / Rooms ===== */
-:root:root:root:root:root:root:root:root:root[data-theme="dark"] #marketTypes .tbadge{background:#000!important;border:1px solid #2E2E2E!important;box-shadow:none!important}
-:root:root:root:root:root:root:root:root:root[data-theme="dark"] #marketTypes .ttab.active .tbadge{background:#000!important;border:1px solid #2E2E2E!important;box-shadow:0 0 0 2px #7A7A7A!important}
-:root:root:root:root:root:root:root:root:root[data-theme="dark"] #marketTypes .ttab{color:#CFCBC3!important}
-:root:root:root:root:root:root:root:root:root[data-theme="dark"] #marketTypes .ttab.active{color:#fff!important}
+:root[data-theme="dark"] #marketTypes .tbadge{background:#000!important;border:1px solid var(--divider)!important;box-shadow:none!important}
+:root[data-theme="dark"] #marketTypes .ttab.active .tbadge{background:#000!important;border:1px solid var(--divider)!important;box-shadow:0 0 0 2px #7A7A7A!important}
+:root[data-theme="dark"] #marketTypes .ttab{color:var(--ink2)!important}
+:root[data-theme="dark"] #marketTypes .ttab.active{color:#fff!important}
 </style>
 <style>
 /* ===== Dashboard: Google-settings look (grouped rounded rows) ===== */
@@ -1134,7 +887,7 @@ html:not([data-theme="dark"]),:root:not([data-theme="dark"]) body,:root:not([dat
 .gr-in{display:block;width:100%;margin-top:4px;padding:6px 0;border:0;border-bottom:1px solid var(--divider);border-radius:0;background:transparent;font:400 16px var(--font);color:var(--ink2);outline:0}
 .gr-in:focus{border-bottom-color:#007AFF;color:var(--ink)}
 .gr-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-:root[data-theme="dark"] .gr{background:#262626}
+:root[data-theme="dark"] .gr{background:var(--fill)}
 :root[data-theme="dark"] .gr-av,:root[data-theme="dark"] .gr-th{background:#1C1C1C}
 </style>
 <style>
@@ -1162,11 +915,11 @@ html:not([data-theme="dark"]),:root:not([data-theme="dark"]) body,:root:not([dat
 .dstat span{font-size:13px;color:#6B6B6B}
 #dashModal .gs{gap:12px}
 #dashModal .gs>.gr,#dashModal .gs>.gr:first-child,#dashModal .gs>.gr:last-child{background:#fff;border:1px solid #E1E1E1;border-radius:28px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-:root[data-theme="dark"] #dashModal .dtbox,:root[data-theme="dark"] #dashModal .gs>.gr{background:#141414;border-color:#262522;box-shadow:none}
-:root[data-theme="dark"] .dtile{color:#CFCBC3}
-:root[data-theme="dark"] .dtile .tb{background:#000;border-color:#2E2E2E}
-:root[data-theme="dark"] .dstat+.dstat{border-left-color:#262522}
-:root[data-theme="dark"] .dstat span{color:#A19D94}
+:root[data-theme="dark"] #dashModal .dtbox,:root[data-theme="dark"] #dashModal .gs>.gr{background:var(--surface);border-color:var(--divider);box-shadow:none}
+:root[data-theme="dark"] .dtile{color:var(--ink2)}
+:root[data-theme="dark"] .dtile .tb{background:#000;border-color:var(--divider)}
+:root[data-theme="dark"] .dstat+.dstat{border-left-color:var(--divider)}
+:root[data-theme="dark"] .dstat span{color:var(--ink2)}
 </style>
 <style>
 /* ===== Dashboard: card box lang (walang icon tile) ===== */
@@ -1176,7 +929,7 @@ html:not([data-theme="dark"]),:root:not([data-theme="dark"]) body,:root:not([dat
 #dashModal .dc-go{flex:none;font:300 30px/1 var(--font);color:var(--ink2)}
 #dashModal .gr-ic:not(.gr-av):not(.gr-th){display:none}
 #dashModal .gr{gap:14px}
-:root[data-theme="dark"] #dashModal .dcard{background:#141414;border-color:#262522;box-shadow:none}
+:root[data-theme="dark"] #dashModal .dcard{background:var(--surface);border-color:var(--divider);box-shadow:none}
 </style>
 <style>
 /* ===== Wishlist button beside All listings ===== */
@@ -1185,7 +938,7 @@ html:not([data-theme="dark"]),:root:not([data-theme="dark"]) body,:root:not([dat
 .wish-btn .ic{width:22px;height:22px;fill:rgba(0,122,255,.15);stroke:#007AFF;stroke-width:2}
 .wish-btn i{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#007AFF;color:#fff;font:700 11px/18px var(--font);font-style:normal;text-align:center}
 #wishModal .sheet{height:100%;max-height:100%}
-:root[data-theme="dark"] .wish-btn{background:#000;border-color:#2E2E2E}
+:root[data-theme="dark"] .wish-btn{background:#000;border-color:var(--divider)}
 </style>
 <style>
 .rb-l{gap:8px}
@@ -1212,7 +965,7 @@ html:not([data-theme="dark"]),:root:not([data-theme="dark"]) body,:root:not([dat
 /* ===== Bookings at My listings: card box na bilog ang gilid ===== */
 #myContent .list-row{background:#fff!important;border:1px solid #E1E1E1!important;border-radius:28px!important;box-shadow:0 2px 8px rgba(0,0,0,.05)!important;padding:16px 18px!important;margin:0 0 12px!important;overflow:visible!important;align-items:flex-start}
 #myContent .list-row b{overflow-wrap:anywhere}
-:root[data-theme="dark"] #myContent .list-row{background:#141414!important;border-color:#262522!important;box-shadow:none!important}
+:root[data-theme="dark"] #myContent .list-row{background:var(--surface)!important;border-color:var(--divider)!important;box-shadow:none!important}
 </style>
 
 
@@ -1251,30 +1004,30 @@ svg{color:#007AFF!important}
 .cg-pl{border-left-color:#007AFF}
 .cg-mu{border-color:#007AFF}
 /* puso sa listing card */
-:root:root:root:root:root:root:root:root:root:root:root .air-fav .ic{fill:#fff!important;stroke:#007AFF!important}
-:root:root:root:root:root:root:root:root:root:root:root .air-fav.on .ic{fill:#007AFF!important}
+:root .air-fav .ic{fill:#fff!important;stroke:#007AFF!important}
+:root .air-fav.on .ic{fill:#007AFF!important}
 </style>
 <style>
 /* ===== Nearly at All listings = pula ===== */
-:root:root:root:root:root:root:root:root:root:root:root:root .splash .sp-word,:root:root:root:root:root:root:root:root:root:root:root:root .splash .sp-word i,:root:root:root:root:root:root:root:root:root:root:root:root .lg-word,:root:root:root:root:root:root:root:root:root:root:root:root .lg-word i,:root:root:root:root:root:root:root:root:root:root:root:root #catalogTitle{background:none!important;color:#007AFF!important;-webkit-text-fill-color:#007AFF!important;opacity:1}
-:root:root:root:root:root:root:root:root:root:root:root:root .splash svg :is(.a,.b),:root:root:root:root:root:root:root:root:root:root:root:root body svg :is(.a,.b){stroke:#007AFF!important}
-:root:root:root:root:root:root:root:root:root:root:root:root .splash svg .d,:root:root:root:root:root:root:root:root:root:root:root:root body svg .d{fill:#007AFF!important}
-:root:root:root:root:root:root:root:root:root:root:root:root .sp-ring{border-color:#007AFF!important}
+:root .splash .sp-word,:root .splash .sp-word i,:root .lg-word,:root .lg-word i,:root #catalogTitle{background:none!important;color:#007AFF!important;-webkit-text-fill-color:#007AFF!important;opacity:1}
+:root .splash svg :is(.a,.b),:root body svg :is(.a,.b){stroke:#007AFF!important}
+:root .splash svg .d,:root body svg .d{fill:#007AFF!important}
+:root .sp-ring{border-color:#007AFF!important}
 </style>
 <style>
 /* ===== Card box: All listings + heart + call ===== */
-:root:root:root:root:root:root:root:root:root:root:root:root:root #catalog .rb-l{box-sizing:border-box;background:#fff;border:1px solid #E2E2E2;border-radius:24px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:8px 8px 8px 12px;gap:6px!important;flex:none}
-:root:root:root:root:root:root:root:root:root:root:root:root:root #catalog{flex-wrap:nowrap!important;gap:8px!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root #catalog select{width:112px!important;min-width:0!important;padding-left:10px!important;padding-right:4px!important}
-:root[data-theme="dark"]:root:root:root:root:root:root:root:root:root:root:root:root:root #catalog .rb-l{background:transparent;border-color:rgba(255,255,255,.16)}
+:root #catalog .rb-l{box-sizing:border-box;background:#fff;border:1px solid #E2E2E2;border-radius:24px;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:8px 8px 8px 12px;gap:6px!important;flex:none}
+:root #catalog{flex-wrap:nowrap!important;gap:8px!important}
+:root #catalog select{width:112px!important;min-width:0!important;padding-left:10px!important;padding-right:4px!important}
+:root[data-theme="dark"] #catalog .rb-l{background:transparent;border-color:rgba(255,255,255,.16)}
 </style>
 <style>
 /* ===== Bottom menu: katamtamang laki ===== */
-:root:root:root:root:root:root:root:root:root:root:root:root:root{--nav-h:80px}
-:root:root:root:root:root:root:root:root:root:root:root:root:root .nav.bottom-nav button{min-height:80px!important;padding:9px 2px!important;gap:5px!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root .nav.bottom-nav button b{width:34px!important;height:34px!important;font-size:32px!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root .nav.bottom-nav button b :is(.ic,svg){width:32px!important;height:32px!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root .nav.bottom-nav .nav-label{font-size:14px!important;line-height:1.2!important}
+:root{--nav-h:80px}
+:root .nav.bottom-nav button{min-height:80px!important;padding:9px 2px!important;gap:5px!important}
+:root .nav.bottom-nav button b{width:34px!important;height:34px!important;font-size:32px!important}
+:root .nav.bottom-nav button b :is(.ic,svg){width:32px!important;height:32px!important}
+:root .nav.bottom-nav .nav-label{font-size:14px!important;line-height:1.2!important}
 </style>
 <style>
 /* ===== Pin button sa call directory ===== */
@@ -1289,23 +1042,23 @@ svg{color:#007AFF!important}
 </style>
 <style>
 /* ===== Call directory search: may guhit ===== */
-:root:root:root:root:root:root:root:root:root:root:root:root:root #callModal .searchbar{border:1.5px solid #8A8F98!important;border-radius:999px!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root #callModal .searchbar:focus-within{border-color:#007AFF!important}
+:root #callModal .searchbar{border:1.5px solid #8A8F98!important;border-radius:999px!important}
+:root #callModal .searchbar:focus-within{border-color:#007AFF!important}
 </style>
 <style>
 /* ===== Card box sa bawat listing (kagaya ng category card) ===== */
-:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .card,:root:root:root:root:root:root:root:root:not([data-theme="dark"]) .card:hover{background:#fff!important;border:1px solid #D3D6DB!important;border-radius:26px!important;box-shadow:0 2px 8px rgba(0,0,0,.05)!important;padding:8px 8px 4px!important}
-:root:root:root:root:root:root:root:root[data-theme="dark"] .card,:root:root:root:root:root:root:root:root[data-theme="dark"] .card:hover{background:#141414!important;border:1px solid #3A3D42!important;border-radius:26px!important;box-shadow:none!important;padding:8px 8px 4px!important}
-:root:root:root:root:root:root:root:root .card .media{border-radius:20px!important;box-shadow:none!important}
-:root:root:root:root:root:root:root:root .card h3{padding-left:6px!important}
-:root:root:root:root:root:root:root:root .card .meta,:root:root:root:root:root:root:root:root .card .price{padding-left:6px!important}
+:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .card:hover{background:#fff!important;border:1px solid #D3D6DB!important;border-radius:26px!important;box-shadow:0 2px 8px rgba(0,0,0,.05)!important;padding:8px 8px 4px!important}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .card:hover{background:var(--surface)!important;border:1px solid #3A3D42!important;border-radius:26px!important;box-shadow:none!important;padding:8px 8px 4px!important}
+:root .card .media{border-radius:20px!important;box-shadow:none!important}
+:root .card h3{padding-left:6px!important}
+:root .card .meta,:root .card .price{padding-left:6px!important}
 </style>
 <style>
 /* ===== Card box sa tabs ng My Activity ===== */
-:root:root:root:root:root:root:root:root #myModal .tabs{gap:6px;padding:6px;margin:0 0 14px;background:#fff;border:1px solid #D3D6DB!important;border-radius:28px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-:root:root:root:root:root:root:root:root #myModal .tab{border:0!important;border-radius:22px;min-height:44px}
-:root:root:root:root:root:root:root:root #myModal .tab.active{background:rgba(0,122,255,.10);color:#007AFF}
-:root:root:root:root:root:root:root:root[data-theme="dark"] #myModal .tabs{background:#141414;border-color:#3A3D42!important;box-shadow:none}
+:root #myModal .tabs{gap:6px;padding:6px;margin:0 0 14px;background:#fff;border:1px solid #D3D6DB!important;border-radius:28px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+:root #myModal .tab{border:0!important;border-radius:22px;min-height:44px}
+:root #myModal .tab.active{background:rgba(0,122,255,.10);color:#007AFF}
+:root[data-theme="dark"] #myModal .tabs{background:var(--surface);border-color:#3A3D42!important;box-shadow:none}
 </style>
 <style>
 /* ===== GCash button sa loob ng Search chats (kanan) ===== */
@@ -1328,12 +1081,12 @@ svg{color:#007AFF!important}
 <style>
 #chatModal .sheet-head{gap:8px}
 /* Card box sa header ng usapan (AnyRent / GCash / X) */
-:root:root:root #chatModal .sheet .sheet-head{padding:10px 12px 10px 18px;margin:4px 0 12px;border:1px solid #E1E1E1!important;border-radius:10px!important;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-:root[data-theme="dark"]:root:root #chatModal .sheet .sheet-head{background:#141414;border-color:#262522!important;box-shadow:none}
+:root #chatModal .sheet .sheet-head{padding:10px 12px 10px 18px;margin:4px 0 12px;border:1px solid #E1E1E1!important;border-radius:10px!important;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+:root[data-theme="dark"] #chatModal .sheet .sheet-head{background:var(--surface);border-color:var(--divider)!important;box-shadow:none}
 #chatModal #chatTitle{font-size:19px!important;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #chatModal .sheet-head>div{flex:none;align-items:center}
 /* ===== UX: Chat header card ===== */
-:root:root:root #chatModal .sheet .sheet-head{min-height:60px;padding:10px 10px 10px 12px;gap:10px;border-radius:12px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.05)}
+:root #chatModal .sheet .sheet-head{min-height:60px;padding:10px 10px 10px 12px;gap:10px;border-radius:12px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.05)}
 #chatModal #chatTitle{position:relative;padding-left:48px;font-weight:700!important;letter-spacing:.01em;line-height:40px}
 #chatModal #chatTitle::before{content:"";position:absolute;left:0;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:12px;background:rgba(0,122,255,.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007AFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14a2 2 0 012 2v8a2 2 0 01-2 2h-6l-4.5 3.5V17H5a2 2 0 01-2-2V7a2 2 0 012-2z'/%3E%3Cpath d='M8 10h8M8 13h5'/%3E%3C/svg%3E") center/22px no-repeat}
 #chatModal .sheet-head .close{width:40px;height:40px;border-radius:12px;background:#F4F4F5;color:#444;font-size:18px;transition:background .15s,transform .1s}
@@ -1345,121 +1098,69 @@ svg{color:#007AFF!important}
 #chatModal #chatBack{display:none!important}
 #chatModal #chatDel,#chatModal #chatBack{min-width:40px;padding-left:10px!important;padding-right:10px!important}
 </style>
-<style>
-/* ===== UX DESIGN SYSTEM (buong app) ===== */
-:root{--ux-r:12px;--ux-line:#E4E4E7;--ux-soft:#F4F4F5;--ux-red:#007AFF;--ux-tint:rgba(0,122,255,.10)}
-:root[data-theme="dark"]{--ux-line:#2C2C30;--ux-soft:#1E1E21;--ux-tint:rgba(10,132,255,.16)}
-html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-/* Bottom nav: malinaw na active state */
-:root:root:root .nav.bottom-nav button{position:relative;min-height:56px;color:var(--ink2);transition:color .15s,transform .1s}
-:root:root:root .nav.bottom-nav button:active{transform:scale(.94)}
-:root:root:root .nav.bottom-nav button.on{color:var(--ux-red)}
-:root:root:root .nav.bottom-nav button.on .nav-label{font-weight:700}
-:root:root:root .nav.bottom-nav button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--ux-red)}
-/* Cards at boxes: iisang rectangle language */
-:root:root:root:root .card{border-radius:var(--ux-r)!important;transition:transform .12s}
-:root:root:root:root .card:active{transform:scale(.985)}
-:root:root .empty{border-radius:var(--ux-r);padding:36px 20px;background:var(--ux-soft);border:1px dashed var(--ux-line);line-height:1.6}
-/* Buttons: 48px tap target, press at disabled states */
-:root:root:root .btn{border-radius:var(--ux-r);transition:transform .1s,background .15s,box-shadow .15s,opacity .15s}
-:root:root:root .btn:active{transform:scale(.97)}
-:root:root:root .btn:disabled,:root:root:root .btn[disabled]{opacity:.45;pointer-events:none;box-shadow:none}
-/* Chips / filters */
-:root:root:root .fchip{min-height:36px;padding:0 14px;border-radius:var(--ux-r);transition:background .15s,color .15s,border-color .15s}
-:root:root:root .fchip.active,:root:root:root .fchip.on{background:var(--ux-tint);color:var(--ux-red);border-color:var(--ux-red);font-weight:600}
-/* Forms */
-:root:root:root .field input,:root:root:root .field select,:root:root:root .field textarea{min-height:48px;border-radius:var(--ux-r);font-size:16px;transition:border-color .15s,box-shadow .15s}
-:root:root:root .field input:focus,:root:root:root .field select:focus,:root:root:root .field textarea:focus{border-color:var(--ux-red);box-shadow:0 0 0 3px var(--ux-tint);outline:0}
-:is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--ux-red);outline-offset:2px}
-/* Sheets */
-:root:root .sheet{border-radius:20px 20px 0 0}
-:root:root .grab{width:40px;height:4px;margin:10px auto 6px}
-:root:root .sheet-head h2{font-weight:700}
-:root:root:root .sheet-head .close{width:40px;height:40px;border-radius:var(--ux-r);background:var(--ux-soft)}
-:root:root:root .sheet-head .close:active{background:var(--ux-tint);color:var(--ux-red)}
-/* Chat bubbles at badge */
-.nbadge{box-shadow:0 0 0 2px var(--surface)}
-.bub{border-radius:16px}.bub.me{border-bottom-right-radius:4px}.bub.them{border-bottom-left-radius:4px}
-/* Scroll rows */
-.air-row,#marketTypes{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.air-row::-webkit-scrollbar,#marketTypes::-webkit-scrollbar{display:none}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
-<style>
-/* ===== COLOR PSYCHOLOGY: Blue=tiwala, Green=success, White=linis, Orange=aksyon ===== */
-:root:root:root:root{--primary:#007AFF;--primary-rgb:0,122,255;--on-primary:#fff;--champ:#007AFF;--bg:#FFFFFF;--surface:#FFFFFF;--hdr-bg:#FFFFFF;--success:#2E9E5B;--success-text:#1B8A4B;--cta:#EF6C00;--cta-rgb:239,108,0;--lux-gold:linear-gradient(#EF6C00,#EF6C00)}
-:root[data-theme="dark"]:root:root:root{--primary:#0A84FF;--primary-rgb:10,132,255;--champ:#0A84FF;--bg:#000;--surface:#121212;--hdr-bg:#000;--success:#66BB6A;--success-text:#81C784;--cta:#FF9A3D;--cta-rgb:255,154,61}
-body{background:var(--bg)}
-/* Orange = lahat ng aksyon (buttons) */
-:root:root:root:root .btn.primary,:root:root:root:root button.primary{background:var(--cta)!important;background-image:none!important;color:#fff!important;border:0!important;font-weight:700;box-shadow:0 2px 8px rgba(var(--cta-rgb),.35)}
-:root:root:root:root .btn.primary:active{background:#D85F00!important}
-:root[data-theme="dark"] .btn.primary{color:#1A1A1A!important}
-/* Green = success */
-:root:root .badge,:root:root .ok,:root:root .success{color:var(--success-text)}
-:root:root .badge{background:rgba(46,158,91,.14)}
-</style>
+
+
 <style>
 /* ===== APPLE DESIGN (iOS HIG): SF font, frosted bars, grouped radius, iMessage bubbles ===== */
-:root:root:root:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Roboto,Arial,sans-serif;--font-display:var(--font);--primary:#007AFF;--primary-rgb:0,122,255;--success:#34C759;--success-text:#248A3D;--cta:#FF9500;--cta-rgb:255,149,0;--ux-red:#007AFF;--ux-tint:rgba(0,122,255,.12);--ux-soft:#F2F2F7;--ux-line:rgba(60,60,67,.18);--ux-r:14px;--ease:cubic-bezier(.32,.72,0,1)}
-:root[data-theme="dark"]:root:root:root{--primary:#0A84FF;--primary-rgb:10,132,255;--success:#30D158;--success-text:#30D158;--cta:#FF9F0A;--cta-rgb:255,159,10;--ux-red:#0A84FF;--ux-tint:rgba(10,132,255,.2);--ux-soft:#1C1C1E;--ux-line:rgba(84,84,88,.55)}
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Roboto,Arial,sans-serif;--font-display:var(--font);--primary:#007AFF;--primary-rgb:0,122,255;--success:#34C759;--success-text:#248A3D;--cta:#FF9500;--cta-rgb:255,149,0;--ux-red:#007AFF;--ux-tint:rgba(0,122,255,.12);--ux-soft:#F2F2F7;--ux-line:rgba(60,60,67,.18);--ux-r:14px;--ease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme="dark"]{--primary:#0A84FF;--primary-rgb:10,132,255;--success:#30D158;--success-text:#30D158;--cta:#FF9F0A;--cta-rgb:255,159,10;--ux-red:#0A84FF;--ux-tint:rgba(10,132,255,.2);--ux-soft:#1C1C1E;--ux-line:rgba(84,84,88,.55)}
 body,button,input,select,textarea{font-family:var(--font)}
 body{letter-spacing:-.011em}
 /* Frosted glass header at tab bar */
-:root:root:root header.hdr{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--ux-line)!important}
-:root[data-theme="dark"]:root:root header.hdr{background:rgba(18,18,18,.72)!important}
-:root:root:root .nav.bottom-nav{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--ux-line);box-shadow:none}
-:root[data-theme="dark"]:root:root .nav.bottom-nav{background:rgba(18,18,18,.78)}
-:root:root:root .nav.bottom-nav button.on::before{display:none}
-:root:root:root .nav.bottom-nav button{color:#8E8E93}
-:root:root:root .nav.bottom-nav button.on{color:var(--primary)}
-:root:root:root .nav.bottom-nav .nav-label{font-size:10px;font-weight:500;letter-spacing:.01em}
-:root:root:root .nav.bottom-nav button.on .nav-label{font-weight:600}
+:root header.hdr{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--ux-line)!important}
+:root[data-theme="dark"] header.hdr{background:rgba(18,18,18,.72)!important}
+:root .nav.bottom-nav{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--ux-line);box-shadow:none}
+:root[data-theme="dark"] .nav.bottom-nav{background:rgba(18,18,18,.78)}
+:root .nav.bottom-nav button.on::before{display:none}
+:root .nav.bottom-nav button{color:#8E8E93}
+:root .nav.bottom-nav button.on{color:var(--primary)}
+:root .nav.bottom-nav .nav-label{font-size:10px;font-weight:500;letter-spacing:.01em}
+:root .nav.bottom-nav button.on .nav-label{font-weight:600}
 /* Search at inputs: iOS gray fill, walang border */
-:root:root:root header.hdr .searchbar input,:root:root:root .searchbar input{background:rgba(118,118,128,.12);border:0!important;border-radius:12px!important;font-size:17px;box-shadow:none}
-:root:root:root .field input,:root:root:root .field select,:root:root:root .field textarea{background:var(--ux-soft);border:0;border-radius:12px;font-size:17px;min-height:50px}
-:root:root:root .field input:focus,:root:root:root .field select:focus,:root:root:root .field textarea:focus{box-shadow:0 0 0 2px var(--primary);background:var(--surface)}
+:root header.hdr .searchbar input,:root .searchbar input{background:rgba(118,118,128,.12);border:0!important;border-radius:12px!important;font-size:17px;box-shadow:none}
+:root .field input,:root .field select,:root .field textarea{background:var(--ux-soft);border:0;border-radius:12px;font-size:17px;min-height:50px}
+:root .field input:focus,:root .field select:focus,:root .field textarea:focus{box-shadow:0 0 0 2px var(--primary);background:var(--surface)}
 /* Cards: rounded 14, hairline, malambot na shadow */
-:root:root:root:root .card{border-radius:14px!important;border:.5px solid var(--ux-line);box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .25s var(--ease)}
-:root:root:root:root .card:active{transform:scale(.97)}
+:root .card{border-radius:14px!important;border:.5px solid var(--ux-line);box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .25s var(--ease)}
+:root .card:active{transform:scale(.97)}
 /* Buttons: iOS filled, 14px */
-:root:root:root .btn{border-radius:14px;font-size:17px;font-weight:600;letter-spacing:-.01em;min-height:50px}
-:root:root:root .btn.sm{border-radius:999px;font-size:15px;min-height:36px}
-:root:root:root .btn.primary{box-shadow:none}
-:root:root:root .btn:active{transform:scale(.97);opacity:.85}
+:root .btn{border-radius:14px;font-size:17px;font-weight:600;letter-spacing:-.01em;min-height:50px}
+:root .btn.sm{border-radius:999px;font-size:15px;min-height:36px}
+:root .btn.primary{box-shadow:none}
+:root .btn:active{transform:scale(.97);opacity:.85}
 /* Chips: capsule, filled kapag active */
-:root:root:root .fchip{border:0;background:var(--ux-soft);border-radius:999px;color:var(--ink);font-weight:500}
-:root:root:root .fchip.active,:root:root:root .fchip.on{background:var(--primary);color:#fff;border:0}
+:root .fchip{border:0;background:var(--ux-soft);border-radius:999px;color:var(--ink);font-weight:500}
+:root .fchip.active,:root .fchip.on{background:var(--primary);color:#fff;border:0}
 /* Sheets: iOS modal, 36x5 grabber, spring */
-:root:root .sheet{border-radius:14px 14px 0 0}
-:root:root .grab{width:36px;height:5px;margin:6px auto 8px;background:rgba(60,60,67,.3)}
-:root:root .sheet-head h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
-:root:root:root .sheet-head .close{border-radius:50%;background:rgba(118,118,128,.16);color:#3C3C43;width:32px;height:32px;font-size:16px}
-:root[data-theme="dark"]:root:root .sheet-head .close{color:#EBEBF5}
-:root:root:root #chatModal .sheet .sheet-head{border-radius:14px!important;border:.5px solid var(--ux-line)!important;box-shadow:none}
+:root .sheet{border-radius:14px 14px 0 0}
+:root .grab{width:36px;height:5px;margin:6px auto 8px;background:rgba(60,60,67,.3)}
+:root .sheet-head h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+:root .sheet-head .close{border-radius:50%;background:rgba(118,118,128,.16);color:#3C3C43;width:32px;height:32px;font-size:16px}
+:root[data-theme="dark"] .sheet-head .close{color:#EBEBF5}
+:root #chatModal .sheet .sheet-head{border-radius:14px!important;border:.5px solid var(--ux-line)!important;box-shadow:none}
 #chatModal #chatTitle::before{background-color:rgba(0,122,255,.12);border-radius:10px}
 .sheet-bg .sheet{transition:transform .45s var(--ease)}
 /* iMessage bubbles */
-:root:root .bub{border-radius:18px;font-size:17px;line-height:1.3;padding:8px 14px}
-:root:root .bub.me{background:var(--primary);border-bottom-right-radius:6px}
-:root:root .bub.them{background:#E9E9EB;color:#000;border-bottom-left-radius:6px}
-:root[data-theme="dark"]:root .bub.them{background:#262629;color:#fff}
+:root .bub{border-radius:18px;font-size:17px;line-height:1.3;padding:8px 14px}
+:root .bub.me{background:var(--primary);border-bottom-right-radius:6px}
+:root .bub.them{background:#E9E9EB;color:#000;border-bottom-left-radius:6px}
+:root[data-theme="dark"] .bub.them{background:#262629;color:#fff}
 /* Empty state, dividers, focus */
-:root:root .empty{background:var(--ux-soft);border:0;border-radius:14px}
-:root:root hr,:root:root .divider{border-color:var(--ux-line)}
+:root .empty{background:var(--ux-soft);border:0;border-radius:14px}
+:root hr,:root .divider{border-color:var(--ux-line)}
 :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid rgba(0,122,255,.45);outline-offset:1px}
 </style>
 <style>
 /* Card box sa bawat usapan sa Chat list */
-:root:root:root #chList .chat-row,:root:root:root .chat-row{padding:12px 14px;margin:0 0 10px;background:var(--surface);border:.5px solid var(--ux-line,rgba(60,60,67,.18));border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .2s,background .15s;box-sizing:border-box}
-:root:root:root .chat-row:active{transform:scale(.98);background:var(--ux-soft,#F2F2F7)}
-:root:root:root .chat-row.unread{border-color:var(--primary);background:rgba(0,122,255,.05)}
-:root:root .chat-row .chat-side{flex:none;white-space:nowrap}
-:root[data-theme="dark"]:root:root .chat-row{box-shadow:none}
+:root #chList .chat-row,:root .chat-row{padding:12px 14px;margin:0 0 10px;background:var(--surface);border:.5px solid var(--ux-line,rgba(60,60,67,.18));border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .2s,background .15s;box-sizing:border-box}
+:root .chat-row:active{transform:scale(.98);background:var(--ux-soft,#F2F2F7)}
+:root .chat-row.unread{border-color:var(--primary);background:rgba(0,122,255,.05)}
+:root .chat-row .chat-side{flex:none;white-space:nowrap}
+:root[data-theme="dark"] .chat-row{box-shadow:none}
 </style>
 <style id="apple-ios">
 /* ===== Nearly · Apple / iOS design layer (v54) ===== */
-:root:root{
+:root{
   --primary:#007AFF;--primary-rgb:0,122,255;--on-primary:#fff;
   --ios-green:#34C759;--ios-orange:#FF9500;--ios-red:#FF3B30;
   --bg:#F2F2F7;--surface:#fff;--box:#fff;--box-line:transparent;--hdr-bg:rgba(242,242,247,.72);
@@ -1468,7 +1169,7 @@ body{letter-spacing:-.011em}
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif;--font-display:var(--font);
   --e1:0 1px 2px rgba(0,0,0,.04);--e2:0 2px 10px rgba(0,0,0,.06);--e4:0 4px 16px rgba(0,0,0,.08);--e8:0 10px 30px rgba(0,0,0,.12);--e16:0 20px 50px rgba(0,0,0,.18);
   --nav-h:52px;--spring:cubic-bezier(.32,.72,0,1)}
-:root:root[data-theme="dark"]{--primary:#0A84FF;--primary-rgb:10,132,255;--on-primary:#fff;
+:root[data-theme="dark"]{--primary:#0A84FF;--primary-rgb:10,132,255;--on-primary:#fff;
   --bg:#000;--surface:#1C1C1E;--box:#1C1C1E;--hdr-bg:rgba(0,0,0,.72);--ink:#fff;--ink2:rgba(235,235,245,.6);
   --divider:rgba(84,84,88,.6);--tonal:rgba(118,118,128,.24);--ios-green:#30D158;--ios-orange:#FF9F0A;--ios-red:#FF453A;--error:#FF453A;--success-text:#30D158}
 html body{font-family:var(--font);background:var(--bg);color:var(--ink);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
@@ -1552,7 +1253,7 @@ a{color:var(--primary)}
 <script>(function(){var el=document.getElementById('splash');if(!el)return;var r=false;try{r=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}var done=false;function end(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},650)}el.addEventListener('click',end);setTimeout(end,r?500:7000)})();</script>
 <div class="app">
 <header class="hdr"><div class="hdr-in">
-  <div class="searchbar"><span class="ic" data-ic="search" style="display:contents"></span><input id="search" placeholder="Search" readonly onclick="openSearch()" onfocus="this.blur()"></div>
+  <div class="searchbar"><span class="ic" data-ic="search" style="display:contents"></span><input id="search" type="search" placeholder="Search" enterkeyhint="search" autocomplete="off" onkeydown="if(event.key==='Enter')this.blur()"></div>
   <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Dark background"></button>
   <div class="avatar" id="avatar" onclick="openDash()">?</div>
 </div></header>
@@ -1577,7 +1278,7 @@ a{color:var(--primary)}
     <div class="login-card">
   <div class="lg-brand"><svg class="lg-mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="d" cx="16" cy="16" r="3.4"/><path class="a" d="M21.14 9.87A8 8 0 0 1 21.14 22.13"/><path class="a" d="M10.86 22.13A8 8 0 0 1 10.86 9.87"/><path class="b" d="M24.36 6.04A13 13 0 0 1 24.36 25.96"/><path class="b" d="M7.64 25.96A13 13 0 0 1 7.64 6.04"/></svg><div class="lg-word">Near<i>ly</i></div></div>
   <h1 id="lcTitle">Log in or sign up</h1>
-  <button type="button" class="lg-cta" id="ghBtn" onclick="ghStart()"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Continue with GitHub</span></button>
+  <button type="button" class="lg-cta lg-gh" id="ghBtn" onclick="ghStart()"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>Continue with GitHub</span></button>
   <p class="lg-help">Sign in to rent and post.</p>
   <div class="note" id="ghNote" role="status" style="margin-top:12px;color:var(--error)"></div>
   </div>
@@ -1742,7 +1443,8 @@ const UNIT_OPT={night:'Per night',hour:'Per hour',day:'Per day',week:'Per week',
 const SESSION='rentease_session_v1';
 function getSession(){try{return JSON.parse(localStorage.getItem(SESSION))}catch(e){return null}}
 let session=getSession();
-if(session&&(session.via!=='supa'||!session.at||!session.rt)){try{localStorage.removeItem(SESSION)}catch(e){}session=null}
+/* v83: GitHub login lang — tanggalin ang lumang guest/local email session */
+if(session&&session.via!=='supa'){try{localStorage.removeItem(SESSION)}catch(e){}session=null}
 if(session&&session.via!=='local'){session=null;try{localStorage.removeItem(SESSION)}catch(e){}}
 function myEmail(){return session?session.email:''}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(USER_STORE+':'+myEmail()))||{name:session?session.name:'',ownerName:'',phone:'',location:''}}catch(e){return{name:'',ownerName:'',phone:'',location:''}}}
@@ -2146,7 +1848,7 @@ setInterval(()=>{if(!document.hidden)adShow(adIdx+1)},3500);
 
 /* Ads galing sa Admin (Supabase table "ads"). Kapag hindi abot ang table, sample ads ang ginagamit. */
 const AD_ICONS=['bed','wrench','userCheck','bag','key','home','zap','car','laptop','sparkles','cap','ball','shirt','sofa','utensils','store','building','phone','bike'];
-function adClean(r){try{const d=r.data||{},t=(x,n)=>typeof x==='string'?x.slice(0,n).trim():'',hex=/^#[0-9a-fA-F]{6}$/,c1=hex.test(d.c1)?d.c1:'#007AFF',c2=hex.test(d.c2)?d.c2:'#B71C1C',go=TYPES[d.go]?d.go:'Rent',title=t(d.t,60);if(!title)return null;const exp=Number(d.exp)||0;if(exp&&exp<Date.now())return null;const img=adSvgUri(d.svg),photo=(typeof d.photo==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.photo)&&d.photo.length<=300000)?d.photo:'';return{photo:photo,img:img,id:t(d.id,40),exp:exp,lid:/^p[\w-]{3,60}$/.test(d.lid||'')?d.lid:'',c1:c1,c2:c2,tag:t(d.tag,14)||'Ad',ic:AD_ICONS.includes(d.ic)?d.ic:'box',t:title,d:t(d.d,120),cta:t(d.cta,24)||'Learn more',bg:'linear-gradient(160deg,'+c1+','+c2+')',go:go,video:(typeof d.video==='string'&&/^https:\/\/[^\s"'<>]{4,400}\.(mp4|webm)(\?[^\s"'<>]*)?$/i.test(d.video))?d.video:''}}catch(e){return null}}
+function adClean(r){try{const d=r.data||{},t=(x,n)=>typeof x==='string'?x.slice(0,n).trim():'',hex=/^#[0-9a-fA-F]{6}$/,c1='#007AFF',c2='#007AFF',go=TYPES[d.go]?d.go:'Rent',title=t(d.t,60);if(!title)return null;const exp=Number(d.exp)||0;if(exp&&exp<Date.now())return null;const img=adSvgUri(d.svg),photo=(typeof d.photo==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.photo)&&d.photo.length<=300000)?d.photo:'';return{photo:photo,img:img,id:t(d.id,40),exp:exp,lid:/^p[\w-]{3,60}$/.test(d.lid||'')?d.lid:'',c1:c1,c2:c2,tag:t(d.tag,14)||'Ad',ic:AD_ICONS.includes(d.ic)?d.ic:'box',t:title,d:t(d.d,120),cta:t(d.cta,24)||'Learn more',bg:'linear-gradient(160deg,'+c1+','+c2+')',go:go,video:(typeof d.video==='string'&&/^https:\/\/[^\s"'<>]{4,400}\.(mp4|webm)(\?[^\s"'<>]*)?$/i.test(d.video))?d.video:''}}catch(e){return null}}
 let adBusy=false;
 async function adPull(){if(adBusy||!navigator.onLine)return;adBusy=true;try{const r=await fetch(LST_BASE+'/rest/v1/ads?select=*&active=eq.true&order=sort.asc',{headers:{apikey:RX_KEY,Authorization:'Bearer '+RX_KEY}});if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows))return;const list=adMerge(rows.map(adClean).filter(Boolean));if(JSON.stringify(list)!==JSON.stringify(ADS)){ADS=list;adIdx=0;render()}}catch(e){}finally{adBusy=false}}
 setTimeout(()=>{try{const m=adMerge(ADS);if(m.length!==ADS.length){ADS=m;render()}}catch(e){}},400);setTimeout(adPull,900);setInterval(()=>{if(!document.hidden)adPull()},60000);
@@ -2395,7 +2097,7 @@ function boostMine(){return db.products.filter(p=>p.id.startsWith('p')&&(!p.owne
 
 /* ===== Create ads (lalabas sa feed) ===== */
 const AD_PLANS={3:2,7:4,14:7}; /* days: USD */
-const AD_COLORS=[['#007AFF','#B71C1C'],['#00897B','#004D40'],['#F57C00','#BF360C'],['#7B1FA2','#4A148C'],['#C62828','#7F0000'],['#0288D1','#01579B']];
+const AD_COLORS=[['#007AFF','#007AFF']];
 let adColor=0,adBusy2=false,adSvg='',adPhoto='';
 function myAdsKey(){return 'nearly_myads_v1:'+myEmail()}
 function myAds(){try{const a=JSON.parse(localStorage.getItem(myAdsKey()));return Array.isArray(a)?a:[]}catch(e){return[]}}
@@ -2441,7 +2143,7 @@ function adFallbackSvg(c1,c2,style,head,sub){
   const hl=adLines((head||'SPECIAL PROMO').toUpperCase(),12),sb=adX((sub||'').slice(0,34)),H=(y0,fs,fill,extra)=>hl.map((l,i)=>`<text x="150" y="${y0+i*(fs+4)}" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="${fs}" fill="${fill}" ${extra||''}>${adX(l)}</text>`).join('');
   const head0=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 430" preserveAspectRatio="xMidYMid slice">`;
   if(st==='sale'){let rays='';for(let i=0;i<12;i++)rays+=`<path d="M150 215 L${150+400*Math.cos(i*Math.PI/6)} ${215+400*Math.sin(i*Math.PI/6)} L${150+400*Math.cos((i+.5)*Math.PI/6)} ${215+400*Math.sin((i+.5)*Math.PI/6)}Z" fill="#fff" opacity=".13"/>`;
-    return head0+`<rect width="300" height="430" fill="#007AFF"/><g><animateTransform attributeName="transform" type="rotate" values="0 150 215;30 150 215" dur="14s" repeatCount="indefinite"/>${rays}</g><g transform="translate(150,230)"><path d="M0 -92 L22 -60 L58 -70 L56 -33 L90 -16 L62 8 L78 42 L42 42 L28 80 L0 58 L-28 80 L-42 42 L-78 42 L-62 8 L-90 -16 L-56 -33 L-58 -70 L-22 -60Z" fill="#FFD600" stroke="#B71C1C" stroke-width="4"><animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="1.6s" repeatCount="indefinite"/></path><text y="8" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#B71C1C">SALE</text><text y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#B71C1C">LIMITED TIME</text></g>${H(60,30,'#fff','stroke="#7F0000" stroke-width="1.5"')}<rect x="40" y="368" width="220" height="34" rx="17" fill="#fff"/><text x="150" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#B71C1C">${sb||'ORDER NOW!'}</text>${[40,90,200,250,120,170].map((x,i)=>`<rect x="${x}" y="-10" width="8" height="14" fill="${['#fff','#FFD600','#1E88E5'][i%3]}"><animate attributeName="y" values="-10;440" dur="${3+i*.4}s" repeatCount="indefinite"/></rect>`).join('')}</svg>`}
+    return head0+`<rect width="300" height="430" fill="#007AFF"/><g><animateTransform attributeName="transform" type="rotate" values="0 150 215;30 150 215" dur="14s" repeatCount="indefinite"/>${rays}</g><g transform="translate(150,230)"><path d="M0 -92 L22 -60 L58 -70 L56 -33 L90 -16 L62 8 L78 42 L42 42 L28 80 L0 58 L-28 80 L-42 42 L-78 42 L-62 8 L-90 -16 L-56 -33 L-58 -70 L-22 -60Z" fill="#FFD600" stroke="#007AFF" stroke-width="4"><animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="1.6s" repeatCount="indefinite"/></path><text y="8" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="34" fill="#007AFF">SALE</text><text y="34" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#007AFF">LIMITED TIME</text></g>${H(60,30,'#fff','stroke="#7F0000" stroke-width="1.5"')}<rect x="40" y="368" width="220" height="34" rx="17" fill="#fff"/><text x="150" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#007AFF">${sb||'ORDER NOW!'}</text>${[40,90,200,250,120,170].map((x,i)=>`<rect x="${x}" y="-10" width="8" height="14" fill="${['#fff','#FFD600','#1E88E5'][i%3]}"><animate attributeName="y" values="-10;440" dur="${3+i*.4}s" repeatCount="indefinite"/></rect>`).join('')}</svg>`}
   if(st==='food'){return head0+`<defs><radialGradient id="fg" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#FF8F00"/><stop offset=".55" stop-color="#8D2A00"/><stop offset="1" stop-color="#140603"/></radialGradient></defs><rect width="300" height="430" fill="url(#fg)"/><circle cx="150" cy="250" r="96" fill="#FFB300" opacity=".22"><animate attributeName="r" values="90;104;90" dur="2.6s" repeatCount="indefinite"/></circle><g transform="translate(150,250)"><ellipse cx="0" cy="62" rx="100" ry="24" fill="#000" opacity=".35"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2.2s" repeatCount="indefinite"/><path d="M-70 8 Q-84 -50 -20 -66 Q60 -78 84 -20 Q96 36 30 52 Q-40 66 -70 8Z" fill="#C2540A"/><path d="M-50 4 Q-58 -36 -10 -48 Q48 -56 66 -16 Q72 22 24 34 Q-28 44 -50 4Z" fill="#F08A24"/><g stroke="#5A2306" stroke-width="5" stroke-linecap="round"><path d="M-30 -30 L-12 -4"/><path d="M0 -42 L18 -14"/><path d="M30 -38 L44 -16"/></g><path d="M-62 30 L-98 60" stroke="#FFE0B2" stroke-width="12" stroke-linecap="round"/><circle cx="-102" cy="63" r="9" fill="#FFE0B2"/></g><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0"><path d="M-20 -80 q-9 -12 0 -24 q9 -12 0 -24"/><animate attributeName="opacity" values="0;.65;0" dur="2.4s" repeatCount="indefinite"/></g></g><path d="M20 108 L280 96 L272 156 L12 168Z" fill="#C62828"/>${H(100,28,'#fff','transform="rotate(-2 150 130)"')}<g text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#FFD54F"><text x="150" y="372">&#10003; ${sb||'SMOKY-SARAP OVERLOAD!'}</text><text x="150" y="394">&#10003; JUICY AT MALASA!</text></g>${[50,250,90,210].map((x,i)=>`<circle cx="${x}" cy="${300+i*18}" r="2.6" fill="#FFCA28"><animate attributeName="cy" values="${380-i*20};${240-i*20}" dur="${2+i*.6}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="${2+i*.6}s" repeatCount="indefinite"/></circle>`).join('')}</svg>`}
   if(st==='gold'){return head0+`<defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE082"/><stop offset=".5" stop-color="#C79100"/><stop offset="1" stop-color="#FFE082"/></linearGradient></defs><rect width="300" height="430" fill="#0A0A0A"/><rect x="14" y="14" width="272" height="402" rx="14" fill="none" stroke="url(#gd)" stroke-width="3"/><rect x="24" y="24" width="252" height="382" rx="10" fill="none" stroke="url(#gd)" stroke-width="1"/><circle cx="150" cy="210" r="62" fill="none" stroke="url(#gd)" stroke-width="4"><animate attributeName="r" values="58;68;58" dur="3s" repeatCount="indefinite"/></circle><path d="M150 160 L166 200 L208 204 L176 230 L186 272 L150 250 L114 272 L124 230 L92 204 L134 200Z" fill="url(#gd)"><animateTransform attributeName="transform" type="rotate" values="0 150 214;360 150 214" dur="18s" repeatCount="indefinite"/></path>${H(76,28,'url(#gd)')}<text x="150" y="372" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#FFE082">${sb||'Premium. Trusted. Yours.'}</text>${[44,250,70,230,150].map((x,i)=>`<path d="M${x} ${90+i*50} l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#FFE082"><animate attributeName="opacity" values="0;1;0" dur="${1.5+i*.4}s" repeatCount="indefinite"/></path>`).join('')}</svg>`}
   if(st==='neon'){return head0+`<rect width="300" height="430" fill="#0B0820"/><g stroke="#FF1744" stroke-width="1" opacity=".55">${[0,1,2,3,4,5,6].map(i=>`<path d="M0 ${300+i*i*3.2+i*6} H300"/>`).join('')}${[-3,-2,-1,0,1,2,3].map(i=>`<path d="M${150+i*18} 300 L${150+i*70} 430"/>`).join('')}</g><circle cx="150" cy="215" r="70" fill="none" stroke="#00E5FF" stroke-width="5"><animate attributeName="r" values="66;76;66" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.5;1" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="150" cy="215" r="48" fill="none" stroke="#FF1744" stroke-width="4"><animate attributeName="opacity" values=".4;1;.4" dur="1.8s" repeatCount="indefinite"/></circle><path d="M122 215 L142 240 L182 190" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>${H(70,30,'#fff','stroke="#00E5FF" stroke-width="1.2"')}<text x="150" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#00E5FF">${sb||'LIMITED OFFER'}</text>${[40,250,90,220].map((x,i)=>`<circle cx="${x}" cy="${120+i*60}" r="3" fill="#FF1744"><animate attributeName="opacity" values="0;1;0" dur="${1.6+i*.5}s" repeatCount="indefinite"/></circle>`).join('')}</svg>`}
@@ -2790,6 +2492,11 @@ function chQrPlace(){
   else if(hd&&q.parentNode!==hd){hd.insertBefore(q,hd.querySelector('.close'))}
 }
 (function(){const _d=chDraw;chDraw=function(){try{chQrPlace()}catch(e){}const r=_d.apply(this,arguments);try{chQrPlace()}catch(e){}return r}})();
+/* v81: paliitin ang letra hanggang magkasya ang buong pangalan sa isang linya */
+function chFitTitle(){const t=document.getElementById('chatTitle');if(!t)return;t.style.removeProperty('font-size');
+  if(chView!=='thread')return;let s=19;while(s>12&&t.scrollWidth>t.clientWidth+1){s-=.5;t.style.setProperty('font-size',s+'px','important')}}
+(function(){const _d=chDraw;chDraw=function(){const r=_d.apply(this,arguments);try{chFitTitle()}catch(e){}return r}})();
+addEventListener('resize',()=>{try{chFitTitle()}catch(e){}});
 function chTime(iso){const d=new Date(iso);if(isNaN(d))return '';const n=new Date(),day=86400000,sod=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),diff=Math.round((sod(n)-sod(d))/day);if(diff<=0)return d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});if(diff<7)return d.toLocaleDateString('en-US',{weekday:'short'});return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
 function chPic(m,o){const pr=db.products.find(x=>x.id===m.pid);return pr&&pr.ownerEmail&&pr.ownerEmail===o.email?(pr.ownerPic||''):''}
 /* Hanay ng mga user sa taas ng Chat: mga kausap mo muna, tapos ang mga seller. Pindot = bukas ng chat. */
@@ -2934,7 +2641,7 @@ function gcTheirs(){
 }
 function gcOpenTheirs(){
   gcClose();const url=gcTheirs(),who=document.getElementById('chatTitle').textContent,o=document.createElement('div');o.id='gcView';
-  o.innerHTML=`<div class="gc-card" role="dialog" aria-label="GCash QR"><b></b>${url?'<img alt="GCash QR"><small>Check the account name in GCash before you pay.</small>':'<small class="gc-none"></small>'}<button type="button" class="btn" data-a="mine">My QR</button><button type="button" class="btn" data-a="close">Close</button></div>`;
+  o.innerHTML=`<div class="gc-card" role="dialog" aria-label="GCash QR"><button type="button" class="gc-x" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b></b>${url?'<img alt="GCash QR"><small>Check the account name in GCash before you pay.</small>':'<small class="gc-none"></small>'}<button type="button" class="btn" data-a="mine">My QR</button></div>`;
   o.querySelector('b').textContent='GCash QR of '+who;
   if(url)o.querySelector('img').src=url;else o.querySelector('.gc-none').textContent=who+' has not sent a GCash QR yet.';
   o.onclick=e=>{
@@ -2948,7 +2655,7 @@ function gcOpenTheirs(){
 function gcTap(){if(chView==='thread')gcOpenTheirs();else gcOpen()}
 function gcOpen(){
   gcClose();const qr=gcGet(),canSend=chView==='thread',o=document.createElement('div');o.id='gcView';
-  o.innerHTML=`<div class="gc-card" role="dialog" aria-label="GCash QR"><b>My GCash QR</b>${qr?`<img alt="My GCash QR code">${canSend?'<button type="button" class="btn primary" data-a="send">Send to chat</button>':'<small>Open a conversation to send it.</small>'}<button type="button" class="btn" data-a="pick">Change QR</button><button type="button" class="btn" data-a="del">Remove QR</button>`:'<small>Upload the screenshot of your QR from the GCash app.</small><button type="button" class="btn primary" data-a="pick">Upload QR</button>'}<button type="button" class="btn" data-a="close">Close</button><input type="file" accept="image/*" hidden></div>`;
+  o.innerHTML=`<div class="gc-card" role="dialog" aria-label="GCash QR"><button type="button" class="gc-x" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>My GCash QR</b>${qr?`<img alt="My GCash QR code">${canSend?'<button type="button" class="btn primary" data-a="send">Send to chat</button>':'<small>Open a conversation to send it.</small>'}<button type="button" class="btn" data-a="pick">Change QR</button><button type="button" class="btn" data-a="del">Remove QR</button>`:'<small>Upload the screenshot of your QR from the GCash app.</small><button type="button" class="btn primary" data-a="pick">Upload QR</button>'}<input type="file" accept="image/*" hidden></div>`;
   if(qr)o.querySelector('img').src=qr;
   const inp=o.querySelector('input');inp.onchange=()=>gcSave(inp.files&&inp.files[0]);
   o.onclick=e=>{
@@ -3069,7 +2776,7 @@ function logout(){
 function endSession(){
   clearInterval(chTimer);chMsgs=[];chRc={};chView='list';chThread=null;chCompose=null;try{closeModal('chatModal')}catch(e){}
   localStorage.removeItem(SESSION);session=null;userProfile={name:'',ownerName:'',phone:'',location:'',photo:'',thumb:''};
-  closeModal('profileModal');try{closeModal('dashModal')}catch(e){}chBadge();
+  closeModal('profileModal');chBadge();
   showLogin();render();
 }
 /* ===== Local login (walang Supabase Auth; naka-save sa device lang) ===== */
@@ -3134,6 +2841,17 @@ async function ghCallback(){
     startSession(Object.assign({email:email,name:m.full_name||m.name||m.user_name||email.split('@')[0],picture:m.avatar_url||'',via:'supa'},ghTokens(d)));
   }catch(e){ghNote('GitHub login failed. Try again.')}
   finally{if(btn)btn.disabled=false}
+}
+function localLogin(ev){
+  if(ev)ev.preventDefault();
+  let raw=document.getElementById('llEmail').value.trim();
+  if(!raw)return ghNote('Enter your email.');
+  const name=raw.split('@')[0]||raw;
+  /* walang @ (hal. Admin123): gagawing local email para tumugma sa chat/profile */
+  let email=(raw.includes('@')?raw:raw+'@local.nearly').toLowerCase();
+  if(!chEmailOk(email))return ghNote('Enter a valid email.');
+  ghNote('');
+  startSession({email:email,name:name,picture:'',via:'local'});
 }
 hydrateIcons();
 render();
@@ -3357,7 +3075,7 @@ function dashRender(){
       +card('My listings',mine.length?mine.length+(mine.length===1?' listing':' listings')+' · view, edit or delete':'Add and manage your listings',"dashShow('listings')")
       +card('Requests on my listings',reqs.length?reqs.length+(reqs.length===1?' request':' requests'):'No requests yet',"dashShow('requests')")
       +card('Connectors','Coming soon',"dashShow('connectors')")
-      +card('Log out','Sign out of your account',"logout()");
+      +'<button type="button" class="dash-out" onclick="logout()">Log out</button>';
     return;
   }
   if(dashV==='brand'){
@@ -3415,10 +3133,10 @@ function openSearch(){const i=document.getElementById('searchQ');openModal('sear
 /* ===== Search box: pill (kopya ng screenshot) ===== */
 :root{--sb-bg:#F0F2F5;--sb-ink:#65676B}
 :root[data-theme="dark"]{--sb-bg:#3A3B3C;--sb-ink:#B0B3B8}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root header.hdr .searchbar,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #searchModal .searchbar,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #callModal .searchbar{display:flex!important;align-items:center;height:40px;margin:0;background:var(--sb-bg)!important;border:0!important;border-radius:999px!important;box-shadow:none!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root header.hdr .searchbar input#search,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #searchModal .searchbar input#searchQ,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #callModal .searchbar input#callQ{height:40px!important;padding:0 18px!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;font-size:17px!important;color:var(--ink)!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root header.hdr .searchbar input#search::placeholder,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #searchModal .searchbar input#searchQ::placeholder,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #callModal .searchbar input#callQ::placeholder{color:var(--sb-ink)!important;opacity:1}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root header.hdr .searchbar .ic,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #searchModal .searchbar .ic,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #callModal .searchbar .ic{display:none!important}
+:root header.hdr .searchbar,:root #searchModal .searchbar,:root #callModal .searchbar{display:flex!important;align-items:center;height:40px;margin:0;background:var(--sb-bg)!important;border:0!important;border-radius:999px!important;box-shadow:none!important}
+:root header.hdr .searchbar input#search,:root #searchModal .searchbar input#searchQ,:root #callModal .searchbar input#callQ{height:40px!important;padding:0 18px!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;font-size:17px!important;color:var(--ink)!important}
+:root header.hdr .searchbar input#search::placeholder,:root #searchModal .searchbar input#searchQ::placeholder,:root #callModal .searchbar input#callQ::placeholder{color:var(--sb-ink)!important;opacity:1}
+:root header.hdr .searchbar .ic,:root #searchModal .searchbar .ic,:root #callModal .searchbar .ic{display:none!important}
 .sm-top{display:flex;align-items:center;gap:8px;margin:0 0 12px}
 .sm-top .searchbar{flex:1;min-width:0}
 .sm-back{flex:none;width:40px;height:40px;padding:0;border:0;background:transparent!important;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3426,28 +3144,28 @@ function openSearch(){const i=document.getElementById('searchQ');openModal('sear
 </style>
 <style>
 /* Search chats: pill, kapareho ng ibang search box */
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-search{display:flex;align-items:center;height:40px;margin:4px 0 8px;background:var(--sb-bg)!important;border:0!important;border-radius:999px!important;box-shadow:none!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-search > .ic{display:none!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-search input#chSearch{height:40px!important;padding:0 118px 0 18px!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;font-size:17px!important;color:var(--ink)!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-search input#chSearch::placeholder{color:var(--sb-ink)!important;opacity:1}
+:root #chatModal .chat-search{display:flex;align-items:center;height:40px;margin:4px 0 8px;background:var(--sb-bg)!important;border:0!important;border-radius:999px!important;box-shadow:none!important}
+:root #chatModal .chat-search > .ic{display:none!important}
+:root #chatModal .chat-search input#chSearch{height:40px!important;padding:0 118px 0 18px!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;font-size:17px!important;color:var(--ink)!important}
+:root #chatModal .chat-search input#chSearch::placeholder{color:var(--sb-ink)!important;opacity:1}
 </style>
 <style>
 .ch-top{margin:4px 0 8px}
 .ch-top .chat-search{flex:1;min-width:0}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .ch-top .chat-search{margin:0}
+:root #chatModal .ch-top .chat-search{margin:0}
 </style>
 <style>
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-search,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-search:focus-within{outline:0!important;border:0!important;box-shadow:none!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-search input#chSearch,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-search input#chSearch:focus,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-search input#chSearch:focus-visible{outline:0!important;border:0!important;box-shadow:none!important;-webkit-appearance:none;appearance:none}
+:root #chatModal .chat-search,:root #chatModal .chat-search:focus-within{outline:0!important;border:0!important;box-shadow:none!important}
+:root #chatModal .chat-search input#chSearch,:root #chatModal .chat-search input#chSearch:focus,:root #chatModal .chat-search input#chSearch:focus-visible{outline:0!important;border:0!important;box-shadow:none!important;-webkit-appearance:none;appearance:none}
 #chatModal .ch-top{width:100%;box-sizing:border-box}
 </style>
 <style>
 </style>
 <style>
 /* Message box sa chat: gray pill, kapareho ng Search */
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-send,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-send:focus-within{background:var(--sb-bg)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;outline:0!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-send textarea,:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-send textarea:focus{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;font-size:17px;padding-left:12px}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #chatModal .chat-send textarea::placeholder{color:var(--sb-ink)!important;opacity:1}
+:root #chatModal .chat-send,:root #chatModal .chat-send:focus-within{background:var(--sb-bg)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;outline:0!important}
+:root #chatModal .chat-send textarea,:root #chatModal .chat-send textarea:focus{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;font-size:17px;padding-left:12px}
+:root #chatModal .chat-send textarea::placeholder{color:var(--sb-ink)!important;opacity:1}
 </style>
 <script>
 /* ===== Cloud sync: Wishlist, GCash QR, Dark mode -> Supabase (tables: wishlist, gcash_qr, user_settings) ===== */
@@ -3647,14 +3365,191 @@ window.addEventListener('online',()=>{pull()});
 </script>
 <style>
 /* Details: nananatili sa taas habang nag-i-scroll, may solidong background para hindi tumagos ang laman */
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #detailModal .sheet-head{position:sticky!important;top:0!important;z-index:20!important;background:var(--surface)!important;margin-bottom:8px;box-shadow:0 1px 0 rgba(128,128,128,.18)}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root #detailModal .sheet{overflow-y:auto}
+:root #detailModal .sheet-head{position:sticky!important;top:0!important;z-index:20!important;background:var(--surface)!important;margin-bottom:8px;box-shadow:0 1px 0 rgba(128,128,128,.18)}
+:root #detailModal .sheet{overflow-y:auto}
 </style>
 <style>
 /* Review text box: gray box, kapareho ng Search */
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rv textarea#rvText{display:block;width:100%;min-height:96px;box-sizing:border-box;padding:14px 16px;border:1.5px solid rgba(128,128,128,.28)!important;border-radius:16px!important;background:var(--sb-bg)!important;color:var(--ink)!important;font-size:16px;line-height:1.4;box-shadow:none!important;outline:0!important;resize:none;-webkit-appearance:none;appearance:none}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rv textarea#rvText:focus{border-color:#007AFF!important}
-:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rv textarea#rvText::placeholder{color:var(--sb-ink)!important;opacity:1}
+:root .rv textarea#rvText{display:block;width:100%;min-height:96px;box-sizing:border-box;padding:14px 16px;border:1.5px solid rgba(128,128,128,.28)!important;border-radius:16px!important;background:var(--sb-bg)!important;color:var(--ink)!important;font-size:16px;line-height:1.4;box-shadow:none!important;outline:0!important;resize:none;-webkit-appearance:none;appearance:none}
+:root .rv textarea#rvText:focus{border-color:#007AFF!important}
+:root .rv textarea#rvText::placeholder{color:var(--sb-ink)!important;opacity:1}
+</style>
+<style id="nearly-ds">
+/* =====================================================================
+   NEARLY · Clean Modern Local — iisang design system (single source of truth)
+   Tokens → type → cards → buttons → search → nav → dashboard → dark mode
+   ===================================================================== */
+:root{
+  --primary:#007AFF;--primary-rgb:0,122,255;--on-primary:#FFFFFF;
+  --bg:#F2F2F7;--surface:#FFFFFF;--ink:#000000;--ink2:rgba(60,60,67,.6);--divider:rgba(60,60,67,.16);
+  --line:rgba(60,60,67,.3);--fill:rgba(118,118,128,.12);--bar:rgba(249,249,249,.82);
+  --radius:28px;--radius-sm:12px;--radius-pill:999px;
+  --shadow:0 2px 12px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Inter',system-ui,'Segoe UI',Roboto,sans-serif;--font-display:var(--font);
+  --box-line:var(--divider);--btn-h:50px;--nav-h:80px;
+  --e1:var(--shadow);--e2:var(--shadow);--e3:var(--shadow);--e4:var(--shadow);--e5:var(--shadow);--e6:var(--shadow);--e7:var(--shadow);--e8:var(--shadow)
+}
+:root[data-theme="dark"]{
+  --primary:#0A84FF;--primary-rgb:10,132,255;--on-primary:#FFFFFF;
+  --bg:#000000;--surface:#1C1C1E;--ink:#FFFFFF;--ink2:rgba(235,235,245,.6);--divider:rgba(84,84,88,.5);
+  --line:rgba(120,120,128,.5);--fill:rgba(118,118,128,.24);--bar:rgba(28,28,30,.82)
+}
+/* Typography: Figtree lang */
+:root body,:root button,:root input,:root select,:root textarea{font-family:var(--font)}
+:root :is(h1,h2,h3,.brand,.sheet-head h2,.rbar h2,.card h3,.price b,.sp-word){font-family:var(--font)!important}
+:root body{background:var(--bg);color:var(--ink)}
+:root :is(.app,header.hdr){background:var(--bg)!important}
+:root header.hdr{border-bottom:.5px solid var(--divider)!important}
+:root header.hdr :is(.theme-btn,.avatar){background:var(--surface)!important;color:var(--primary)!important;border:.5px solid var(--divider)!important;box-shadow:none!important}
+
+/* Cards: image-first, iisang component */
+:root :is(.card,.card:hover,.adcard){background:var(--surface)!important;border:.5px solid var(--divider)!important;border-radius:var(--radius)!important;box-shadow:var(--shadow)!important;overflow:hidden}
+:root .card:not(.adcard) .media,:root #products .card:not(.adcard) .media{border-radius:0!important;aspect-ratio:4/3;height:auto;width:100%}
+:root .rbar h2{text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important;font:700 20px var(--font)!important}
+:root .card .media:not(:has(img)){background:var(--fill)!important}
+:root .card .media img{width:100%;height:100%;object-fit:cover}
+:root .card h3{font:600 16px/1.3 var(--font)!important;letter-spacing:0!important;color:var(--ink)!important;padding:12px 14px 0!important}
+:root .card .meta{padding:2px 14px 0;font-size:13px;color:var(--ink2)}
+:root .card .price{padding:6px 14px 12px;font-size:13px;color:var(--ink2)}
+:root .card .price b{font:700 16px var(--font)!important;color:var(--ink)!important}
+:root :is(.list-row,.how-card,.sum,.empty,.catbox,.chat-row,.dcard,.dstat,.dd){background:var(--surface)!important;border:.5px solid var(--divider)!important;border-radius:var(--radius)!important;box-shadow:var(--shadow)!important}
+:root :is(.detail-img,.upload-preview){border-radius:var(--radius)!important}
+:root :is(.sheet){border-radius:var(--radius) var(--radius) 0 0;background:var(--bg)}
+:root :is(#dashModal,#searchModal,#callModal,#chatModal) .sheet{border-radius:0}
+
+/* Buttons: pill, 48px */
+:root :is(.btn,.call-btn,.shop-chat,.adv-cta){min-height:var(--btn-h);height:auto;border-radius:var(--radius-pill)!important;font-weight:600;box-shadow:none!important}
+:root .btn.primary{background:var(--primary)!important;color:var(--on-primary)!important;border:0!important}
+:root .btn:not(.primary):not(#chatQr){background:var(--fill)!important;color:var(--ink)!important;border:0!important}
+:root :is(.fchip,.ttab,.rbar select,.wish-btn){border-radius:var(--radius-pill)!important;box-shadow:none!important}
+:root :is(.badge,.nbadge,.typetag,.ad-tag){border-radius:var(--radius-pill)!important;box-shadow:none!important}
+
+/* Search & inputs: iisang style */
+:root :is(.field input,.field select,.field textarea,textarea){background:var(--surface)!important;border:.5px solid var(--divider)!important;border-radius:var(--radius-sm)!important;color:var(--ink);padding:0 14px;box-shadow:none!important}
+:root header.hdr .searchbar,:root :is(.searchbar,.chat-search){background:var(--surface)!important;border:.5px solid var(--divider)!important;border-radius:var(--radius-sm)!important;height:46px;box-shadow:none!important}
+:root header.hdr .searchbar input,:root :is(.searchbar,.chat-search) input{background:transparent!important;border:0!important;box-shadow:none!important;height:100%;color:var(--ink);outline:0}
+:root :is(.searchbar,.chat-search):focus-within{border-color:var(--primary)!important;box-shadow:0 0 0 3px rgba(var(--primary-rgb),.15)!important}
+:root :is(.field input,.field select,.field textarea,textarea):focus{border-color:var(--primary)!important;box-shadow:0 0 0 3px rgba(var(--primary-rgb),.15)!important;outline:0}
+
+/* Bottom nav: sentence case, mas malaking icon, active = blue lang */
+:root .bottom-nav{background:var(--surface)!important;border-top:.5px solid var(--divider)!important;box-shadow:var(--shadow)!important}
+:root .nav button{color:var(--ink2)!important;gap:4px}
+:root .nav button.on{color:var(--primary)!important}
+:root .nav button :is(svg,.ic){color:inherit!important}
+:root .nav button b{font-size:26px;width:26px;height:26px}
+:root .nav-label{font:600 11px/1 var(--font)!important;text-transform:none!important;letter-spacing:0!important}
+
+/* Dashboard cards */
+:root .dash-stats{gap:12px}
+:root .dstat{padding:14px;text-align:center}
+:root .dstat b{font:700 22px var(--font);color:var(--ink)}
+:root .dstat span{color:var(--ink2);font-size:13px}
+:root #dashModal .dcard{padding:14px 16px;margin-bottom:12px}
+
+/* Dark mode: kumpletong audit */
+:root[data-theme="dark"] :is(.card,.adcard,.list-row,.how-card,.sum,.empty,.catbox,.chat-row,.dcard,.dstat,.dd,.bottom-nav,.sheet-head){background:var(--surface)!important;border-color:var(--divider)!important;color:var(--ink)}
+:root[data-theme="dark"] .sheet{background:var(--bg)}
+:root[data-theme="dark"] :is(.searchbar,.chat-search) input,:root[data-theme="dark"] :is(.field input,.field select,.field textarea,textarea){background:var(--surface)!important;color:var(--ink)}
+:root[data-theme="dark"] :is(.muted,.meta,.card .price){color:var(--ink2)}
+
+/* Category tabs & chips */
+:root #marketTypes .ttab{color:var(--ink2)!important;background:transparent!important}
+:root #marketTypes .ttab.active{color:var(--primary)!important;font-weight:700}
+:root #marketTypes .tbadge{background:var(--surface)!important;border:.5px solid var(--divider)!important;box-shadow:none!important}
+:root .fchip{background:transparent;color:var(--ink);border:0}
+:root .fchip.active{background:var(--primary)!important;color:var(--on-primary)!important;border:0!important}
+:root :is(.catbox,.catbox:has(#marketTypes),.catbox.catbox-cats){background:var(--surface)!important}
+:root .rbar h2,:root .rb-l h2{color:var(--ink)!important}
+:root[data-theme="dark"] :is(.rbar h2,.rb-l h2){color:var(--ink)!important}
+:root[data-theme="dark"] #marketTypes .tbadge{background:var(--fill)!important}
+:root #marketTypes .tbadge .ic [fill]:not([fill="none"]){fill:var(--primary)!important}
+:root #marketTypes .tbadge .ic [stroke]:not([stroke="none"]){stroke:var(--primary)!important}
+:root .catbox,:root .catbox:has(#marketTypes){background-image:none!important;background-color:var(--surface)!important}
+:root #catalogTitle{color:var(--ink)!important}
+
+
+:root #chatModal #chatQr{background:var(--primary)!important;color:var(--on-primary)!important}
+:root :is(.tabs .tab,.ttabs .tab){text-transform:none!important;letter-spacing:0!important}
+:root :is(.ttabs,#marketTypes){background:transparent!important}
+:root :is(#catalogTitle,.rbar h2,.rb-l h2){-webkit-text-fill-color:var(--ink)!important;color:var(--ink)!important}
+:root .dash-stats{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+:root[data-theme="dark"] :is(#dashModal,#searchModal,#callModal,#myModal) .sheet-head{background:var(--bg)!important;border-color:transparent!important}
+
+/* ===== Apple (iOS) look ===== */
+:root body{-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+:root :is(header.hdr,.bottom-nav){background:var(--bar)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+:root .bottom-nav{box-shadow:none!important}
+:root header.hdr .searchbar,:root :is(.searchbar,.chat-search){background:var(--fill)!important;border:0!important;border-radius:12px!important;height:40px}
+:root :is(.searchbar,.chat-search):focus-within{box-shadow:none!important}
+:root .nav-label{font:500 10px/1 var(--font)!important}
+:root .nav button b{font-size:25px;width:25px;height:25px}
+:root :is(.card,.card:hover,.adcard){border:0!important}
+:root .card h3{letter-spacing:-.02em!important}
+:root :is(.list-row,.how-card,.sum,.empty,.dcard,.dstat,.dd,.chat-row){border:0!important}
+:root :is(#dashModal .dcard,.dstat){box-shadow:none!important}
+:root .catbox:has(#marketTypes){border:0!important}
+:root .catbox.catbox-cats{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+:root .fchip:not(.active){background:var(--fill)!important;color:var(--ink)!important}
+:root :is(.rbar h2,.rb-l h2,#catalogTitle){font:700 22px/1.15 var(--font)!important;letter-spacing:-.025em!important}
+:root .btn:not(.primary):not(#chatQr){color:var(--primary)!important}
+:root :is(.btn,.call-btn,.shop-chat,.adv-cta){font-weight:600;letter-spacing:-.011em}
+:root .sheet{border-radius:24px 24px 0 0}
+:root .close{background:var(--fill)!important;color:var(--ink2)!important;border:0!important;border-radius:999px!important;box-shadow:none!important}
+:root .sheet-head h2{font:700 20px var(--font)!important;letter-spacing:-.02em}
+:root :is(.field input,.field select,.field textarea,textarea){border:0!important;background:var(--fill)!important}
+:root[data-theme="dark"] :is(.field input,.field select,.field textarea,textarea,.searchbar input,.chat-search input){background:transparent!important}
+:root[data-theme="dark"] :is(.field input,.field select,.field textarea,textarea){background:var(--fill)!important}
+:root :is(.rb-l,#dashModal .dash-stats,#dashModal .dtbox){border:0!important;background:transparent!important;box-shadow:none!important}
+:root #dashModal .dash-stats{padding:0!important}
+:root .evf,:root #evFeed{background:var(--bg)!important}
+:root[data-theme="dark"] :is(.catbox,.dstat,.dcard,.list-row,.chat-row,.card){border:0!important}
+:root[data-theme="dark"] :is(.catbox,.catbox:has(#marketTypes),.catbox.catbox-cats,.fchips){border:0!important;box-shadow:none!important;outline:0}
+:root[data-theme="dark"] .catbox:has(#marketTypes){background:var(--surface)!important}
+
+/* Lahat ng card box = bilog ang gilid */
+:root :is(.card,.card:hover,.adcard,.catbox,.catbox:has(#marketTypes),.list-row,.how-card,.sum,.empty,.dcard,.dstat,.dd,.dtbox,.chat-row,.gc-card,.detail-img,.upload-preview,#chatModal .sheet-head,#dashModal .gs>.gr){border-radius:var(--radius)!important;overflow:hidden}
+:root .sheet{border-radius:var(--radius) var(--radius) 0 0}
+:root :is(#dashModal,#searchModal,#callModal,#chatModal) .sheet{border-radius:0}
+
+/* Chat: kita ang Search box at message box */
+:root #chatModal .chat-search{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:999px!important;height:48px;box-shadow:none!important}
+:root #chatModal .chat-search input{padding:0 96px 0 16px!important}
+:root #chatModal .chat-send{display:flex!important;align-items:center;gap:6px;min-height:52px;height:auto;margin:8px 12px;padding:4px 6px 4px 8px;background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:999px!important;box-shadow:var(--shadow)!important}
+:root #chatModal .chat-send textarea{flex:1;min-width:0;min-height:40px;max-height:120px;padding:9px 4px!important;margin:0;line-height:22px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;resize:none;outline:0;color:var(--ink);overflow:hidden}
+:root #chatModal .chat-send textarea::placeholder{color:var(--ink2);white-space:nowrap;text-overflow:ellipsis}
+:root #chatModal .chat-send .cs-ic{flex:none;width:36px;height:36px;border:0;background:transparent;color:var(--primary)}
+:root #chatModal .chat-send .send{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:999px!important}
+:root #chatModal :has(>.chat-send){border-top:0!important;background:transparent!important}
+:root #chatModal .chat-send textarea{font-size:15px}:root #chatModal .chat-send .cs-ic{width:32px}
+/* v78: kitang-kita ang message box */
+:root #chatModal .chat-send{background:#fff!important;border:2px solid #9AA0A8!important;box-shadow:0 2px 10px rgba(0,0,0,.10)!important}
+:root #chatModal .chat-send:focus-within{border-color:var(--primary)!important;box-shadow:0 0 0 3px rgba(0,122,255,.18)!important}
+:root[data-theme="dark"] #chatModal .chat-send{background:#2C2C2E!important;border-color:#8E8E93!important;box-shadow:0 2px 10px rgba(0,0,0,.4)!important}/* v79: X na close sa GCash QR */
+.gc-card{position:relative!important}
+.gc-card>b{padding:0 40px}
+.gc-x{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;padding:0;margin:0;border:0;border-radius:50%;background:rgba(118,118,128,.14);color:#3C3C43;cursor:pointer;z-index:2}
+.gc-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.gc-x:active{background:rgba(118,118,128,.28)}
+:root[data-theme="dark"] .gc-x{background:rgba(118,118,128,.3);color:#EBEBF5}
+/* v80: buong pangalan sa chat header */
+:root #chatModal #chatTitle{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;word-break:normal;font-size:17px!important;line-height:21px!important;min-height:40px;display:flex;align-items:center;padding-top:2px;padding-bottom:2px}
+:root #chatModal .sheet-head:has(#chatTitle){align-items:center!important}
+:root #chatModal .sheet-head #chatQr{padding:0 12px;gap:4px}
+/* v81: pangalan sa chat header — isang linya lang, kusang liliit */
+:root #chatModal:has(#chatBody.thread) #chatTitle{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block;padding-left:0!important;line-height:40px!important;min-height:0;padding-top:0;padding-bottom:0;font-size:19px!important}
+:root #chatModal:has(#chatBody.thread) #chatTitle::before{display:none!important}
+:root #chatModal:has(#chatBody.thread) .sheet-head #chatQr{padding:0 12px;height:36px;min-height:36px}
+:root #chatModal:has(#chatBody.thread) .sheet-head #chatQr svg{display:none}
+/* v82: bilugan ang larawan sa listing card */
+:root body .card:not(.adcard) .media,:root body #products .card:not(.adcard) .media{border-radius:18px!important;overflow:hidden!important}
+:root body .card:not(.adcard) .media img{border-radius:inherit}
+/* v83: GitHub login button + Log out sa dashboard */
+.lg-cta.lg-gh{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;background:#24292F!important;color:#fff!important;font-size:17px;border-radius:14px!important;cursor:pointer}
+.lg-cta.lg-gh:active{opacity:.85}
+.lg-cta.lg-gh svg,.lg-cta.lg-gh svg path{color:inherit!important;fill:currentColor!important;stroke:none!important}
+:root[data-theme="dark"] .lg-cta.lg-gh{background:#F0F3F6!important;color:#24292F!important}
+#dashModal .dash-out{display:block;width:100%;margin-top:16px;min-height:52px;border:0;border-radius:var(--radius,16px);background:rgba(255,59,48,.10);color:#FF3B30;font:600 17px var(--font,inherit);cursor:pointer}
+#dashModal .dash-out:active{background:rgba(255,59,48,.18)}
 </style>
 </body>
 </html>
