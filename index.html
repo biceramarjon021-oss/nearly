@@ -1742,6 +1742,7 @@ const UNIT_OPT={night:'Per night',hour:'Per hour',day:'Per day',week:'Per week',
 const SESSION='rentease_session_v1';
 function getSession(){try{return JSON.parse(localStorage.getItem(SESSION))}catch(e){return null}}
 let session=getSession();
+if(session&&(session.via!=='supa'||!session.at||!session.rt)){try{localStorage.removeItem(SESSION)}catch(e){}session=null}
 if(session&&session.via!=='local'){session=null;try{localStorage.removeItem(SESSION)}catch(e){}}
 function myEmail(){return session?session.email:''}
 function loadProfile(){try{return JSON.parse(localStorage.getItem(USER_STORE+':'+myEmail()))||{name:session?session.name:'',ownerName:'',phone:'',location:''}}catch(e){return{name:'',ownerName:'',phone:'',location:''}}}
@@ -3003,7 +3004,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)chPull()})
 /* Naka-itago muna ang login: gawing true para ibalik ang login screen */
 const LOGIN_ENABLED=true;
 function showLogin(){
-  if(!LOGIN_ENABLED){if(!session)startSession({email:'guest@local.nearly',name:'Guest',picture:'',via:'local'},true);return}
   document.getElementById('loginScreen').classList.add('show')
 }
 /* Profile sa table "profiles": insert kung wala pa (ignore-duplicates), PATCH para sa sariling detalye (hindi ginagalaw ang is_admin) */
@@ -3134,17 +3134,6 @@ async function ghCallback(){
     startSession(Object.assign({email:email,name:m.full_name||m.name||m.user_name||email.split('@')[0],picture:m.avatar_url||'',via:'supa'},ghTokens(d)));
   }catch(e){ghNote('GitHub login failed. Try again.')}
   finally{if(btn)btn.disabled=false}
-}
-function localLogin(ev){
-  if(ev)ev.preventDefault();
-  let raw=document.getElementById('llEmail').value.trim();
-  if(!raw)return ghNote('Enter your email.');
-  const name=raw.split('@')[0]||raw;
-  /* walang @ (hal. Admin123): gagawing local email para tumugma sa chat/profile */
-  let email=(raw.includes('@')?raw:raw+'@local.nearly').toLowerCase();
-  if(!chEmailOk(email))return ghNote('Enter a valid email.');
-  ghNote('');
-  startSession({email:email,name:name,picture:'',via:'local'});
 }
 hydrateIcons();
 render();
